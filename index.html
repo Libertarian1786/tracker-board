@@ -171,9 +171,9 @@ details.lst[open]>summary{margin-bottom:4px}
 <div><div class="k" id="trials">–</div><div class="l">Trials</div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases</div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
-<div><div class="k" id="t_meta">–</div><div class="l">From Meta ads<div class="sub" id="t_meta_sub">installs</div></div></div>
-<div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub">Apple Ads</div></div></div>
-<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus ad cost</div></div></div>
+<div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
+<div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Apple Ads</div></div></div>
+<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus Apple and Meta ad cost</div></div></div>
 </div>
 <p class="sline">App Store ratings (US): <b id="sum_rcount">–</b> · average <b id="sum_ravg">–</b> · <a href="#g-ratings">ratings</a></p>
 <p class="sline" id="t_arv">Apple review: –</p>
@@ -719,15 +719,28 @@ function moneyCard() {
   $('mwin1').textContent = 'Since the ads started (' + dd(days[0].day) + ' to ' + dd(days[days.length - 1].day) + ')';
   $('mwin2').textContent = range === 'day' ? 'Today (' + dd(win[0].day) + ')' : 'Last 7 days (' + dd(win[0].day) + ' to ' + dd(win[win.length - 1].day) + ')';
   moneyGrid('mgrid_all', moneyWin(days)); moneyGrid('mgrid_win', moneyWin(win));
-  { const tw = moneyWin(win), net = tw.proceeds - tw.spend;  // 2026-11-19 Today strip
+  { // 2026-11-19 Today strip. 2026-12-02 (owner: geared toward the Meta workflow): profit / loss also takes off Meta's ad spend
+    // for the same days (meta.days, read by hand from Ads Manager).
+    const mdays = ((last.meta || {}).days || []), wdays = new Set(win.map((r) => r.day));
+    const metaSp = mdays.filter((x) => wdays.has(x.day)).reduce((a, x) => a + (x.spend_usd || 0), 0);
+    const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
     $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
-    $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss'; }
-  try {  // 2026-12-01 Meta ads in place of AdMob: installs Meta reports, with spend and when it was read
-    const mt = last.meta;
-    if (mt) {
+    $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss';
+    const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Apple Ads · Meta ' + sgn(metaSp).replace('+', '') + ' on top'; }
+  try {  // 2026-12-02 Meta lane: new Spanish-language users not from an Apple ad (rc_meta_lane), beside Meta's own numbers
+    const mt = last.meta, ln = last.rc_meta_lane;
+    if (mt && ln && ln.day) {
+      const today = ((last.ads_today || {}).day) || '';
+      const sp = (((mt.days || []).find((x) => x.day === today)) || {}).spend_usd || 0, n = ln.day.installs || 0;
+      $('t_meta').textContent = n;
+      $('t_meta_sub').textContent = 'new Spanish-language users today' + (n ? ' · ' + sgn(sp / n).replace('+', '') + ' each' : '') + ' · Meta spent ' + sgn(sp).replace('+', '') + ' today, '
+        + sgn(mt.spend_usd).replace('+', '') + ' since ' + (mt.all_since || '').slice(5) + ' · ' + (ln.since_start.installs || 0) + ' such users since then, ' + (ln.since_start.tapped || 0)
+        + ' pressed buy, ' + (ln.since_start.trial_any || 0) + ' trial, ' + (ln.since_start.paid || 0) + ' paid (' + sgn(ln.since_start.usd || 0).replace('+', '') + ') · Meta counted '
+        + (mt.installs != null ? mt.installs : '–') + ' installs · read ' + (mt.read_label || '');
+    } else if (mt) {
       const ic = mt.installs_campaign || {};
       $('t_meta').textContent = ic.installs != null ? ic.installs : '–';
-      $('t_meta_sub').textContent = 'installs since ' + (ic.since || '').slice(5) + ' · spent ' + sgn(mt.spend_usd).replace('+', '') + ' since ' + (mt.all_since || '').slice(5) + ' · read ' + (mt.read_label || '');
+      $('t_meta_sub').textContent = 'installs Meta counted · spent ' + sgn(mt.spend_usd).replace('+', '') + ' since ' + (mt.all_since || '').slice(5) + ' · read ' + (mt.read_label || '');
     } else if (last.meta_error) { $('t_meta_sub').textContent = 'Meta numbers not loaded'; }
   } catch (e) {}
   const rows = days.slice().reverse();
