@@ -165,6 +165,7 @@ details.lst[open]>summary{margin-bottom:4px}
 <h2 id="rlabel">Today</h2>
 <p class="cap">Impressions, taps, installs, trials, purchases and ad cost for the period picked above.</p>
 <div class="grid strip">
+<div><div class="k" id="t_lang">–</div><div class="l">Spanish / English<div class="sub" id="t_lang_sub">new users by app language</div></div></div>
 <div><div class="k" id="t_imp">–</div><div class="l">Impressions<div class="sub">Apple Ads</div></div></div>
 <div><div class="k" id="t_taps">–</div><div class="l">Taps<div class="sub">Apple Ads</div></div></div>
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple"></div></div></div>
@@ -727,6 +728,11 @@ function moneyCard() {
     $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
     $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss';
     const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Apple Ads · Meta ' + sgn(metaSp).replace('+', '') + ' on top'; }
+  try {  // 2026-12-03 owner "Spanish / English on the main top tile": new users by app language for the period picked
+    const lg = ((last.rc_meta_lane || {}).lang || {})[range === 'day' ? 'day' : 'week'];
+    if (lg) { $('t_lang').textContent = lg.es + ' / ' + lg.en;
+      $('t_lang_sub').textContent = 'new users by app language' + (lg.other ? ' · ' + lg.other + ' other or not set' : ''); }
+  } catch (e) {}
   try {  // 2026-12-02 Meta lane: new Spanish-language users not from an Apple ad (rc_meta_lane), beside Meta's own numbers
     const mt = last.meta, ln = last.rc_meta_lane;
     if (mt && ln && ln.day) {
