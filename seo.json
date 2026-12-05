@@ -1,0 +1,610 @@
+{
+ "updated": "2026-12-06T15:18:56+00:00",
+ "last_run": {
+  "run_at": "2026-12-06T15:18:56+00:00",
+  "day": "2026-12-06",
+  "state": "ok",
+  "message": "checker rejected today's draft(s)",
+  "checker": [
+   {
+    "file": "data/guides/iowa-instruction-permit-test-at-home-or-school.json",
+    "verdict": "FAIL",
+    "reasons": [
+     "Spanish half leaves English: the program name 'Skip the Trip' is used three times in the Spanish body and FAQ context ('el programa Skip the Trip', 'su p\u00e1gina de Skip the Trip') unquoted and never given a Spanish name next to it.",
+     "All other checks hold: both Iowa DOT sources load and are official, and every fact checked was found on them (age 14, form 430018, Iowa-licensed parent proctor, no phone or tablet, within 30 days of 14th birthday and under 18, 7 to 14 days, 72-hour link, enrollment for Skip the Trip, supervisor ages 21 and 25, device and seat-belt limits).",
+     "EN and ES facts match. Not a duplicate of the CA/TX guides or practice/iowa (the state page does not cover where or how to take the test). Validator passes. No copy-rule problems."
+    ]
+   },
+   {
+    "file": "data/guides/oregon-online-knowledge-test-rules-languages.json",
+    "verdict": "FAIL",
+    "reasons": [
+     "Spanish half leaves English: the button label \"take test now\" is quoted and marked (en ingl\u00e9s) but has no Spanish name next to it, as rule 6 requires.",
+     "EN and ES do not match: the English languages section has a sentence pointing Spanish speakers to the Spanish practice page that the Spanish half does not have. This is minor, and it is not an official fact.",
+     "All other checks hold: the Oregon DMV source loads and is official, and every fact checked was found on it (desktop or laptop with mouse, keyboard and webcam, no touchscreens, SSN for tester and proctor, proctor 21+ with no more than five tests in 12 months, under-18 proctor rule, Class C misdemeanor and one-year suspension, 2 tests per 24 hours, 4 online attempts per test type, 8 Class C languages, motorcycle test in English and Spanish, 503-945-5000, SSN card not needed, parent signature)."
+    ]
+   }
+  ]
+ },
+ "recent_runs": [
+  {
+   "run_at": "2026-12-06T15:18:56+00:00",
+   "day": "2026-12-06",
+   "state": "ok",
+   "message": "checker rejected today's draft(s)",
+   "checker": [
+    {
+     "file": "data/guides/iowa-instruction-permit-test-at-home-or-school.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Spanish half leaves English: the program name 'Skip the Trip' is used three times in the Spanish body and FAQ context ('el programa Skip the Trip', 'su p\u00e1gina de Skip the Trip') unquoted and never given a Spanish name next to it.",
+      "All other checks hold: both Iowa DOT sources load and are official, and every fact checked was found on them (age 14, form 430018, Iowa-licensed parent proctor, no phone or tablet, within 30 days of 14th birthday and under 18, 7 to 14 days, 72-hour link, enrollment for Skip the Trip, supervisor ages 21 and 25, device and seat-belt limits).",
+      "EN and ES facts match. Not a duplicate of the CA/TX guides or practice/iowa (the state page does not cover where or how to take the test). Validator passes. No copy-rule problems."
+     ]
+    },
+    {
+     "file": "data/guides/oregon-online-knowledge-test-rules-languages.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Spanish half leaves English: the button label \"take test now\" is quoted and marked (en ingl\u00e9s) but has no Spanish name next to it, as rule 6 requires.",
+      "EN and ES do not match: the English languages section has a sentence pointing Spanish speakers to the Spanish practice page that the Spanish half does not have. This is minor, and it is not an official fact.",
+      "All other checks hold: the Oregon DMV source loads and is official, and every fact checked was found on it (desktop or laptop with mouse, keyboard and webcam, no touchscreens, SSN for tester and proctor, proctor 21+ with no more than five tests in 12 months, under-18 proctor rule, Class C misdemeanor and one-year suspension, 2 tests per 24 hours, 4 online attempts per test type, 8 Class C languages, motorcycle test in English and Spanish, 503-945-5000, SSN card not needed, parent signature)."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-05T15:19:31+00:00",
+   "day": "2026-12-05",
+   "state": "ok",
+   "message": "published: data/guides/texas-teen-learner-license-what-to-bring.json",
+   "checker": [
+    {
+     "file": "data/guides/texas-teen-learner-license-what-to-bring.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources are official Texas DPS pages and all loaded",
+      "Every fact checked was found on a listed DPS page: ages 15 to 17, the three ways to give parent consent, DL-14B, DE-964/DEE-964/DE-964E, the VOE rules (90 percent attendance, valid 30 days or 90 days if issued June to August), 6 or 24 classroom hours, the identity document combinations (birth certificate is secondary; actual Social Security card and school records are supporting), no photocopies or laminated documents, 2 residency documents and 30 days in Texas, the residency affidavit, SSN rules, the $16 fee, appointment only, biometrics, photo, vision exam, temporary permit, card by mail in 2 to 3 weeks, test only in English or Spanish with no translator help, and the four learner license restrictions",
+      "The 'originals or certified copies' rule sits in the name-change paragraph of the identity page, but the 'no photocopies' and birth certificate entries support it"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-05T11:34:29+00:00",
+   "day": "2026-12-05",
+   "state": "ok",
+   "message": "checker rejected today's draft(s)",
+   "checker": [
+    {
+     "file": "data/guides/california-teen-learner-permit-requirements.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are dmv.ca.gov pages and loaded (HTTP 200)",
+      "Every age, document, score (80%), retake rule, 4:30 p.m. cutoff, 50/10 practice hours, 25+ supervisor, 6 hours of instruction, 6-month hold and 12-month validity is on a listed DMV page",
+      "The 7-day (handbook) vs 8-day (teen page) retake conflict is real on DMV's own pages and the guide discloses it correctly"
+     ]
+    },
+    {
+     "file": "data/guides/florida-permit-test-questions-passing-score.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Duplicate of the state page: the title, H1 and intro (50 questions, 40 to pass, 80%) and the Spanish FAQ (English only since Feb 6, 2026) repeat the first two FAQs and the About section of practice/florida/index.html word for word in substance; the guide competes with the state page for its main query",
+      "Unsupported fact in the FAQ 'Can I take the Florida permit test online? Yes, if you are under 18.' (ES: 'S\u00ed, si eres menor de 18 a\u00f1os.'): FLHSMV says 'Any applicant under the age of 18 can take the Class E Knowledge Exam online' and says nothing about only under-18 applicants testing online, so the 'only' implied here is not on a source",
+      "All other facts checked out on flhsmv.gov: 50 questions/40/80%, topics, English-only rule, test locations, Parent Proctoring Form, the no-fee re-test, teen requirements, TLSAE/DETS, the 12-month hold, and fees of $48.00, $10.00 and $6.25"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-05T11:12:29+00:00",
+   "day": "2026-12-05",
+   "state": "error",
+   "message": "Claude on the Mac is not signed in",
+   "checker": []
+  }
+ ],
+ "guides_total": 2,
+ "guides": [
+  {
+   "added": "2026-12-05",
+   "title": "What does a teen need to get a California learner permit?",
+   "url": "/guides/california-teen-learner-permit-requirements/",
+   "url_es": "/es/guias/requisitos-permiso-aprendizaje-california-adolescentes/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-05",
+   "title": "What should a teen bring to the Texas DPS for a learner license?",
+   "url": "/guides/texas-teen-learner-license-what-to-bring/",
+   "url_es": "/es/guias/que-llevar-permiso-aprendizaje-texas-adolescentes/",
+   "states": [
+    "TX"
+   ]
+  }
+ ],
+ "search_console": {
+  "read_at": "2026-12-06T15:15:08.185Z",
+  "ok": true,
+  "range": {
+   "startDate": "2026-11-07",
+   "endDate": "2026-12-04"
+  },
+  "clicks": 29,
+  "impressions": 15422,
+  "top_pages": [
+   {
+    "page": "/practice/missouri/",
+    "impressions": 571,
+    "clicks": 0,
+    "position": 63.5
+   },
+   {
+    "page": "/practice/oregon/",
+    "impressions": 469,
+    "clicks": 0,
+    "position": 42.3
+   },
+   {
+    "page": "/practice/tennessee/",
+    "impressions": 458,
+    "clicks": 1,
+    "position": 57.3
+   },
+   {
+    "page": "/practice/minnesota/",
+    "impressions": 433,
+    "clicks": 1,
+    "position": 51.1
+   },
+   {
+    "page": "/practice/new-jersey/",
+    "impressions": 429,
+    "clicks": 1,
+    "position": 59.5
+   },
+   {
+    "page": "/practice/colorado/",
+    "impressions": 422,
+    "clicks": 0,
+    "position": 57.8
+   },
+   {
+    "page": "/practice/iowa/",
+    "impressions": 416,
+    "clicks": 1,
+    "position": 52.8
+   },
+   {
+    "page": "/practice/nebraska/",
+    "impressions": 411,
+    "clicks": 0,
+    "position": 56.3
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "iowa permit practice test",
+    "impressions": 76,
+    "clicks": 1,
+    "position": 29.9
+   },
+   {
+    "query": "practice permit test nj",
+    "impressions": 76,
+    "clicks": 0,
+    "position": 57.8
+   },
+   {
+    "query": "nj permit practice test",
+    "impressions": 74,
+    "clicks": 0,
+    "position": 53.9
+   },
+   {
+    "query": "dmv practice test oregon",
+    "impressions": 70,
+    "clicks": 0,
+    "position": 23.8
+   },
+   {
+    "query": "practice permit test ga",
+    "impressions": 67,
+    "clicks": 0,
+    "position": 62.5
+   },
+   {
+    "query": "idaho practice drivers test",
+    "impressions": 63,
+    "clicks": 0,
+    "position": 54.8
+   },
+   {
+    "query": "nj practice permit test",
+    "impressions": 63,
+    "clicks": 0,
+    "position": 52.9
+   },
+   {
+    "query": "oregon permit practice test",
+    "impressions": 62,
+    "clicks": 0,
+    "position": 44.7
+   }
+  ],
+  "days": [
+   {
+    "day": "2026-09-22",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-09-23",
+    "clicks": 0,
+    "impressions": 5
+   },
+   {
+    "day": "2026-09-24",
+    "clicks": 0,
+    "impressions": 81
+   },
+   {
+    "day": "2026-09-25",
+    "clicks": 0,
+    "impressions": 227
+   },
+   {
+    "day": "2026-09-26",
+    "clicks": 0,
+    "impressions": 282
+   },
+   {
+    "day": "2026-09-27",
+    "clicks": 1,
+    "impressions": 243
+   },
+   {
+    "day": "2026-09-28",
+    "clicks": 1,
+    "impressions": 177
+   },
+   {
+    "day": "2026-09-29",
+    "clicks": 1,
+    "impressions": 194
+   },
+   {
+    "day": "2026-09-30",
+    "clicks": 1,
+    "impressions": 184
+   },
+   {
+    "day": "2026-10-01",
+    "clicks": 0,
+    "impressions": 196
+   },
+   {
+    "day": "2026-10-02",
+    "clicks": 2,
+    "impressions": 252
+   },
+   {
+    "day": "2026-10-03",
+    "clicks": 1,
+    "impressions": 233
+   },
+   {
+    "day": "2026-10-04",
+    "clicks": 0,
+    "impressions": 232
+   },
+   {
+    "day": "2026-10-05",
+    "clicks": 1,
+    "impressions": 247
+   },
+   {
+    "day": "2026-10-06",
+    "clicks": 1,
+    "impressions": 251
+   },
+   {
+    "day": "2026-10-07",
+    "clicks": 2,
+    "impressions": 343
+   },
+   {
+    "day": "2026-10-08",
+    "clicks": 0,
+    "impressions": 224
+   },
+   {
+    "day": "2026-10-09",
+    "clicks": 0,
+    "impressions": 26
+   },
+   {
+    "day": "2026-10-10",
+    "clicks": 0,
+    "impressions": 4
+   },
+   {
+    "day": "2026-10-11",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-10-12",
+    "clicks": 1,
+    "impressions": 3
+   },
+   {
+    "day": "2026-10-13",
+    "clicks": 1,
+    "impressions": 5
+   },
+   {
+    "day": "2026-10-14",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-15",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-16",
+    "clicks": 0,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-17",
+    "clicks": 0,
+    "impressions": 10
+   },
+   {
+    "day": "2026-10-18",
+    "clicks": 1,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-19",
+    "clicks": 0,
+    "impressions": 9
+   },
+   {
+    "day": "2026-10-20",
+    "clicks": 0,
+    "impressions": 18
+   },
+   {
+    "day": "2026-10-21",
+    "clicks": 0,
+    "impressions": 16
+   },
+   {
+    "day": "2026-10-22",
+    "clicks": 3,
+    "impressions": 33
+   },
+   {
+    "day": "2026-10-23",
+    "clicks": 2,
+    "impressions": 27
+   },
+   {
+    "day": "2026-10-24",
+    "clicks": 0,
+    "impressions": 20
+   },
+   {
+    "day": "2026-10-25",
+    "clicks": 0,
+    "impressions": 19
+   },
+   {
+    "day": "2026-10-26",
+    "clicks": 0,
+    "impressions": 22
+   },
+   {
+    "day": "2026-10-27",
+    "clicks": 1,
+    "impressions": 11
+   },
+   {
+    "day": "2026-10-28",
+    "clicks": 0,
+    "impressions": 73
+   },
+   {
+    "day": "2026-10-29",
+    "clicks": 0,
+    "impressions": 221
+   },
+   {
+    "day": "2026-10-30",
+    "clicks": 2,
+    "impressions": 151
+   },
+   {
+    "day": "2026-10-31",
+    "clicks": 0,
+    "impressions": 337
+   },
+   {
+    "day": "2026-11-01",
+    "clicks": 0,
+    "impressions": 410
+   },
+   {
+    "day": "2026-11-02",
+    "clicks": 1,
+    "impressions": 262
+   },
+   {
+    "day": "2026-11-03",
+    "clicks": 0,
+    "impressions": 309
+   },
+   {
+    "day": "2026-11-04",
+    "clicks": 1,
+    "impressions": 285
+   },
+   {
+    "day": "2026-11-05",
+    "clicks": 0,
+    "impressions": 321
+   },
+   {
+    "day": "2026-11-06",
+    "clicks": 3,
+    "impressions": 318
+   },
+   {
+    "day": "2026-11-07",
+    "clicks": 0,
+    "impressions": 297
+   },
+   {
+    "day": "2026-11-08",
+    "clicks": 0,
+    "impressions": 356
+   },
+   {
+    "day": "2026-11-09",
+    "clicks": 0,
+    "impressions": 368
+   },
+   {
+    "day": "2026-11-10",
+    "clicks": 1,
+    "impressions": 313
+   },
+   {
+    "day": "2026-11-11",
+    "clicks": 2,
+    "impressions": 280
+   },
+   {
+    "day": "2026-11-12",
+    "clicks": 2,
+    "impressions": 445
+   },
+   {
+    "day": "2026-11-13",
+    "clicks": 0,
+    "impressions": 538
+   },
+   {
+    "day": "2026-11-14",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-11-15",
+    "clicks": 0,
+    "impressions": 509
+   },
+   {
+    "day": "2026-11-16",
+    "clicks": 0,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-17",
+    "clicks": 1,
+    "impressions": 528
+   },
+   {
+    "day": "2026-11-18",
+    "clicks": 0,
+    "impressions": 513
+   },
+   {
+    "day": "2026-11-19",
+    "clicks": 2,
+    "impressions": 531
+   },
+   {
+    "day": "2026-11-20",
+    "clicks": 1,
+    "impressions": 434
+   },
+   {
+    "day": "2026-11-21",
+    "clicks": 1,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-22",
+    "clicks": 0,
+    "impressions": 493
+   },
+   {
+    "day": "2026-11-23",
+    "clicks": 1,
+    "impressions": 366
+   },
+   {
+    "day": "2026-11-24",
+    "clicks": 1,
+    "impressions": 415
+   },
+   {
+    "day": "2026-11-25",
+    "clicks": 4,
+    "impressions": 575
+   },
+   {
+    "day": "2026-11-26",
+    "clicks": 0,
+    "impressions": 615
+   },
+   {
+    "day": "2026-11-27",
+    "clicks": 3,
+    "impressions": 602
+   },
+   {
+    "day": "2026-11-28",
+    "clicks": 2,
+    "impressions": 916
+   },
+   {
+    "day": "2026-11-29",
+    "clicks": 1,
+    "impressions": 901
+   },
+   {
+    "day": "2026-11-30",
+    "clicks": 0,
+    "impressions": 950
+   },
+   {
+    "day": "2026-12-01",
+    "clicks": 1,
+    "impressions": 912
+   },
+   {
+    "day": "2026-12-02",
+    "clicks": 0,
+    "impressions": 736
+   },
+   {
+    "day": "2026-12-03",
+    "clicks": 2,
+    "impressions": 545
+   },
+   {
+    "day": "2026-12-04",
+    "clicks": 4,
+    "impressions": 639
+   }
+  ]
+ }
+}
