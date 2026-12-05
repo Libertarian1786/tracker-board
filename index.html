@@ -187,7 +187,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <p class="cap">Impressions, taps, installs, trials, purchases and ad cost for the period picked above.</p>
 <div class="grid strip">
 <div><div class="k" id="t_lang">–</div><div class="l">Spanish / English<div class="sub" id="t_lang_sub">new users by app language</div></div></div>
-<div><div class="k" id="t_imp">–</div><div class="l">Impressions<div class="sub">Apple Ads</div></div></div>
+<div><div class="k" id="t_imp">–</div><div class="l">Ad views<div class="sub" id="fc_imp_sub">Apple + Meta</div></div></div>
 <div><div class="k" id="t_taps">–</div><div class="l">Taps<div class="sub">Apple Ads</div></div></div>
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple"></div></div></div>
 <div><div class="k" id="trials">–</div><div class="l">Trials</div></div>
@@ -589,11 +589,12 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div class="seg" role="tablist" id="fc_seg"><button data-w="d1">Today</button><button data-w="d7" class="on">7 days</button><button data-w="d30">30 days</button><button data-w="all">All time</button></div>
 <h2 id="fc_wlabel">Last 7 days</h2>
 <div class="grid strip">
+<div><div class="k" id="fc_new">–</div><div class="l">New users<div class="sub">opened the app, live count</div></div></div>
 <div><div class="k" id="fc_dl">–</div><div class="l">Downloads<div class="sub">new, Apple</div></div></div>
 <div><div class="k" id="fc_tr">–</div><div class="l">Trials started<div class="sub">Apple</div></div></div>
 <div><div class="k" id="fc_pd">–</div><div class="l">Paid charges<div class="sub">Apple</div></div></div>
 <div><div class="k" id="fc_kept">–</div><div class="l">Money kept<div class="sub">after Apple's cut</div></div></div>
-<div><div class="k" id="fc_imp">–</div><div class="l">Impressions<div class="sub">Apple Ads</div></div></div>
+<div><div class="k" id="fc_imp">–</div><div class="l">Ad views<div class="sub" id="fc_imp_sub">Apple + Meta</div></div></div>
 <div><div class="k" id="fc_taps">–</div><div class="l">Taps<div class="sub">Apple Ads</div></div></div>
 <div><div class="k" id="fc_inst">–</div><div class="l">Installs from ads<div class="sub" id="fc_inst_sub">Apple + Meta</div></div></div>
 <div><div class="k" id="fc_spend">–</div><div class="l">Ad spend<div class="sub" id="fc_spend_sub">Apple + Meta</div></div></div>
@@ -1429,7 +1430,7 @@ function fcCard() {
   document.querySelectorAll('#fc_seg button').forEach((b) => b.classList.toggle('on', b.dataset.w === fcWin));
   $('fc_wlabel').textContent = { d1: 'Today', d7: 'Last 7 days', d30: 'Last 30 days', all: 'All time' }[fcWin] + (w.first ? ' (' + md2(w.first) + (w.first !== w.last ? ' – ' + md2(w.last) : '') + ')' : '');
   $('fc_dl').textContent = w.downloads ?? '–'; $('fc_tr').textContent = w.trials ?? '–'; $('fc_pd').textContent = w.paid ?? '–';
-  $('fc_kept').textContent = money(w.kept); $('fc_imp').textContent = w.ad_imp ?? '–'; $('fc_taps').textContent = w.ad_taps ?? '–';
+  $('fc_kept').textContent = money(w.kept); $('fc_imp').textContent = (w.ad_imp || 0) + (w.meta_imp || 0); $('fc_imp_sub').textContent = 'Apple ' + (w.ad_imp || 0) + ' · Meta ' + (w.meta_imp || 0); { const rf = ((F.revenuecat || {}).funnel || {})[fcWin]; $('fc_new').textContent = rf ? rf.new_users : '–'; } $('fc_taps').textContent = w.ad_taps ?? '–';
   $('fc_inst').textContent = w.installs_from_ads ?? '–'; $('fc_inst_sub').textContent = 'Apple ' + (w.ad_installs || 0) + ' · Meta ' + (w.meta_installs || 0);
   $('fc_spend').textContent = money(w.spend); $('fc_spend_sub').textContent = 'Apple ' + money(w.ad_spend) + ' · Meta ' + money(w.meta_spend);
   $('fc_cpi').textContent = w.cost_per_install == null ? '–' : money(w.cost_per_install);
