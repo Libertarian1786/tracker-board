@@ -147,6 +147,19 @@ details.lst{margin-top:8px}
 details.lst>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent);padding:4px 0}
 details.lst[open]>summary{margin-bottom:4px}
 .nt1{color:var(--mute);font-size:12px;margin:6px 0 0}
+/* 2026-12-04 (David: "make a tab in the tracker webpage that i can see similiar details as drive drill"): app switch + FlipCue tab */
+.appsw{display:flex;gap:6px;margin:0 0 8px}
+.appsw button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font-size:16px;font-weight:700}
+.appsw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fcwrap{display:none}
+body.fcmode #fcwrap{display:block}
+body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!important}
+@media (min-width:900px){#fcwrap .gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}}
+#fcwrap td,#fcwrap th{font-size:13px;padding:6px 4px}
+#fcwrap td{white-space:nowrap}
+#fc_days td:first-child,#fc_camps td:first-child,#fc_ranks td:first-child{white-space:normal}
+#fc_days tr.nofile td{color:var(--mute)}
+.fcph{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -155,6 +168,7 @@ details.lst[open]>summary{margin-bottom:4px}
 <div class="arvban" id="arvban" role="status"></div>
 <header><h1>Tracker</h1><span class="upd" id="upd">Loading…</span></header>
 <p class="upd" style="margin:-4px 0 8px">Nashville time · days are Apple Ads days (Alaska) · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
+<div class="appsw" role="tablist" aria-label="Pick an app"><button data-app="dd" class="on">DriveDrill</button><button data-app="fc">FlipCue</button></div>
 <nav aria-label="Jump to a group"><a href="#g-summary" class="on">Today</a><a href="#g-money">Money</a><a href="#g-funnel">Funnel</a><a href="#g-ads">Ads &amp; store</a><a href="#g-ratings">Ratings</a><a href="#g-review">Apple review</a></nav>
 <div class="cols">
 
@@ -548,6 +562,82 @@ details.lst[open]>summary{margin-bottom:4px}
 <div style="overflow-x:auto"><table id="arva"><thead><tr><th>Last opened</th><th>Version</th><th>What they did</th></tr></thead><tbody></tbody></table></div>
 </details>
 <details class="nt"><summary><span>Checked about every 5 minutes; reviewer devices are left out of other counts.</span> <span class="mo"></span></summary><p class="note" id="arvnote"></p></details>
+</section>
+</div>
+</div>
+</div>
+
+<!-- 2026-12-04 FlipCue tab (tracker_flipcue.py -> data.json key "flipcue") -->
+<div id="fcwrap">
+<div class="grp" id="fc-top">
+<section class="card" id="fc_sum" data-title="FlipCue summary">
+<div class="seg" role="tablist" id="fc_seg"><button data-w="d1">Today</button><button data-w="d7" class="on">7 days</button><button data-w="d30">30 days</button><button data-w="all">All time</button></div>
+<h2 id="fc_wlabel">Last 7 days</h2>
+<div class="grid strip">
+<div><div class="k" id="fc_dl">–</div><div class="l">Downloads<div class="sub">new, Apple</div></div></div>
+<div><div class="k" id="fc_tr">–</div><div class="l">Trials started<div class="sub">Apple</div></div></div>
+<div><div class="k" id="fc_pd">–</div><div class="l">Paid charges<div class="sub">Apple</div></div></div>
+<div><div class="k" id="fc_kept">–</div><div class="l">Money kept<div class="sub">after Apple's cut</div></div></div>
+<div><div class="k" id="fc_imp">–</div><div class="l">Impressions<div class="sub">Apple Ads</div></div></div>
+<div><div class="k" id="fc_taps">–</div><div class="l">Taps<div class="sub">Apple Ads</div></div></div>
+<div><div class="k" id="fc_inst">–</div><div class="l">Installs from ads<div class="sub" id="fc_inst_sub">Apple + Meta</div></div></div>
+<div><div class="k" id="fc_spend">–</div><div class="l">Ad spend<div class="sub" id="fc_spend_sub">Apple + Meta</div></div></div>
+<div><div class="k" id="fc_cpi">–</div><div class="l">Cost per install<div class="sub">ad spend ÷ ad installs</div></div></div>
+<div><div class="k" id="fc_pl">–</div><div class="l">Profit / loss<div class="sub">money kept minus ad spend</div></div></div>
+</div>
+<p class="sline" id="fc_sales_through">–</p>
+<p class="sline">App Store ratings (US): <b id="fc_rcount">–</b> · average <b id="fc_ravg">–</b></p>
+<p class="sline" id="fc_arv">Apple review: –</p>
+</section>
+</div>
+<div class="grp" id="fc-more">
+<h2 class="gh">FlipCue details</h2>
+<div class="gbody">
+<section class="card" id="fc_dayscard" data-title="FlipCue per day">
+<h2>Per day</h2>
+<div style="overflow-x:auto"><table id="fc_days"><thead><tr><th>Day</th><th class="n">Down&shy;loads</th><th class="n">Trials</th><th class="n">Paid</th><th class="n">Kept</th><th class="n">Ad spend</th><th class="n">Ad installs</th></tr></thead><tbody></tbody></table></div>
+<details class="lst"><summary>Older days</summary><div style="overflow-x:auto"><table id="fc_days_old"><thead><tr><th>Day</th><th class="n">Down&shy;loads</th><th class="n">Trials</th><th class="n">Paid</th><th class="n">Kept</th><th class="n">Ad spend</th><th class="n">Ad installs</th></tr></thead><tbody></tbody></table></div></details>
+<p class="nt1">Downloads, trials, paid: Apple's sales file (Apple's day, a day behind; – = no file yet). Ad numbers: Apple Ads day plus Meta.</p>
+</section>
+<section class="card" id="fc_moneycard" data-title="FlipCue money">
+<h2>Charges (Apple)</h2>
+<div style="overflow-x:auto"><table id="fc_charges"><thead><tr><th>Day</th><th>What</th><th class="n">Price</th><th class="n">Kept</th></tr></thead><tbody></tbody></table></div>
+<p class="nt1" id="fc_money_note"></p>
+</section>
+<section class="card" id="fc_campcard" data-title="FlipCue Apple Ads">
+<h2>Apple Ads campaigns</h2>
+<p class="sline" id="fc_adstoday">–</p>
+<div style="overflow-x:auto"><table id="fc_camps"><thead><tr><th>Campaign</th><th class="n">Spend</th><th class="n">Impr.</th><th class="n">Taps</th><th class="n">Installs</th><th class="n">Per install</th></tr></thead><tbody></tbody></table></div>
+<p class="nt1" id="fc_ads_note"></p>
+</section>
+<section class="card" id="fc_metacard" data-title="FlipCue Meta ads">
+<h2>Meta ads</h2>
+<div id="fc_meta"></div>
+<p class="nt1">Read by hand from Meta Ads Manager (no automatic feed yet).</p>
+</section>
+<section class="card" id="fc_funcard" data-title="FlipCue funnel">
+<h2>Funnel</h2>
+<div class="fcph"><b>RevenueCat funnel: needs a read key.</b> There is no FlipCue RevenueCat read key on this PC, so per-person steps (paywall seen, trial, paid) can't be shown yet. Trials and paid above come from Apple.</div>
+<h3 class="subh">App server counts (last read by hand)</h3>
+<div style="overflow-x:auto"><table id="fc_usage"><thead><tr><th>Day (UTC)</th><th class="n">New users</th><th class="n">Scans</th><th class="n">Trials</th><th class="n">Paid</th></tr></thead><tbody></tbody></table></div>
+<p class="nt1" id="fc_usage_note"></p>
+</section>
+<section class="card" id="fc_rankcard" data-title="FlipCue search ranks">
+<h2>Search ranks <span class="meta" id="fc_rankat"></span></h2>
+<div style="overflow-x:auto"><table id="fc_ranks"><thead><tr><th>Search</th><th class="n">Rank</th><th class="n">Change</th><th class="n">Best</th></tr></thead><tbody></tbody></table></div>
+<p class="nt1">App Store's own US search order, checked hourly, about 250 results deep.</p>
+</section>
+<section class="card" id="fc_ratecard" data-title="FlipCue ratings">
+<h2>Ratings &amp; reviews</h2>
+<p class="sline" id="fc_rline">–</p>
+<div id="fc_reviews"></div>
+</section>
+<section class="card" id="fc_arvcard" data-title="FlipCue Apple review">
+<h2>App version &amp; Apple review</h2>
+<p class="sline" id="fc_arvstatus">–</p>
+<div style="overflow-x:auto"><table id="fc_arvv"><thead><tr><th>Version</th><th>State</th><th>Made</th></tr></thead><tbody></tbody></table></div>
+<h3 class="subh">Review submissions</h3>
+<div style="overflow-x:auto"><table id="fc_arvs"><thead><tr><th>Sent</th><th>State</th></tr></thead><tbody></tbody></table></div>
 </section>
 </div>
 </div>
@@ -1299,6 +1389,80 @@ function ratingsCard() {
   $('rt_asklist').tBodies[0].innerHTML = rows.map((x) => `<tr><td>${md(x.day)}${x.time ? ' ' + esc(x.time) : ''}</td><td>${x.what.startsWith('<b>') ? x.what : esc(x.what)}</td><td>${x.version ? (x.version_approx ? '~' : '') + 'v' + esc(x.version) : '–'}</td><td>${esc(x.state || '–')}</td><td>${esc(x.user)}</td></tr>`).join('') || '<tr><td colspan="5">None yet</td></tr>';
   $('rt_asknote').textContent = 'From what the app sends RevenueCat: the LAST time each person was asked (and how many times in all), the trigger, and the Write-a-review button in Settings. Day = the phone\'s date; a clock time shows only when RevenueCat\'s update time falls on that date. ~v = version estimated from release dates (the person updated in between). Person = the short code in the People list. Test and Apple review devices are left out. ' + (E.with_sessions_attr ? E.with_sessions_attr + ' people also sent rating_prompt_sessions.' : 'No one has sent rating_prompt_sessions yet.');
 }
+
+// ---- 2026-12-04 FlipCue tab (David: "make a tab in the tracker webpage that i can see similiar details as drive drill")
+let fcWin = 'd7';
+try { fcWin = localStorage.getItem('fc.win') || 'd7'; } catch (e) {}
+function setApp(a, save) {
+  document.body.classList.toggle('fcmode', a === 'fc');
+  document.querySelectorAll('.appsw button').forEach((b) => b.classList.toggle('on', b.dataset.app === a));
+  if (save) { try { localStorage.setItem('tracker.app', a); } catch (e) {} history.replaceState(null, '', a === 'fc' ? '#flipcue' : location.pathname + location.search); window.scrollTo(0, 0); }
+}
+document.querySelectorAll('.appsw button').forEach((b) => b.onclick = () => setApp(b.dataset.app, true));
+(function () { let a = 'dd'; try { a = localStorage.getItem('tracker.app') || 'dd'; } catch (e) {} if (location.hash === '#flipcue') a = 'fc'; setApp(a, false); })();
+document.querySelectorAll('#fc_seg button').forEach((b) => b.onclick = () => { fcWin = b.dataset.w; try { localStorage.setItem('fc.win', fcWin); } catch (e) {} fcCard(); });
+function fcCard() {
+  const F = last.flipcue; if (!F) { $('fc_wlabel').textContent = 'No FlipCue data yet'; return; }
+  const md2 = (d) => d ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10)) : '–';
+  const W = F.windows || {}, w = W[fcWin] || {};
+  document.querySelectorAll('#fc_seg button').forEach((b) => b.classList.toggle('on', b.dataset.w === fcWin));
+  $('fc_wlabel').textContent = { d1: 'Today', d7: 'Last 7 days', d30: 'Last 30 days', all: 'All time' }[fcWin] + (w.first ? ' (' + md2(w.first) + (w.first !== w.last ? ' – ' + md2(w.last) : '') + ')' : '');
+  $('fc_dl').textContent = w.downloads ?? '–'; $('fc_tr').textContent = w.trials ?? '–'; $('fc_pd').textContent = w.paid ?? '–';
+  $('fc_kept').textContent = money(w.kept); $('fc_imp').textContent = w.ad_imp ?? '–'; $('fc_taps').textContent = w.ad_taps ?? '–';
+  $('fc_inst').textContent = w.installs_from_ads ?? '–'; $('fc_inst_sub').textContent = 'Apple ' + (w.ad_installs || 0) + ' · Meta ' + (w.meta_installs || 0);
+  $('fc_spend').textContent = money(w.spend); $('fc_spend_sub').textContent = 'Apple ' + money(w.ad_spend) + ' · Meta ' + money(w.meta_spend);
+  $('fc_cpi').textContent = w.cost_per_install == null ? '–' : money(w.cost_per_install);
+  const pl = $('fc_pl'); pl.textContent = w.profit == null ? '–' : (w.profit < 0 ? '−' : '') + money(Math.abs(w.profit)); pl.className = 'k ' + (w.profit < 0 ? 'down' : w.profit > 0 ? 'up' : '');
+  $('fc_sales_through').textContent = 'Apple sales counted through ' + md2(F.last_sales_day) + ' (Apple sends each day the next day)' + (fcWin === 'd1' ? ' · today shows ads only until Apple\'s file arrives' : '');
+  const R = F.ratings || {};
+  $('fc_rcount').textContent = R.count ?? '–'; $('fc_ravg').textContent = R.count ? Number(R.avg).toFixed(1) + ' stars' : '–';
+  const V = F.review || {}, vs = V.versions || [], live = vs.find((v) => v.label === 'Live'), act = vs.find((v) => v.active);
+  const arv = (live ? 'Live: ' + live.version : 'Live: –') + (act ? ' · ' + act.version + ': ' + act.label : '');
+  $('fc_arv').textContent = 'App Store: ' + arv; $('fc_arvstatus').textContent = arv + (V.checked ? ' · checked ' + V.checked : '');
+  $('fc_arvv').tBodies[0].innerHTML = vs.map((v) => `<tr${v.active ? ' style="font-weight:650"' : ''}><td>${esc(v.version)}</td><td>${esc(v.label)}${v.since ? '<div class="sub">since ' + esc(v.since) + '</div>' : ''}</td><td>${md2(v.created)}</td></tr>`).join('') || '<tr><td colspan="3">No data yet</td></tr>';
+  $('fc_arvs').tBodies[0].innerHTML = (V.submissions || []).map((s) => `<tr${s.active ? ' style="font-weight:650"' : ''}><td>${esc(s.submitted)}</td><td>${esc(s.label)}</td></tr>`).join('') || '<tr><td colspan="2">None</td></tr>';
+  // per day
+  const dash = (v) => v == null ? '–' : v;
+  const row = (r) => `<tr class="${r.report ? '' : 'nofile'}"><td>${md2(r.day)}</td><td class="n">${dash(r.downloads)}</td><td class="n">${dash(r.trials)}</td><td class="n">${dash(r.paid)}</td><td class="n">${r.report ? (r.kept ? money(r.kept) : '0') : '–'}</td><td class="n">${(r.ad_spend + r.meta_spend) ? money(r.ad_spend + r.meta_spend) : '0'}</td><td class="n">${r.ad_installs + r.meta_installs}</td></tr>`;
+  const D = F.days || [];
+  $('fc_days').tBodies[0].innerHTML = D.slice(0, 21).map(row).join('') || '<tr><td colspan="7">No data yet</td></tr>';
+  $('fc_days_old').tBodies[0].innerHTML = D.slice(21).map(row).join('');
+  // charges
+  const ch = [];
+  for (const r of D) for (const it of (r.items || [])) ch.push({ day: r.day, ...it });
+  $('fc_charges').tBodies[0].innerHTML = ch.map((c) => c.what === 'trial'
+    ? `<tr><td>${md2(c.day)}</td><td><span class="chip new">trial</span>${esc(c.sku.replace(/^flipcue_/, ''))}${c.units > 1 ? ' ×' + c.units : ''}</td><td class="n">$0</td><td class="n">–</td></tr>`
+    : `<tr><td>${md2(c.day)}</td><td><span class="chip charged">paid</span>${esc(c.sku.replace(/^flipcue_/, ''))}${c.kind === 'Renewal' ? ' (renewal)' : ''}${c.units > 1 ? ' ×' + c.units : ''}</td><td class="n">${money(c.price)}</td><td class="n">${money(c.kept)}</td></tr>`).join('') || '<tr><td colspan="4">No trials or charges yet</td></tr>';
+  const A = W.all || {};
+  $('fc_money_note').textContent = 'All time: ' + (A.paid || 0) + ' paid, ' + money(A.kept) + ' kept, ' + money(A.spend) + ' on ads → ' + (A.profit < 0 ? '−' : '') + money(Math.abs(A.profit || 0)) + '. Apple calls a first charge after a trial "Renewal".';
+  // Apple Ads
+  const T = F.ads_today || {};
+  $('fc_adstoday').textContent = 'Today (' + md2(T.day) + '): ' + money(T.spend) + ' · ' + (T.impressions || 0) + ' impressions · ' + (T.taps || 0) + ' taps · ' + (T.installs || 0) + ' installs';
+  $('fc_camps').tBodies[0].innerHTML = (F.campaigns || []).map((c) => `<tr><td>${esc(c.name)}<div class="sub">${esc((c.display || c.status || '').toLowerCase())}${c.first ? ' · ' + md2(c.first) + ' – ' + md2(c.last) : ' · no spend'}${c.budget ? ' · $' + c.budget + '/day' : ''}</div></td><td class="n">${money(c.spend)}</td><td class="n">${c.impressions}</td><td class="n">${c.taps}</td><td class="n">${c.installs}</td><td class="n">${c.installs ? money(c.spend / c.installs) : '–'}</td></tr>`).join('') || '<tr><td colspan="6">No campaigns</td></tr>';
+  $('fc_ads_note').textContent = 'Apple Ads, FlipCue campaigns only' + (F.ads_checked ? ', checked ' + F.ads_checked : '') + '. Installs include re-downloads.';
+  // Meta
+  const M = F.meta || {}, MC = M.installs_campaign || {};
+  $('fc_meta').innerHTML = `<p class="sline"><b>${esc(MC.name || 'Meta')}</b> · ${esc(MC.state || '')}${MC.daily_budget_usd ? ' · $' + MC.daily_budget_usd + '/day' : ''}</p>
+    <p class="sline">Spend <b>${money(M.spend_usd)}</b> · impressions <b>${M.impressions || 0}</b> · installs (Meta's count) <b>${M.installs || 0}</b>${M.installs ? ' · ' + money(M.spend_usd / M.installs) + ' each' : ''}</p>
+    <p class="sline" style="color:var(--mute)">Last read: ${esc(M.read_label || 'not read yet')}</p>`;
+  // funnel: app server counts
+  const U = F.usage || {};
+  $('fc_usage').tBodies[0].innerHTML = (U.rows || []).map((r) => `<tr><td>${md2(r.day)}</td><td class="n">${r.new_users}</td><td class="n">${r.scans}</td><td class="n">${r.trials}</td><td class="n">${r.purchases}</td></tr>`).join('') || '<tr><td colspan="5">Not read yet</td></tr>';
+  $('fc_usage_note').textContent = U.last_read ? 'From the FlipCue server, last read ' + clock(Date.parse(U.last_read)) + ' (flipcue_daily_usage.py, run by hand).' : '';
+  // ranks
+  const K = F.ranks || {};
+  $('fc_rankat').textContent = K.at ? '(' + ago(K.at) + ')' : '';
+  $('fc_ranks').tBodies[0].innerHTML = (K.rows || []).slice().sort((a, b) => (a.rank || 999) - (b.rank || 999)).map((r) => {
+    let c = '–';
+    if (r.rank && r.prev) { const x = r.prev - r.rank; c = x > 0 ? `<span class="up">▲${x}</span>` : x < 0 ? `<span class="down">▼${-x}</span>` : '–'; }
+    else if (r.rank && !r.prev) c = '<span class="up">new</span>'; else if (!r.rank && r.prev) c = '<span class="down">out</span>';
+    return `<tr><td>${esc(r.term)}</td><td class="n">${r.error ? 'error' : r.rank ? '#' + r.rank : 'not found'}</td><td class="n">${c}</td><td class="n">${r.best ? '#' + r.best : '–'}</td></tr>`;
+  }).join('') || '<tr><td colspan="4">First check runs within the hour</td></tr>';
+  // ratings + reviews
+  const RV = F.reviews || {};
+  $('fc_rline').textContent = (R.count ? R.count + ' ratings, average ' + Number(R.avg).toFixed(1) + ' stars' : 'No ratings yet') + ' · ' + (RV.count || 0) + ' written reviews' + (R.version ? ' · store shows version ' + R.version : '');
+  $('fc_reviews').innerHTML = (RV.rows || []).map((r) => `<div class="rv"><span class="st">${'★'.repeat(r.rating || 0)}${'☆'.repeat(5 - (r.rating || 0))}</span> <b>${esc(r.title)}</b><div>${esc(r.body)}</div><div class="sub">${esc(r.nickname)} · ${esc(r.territory)} · ${esc(r.when)}</div></div>`).join('');
+}
 async function load() {
   try {
     const d = await (await fetch(DATA + '?t=' + Date.now(), { cache: 'no-store' })).json();
@@ -1309,6 +1473,7 @@ async function load() {
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingsCard(); } catch (e) { console.error(e); }
     try { ascCard(); } catch (e) { console.error(e); }
+    try { fcCard(); } catch (e) { console.error(e); }
     chart(d.ads_through_today || []);
     $('days').tBodies[0].innerHTML = (d.ads_days || []).map((r) =>
       `<tr><td>${r.day.slice(5)}</td><td class="n">${r.impressions}</td><td class="n">${r.taps}</td><td class="n">${r.installs}</td><td class="n">${money(r.spend)}</td></tr>`).join('');
