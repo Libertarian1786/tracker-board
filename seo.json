@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-05T11:12:29+00:00",
+ "last_run": {
+  "run_at": "2026-12-05T11:12:29+00:00",
+  "day": "2026-12-05",
+  "state": "error",
+  "message": "Claude on the Mac is not signed in",
+  "checker": []
+ },
+ "recent_runs": [
+  {
+   "run_at": "2026-12-05T11:12:29+00:00",
+   "day": "2026-12-05",
+   "state": "error",
+   "message": "Claude on the Mac is not signed in",
+   "checker": []
+  }
+ ],
+ "guides_total": 0,
+ "guides": [],
+ "search_console": {
+  "read_at": "2026-12-05T11:12:26.329Z",
+  "ok": false,
+  "note": "no key installed yet"
+ }
+}
