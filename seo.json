@@ -1,0 +1,1230 @@
+{
+ "updated": "2026-12-25T19:30:08+00:00",
+ "last_run": {
+  "run_at": "2026-12-25T19:30:08+00:00",
+  "day": "2026-12-25",
+  "state": "ok",
+  "message": "2 guides already published today",
+  "checker": [
+   {
+    "file": "data/guides/dc-learner-permit-test-age-retakes-rules.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All six official sources loaded and every stated fact was found on them",
+     "English and Spanish state the same facts; no other DC guide exists and the state page lacks these rules",
+     "guides.py validates"
+    ]
+   },
+   {
+    "file": "data/guides/kentucky-motorcycle-permit-test-age-fee-rules.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All five official sources loaded (both statutes read as PDFs) and every stated fact was found on them",
+     "English and Spanish state the same facts; the existing Kentucky guide covers the car permit only, so this is not a duplicate",
+     "guides.py validates"
+    ]
+   }
+  ]
+ },
+ "recent_runs": [
+  {
+   "run_at": "2026-12-25T19:30:08+00:00",
+   "day": "2026-12-25",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/dc-learner-permit-test-age-retakes-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All six official sources loaded and every stated fact was found on them",
+      "English and Spanish state the same facts; no other DC guide exists and the state page lacks these rules",
+      "guides.py validates"
+     ]
+    },
+    {
+     "file": "data/guides/kentucky-motorcycle-permit-test-age-fee-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five official sources loaded (both statutes read as PDFs) and every stated fact was found on them",
+      "English and Spanish state the same facts; the existing Kentucky guide covers the car permit only, so this is not a duplicate",
+      "guides.py validates"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-25T15:30:18+00:00",
+   "day": "2026-12-25",
+   "state": "ok",
+   "message": "published: data/guides/dc-learner-permit-test-age-retakes-rules.json\ndata/guides/kentucky-motorcycle-permit-test-age-fee-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/dc-learner-permit-test-age-retakes-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All six official sources loaded and every stated fact was found on them",
+      "English and Spanish state the same facts; no other DC guide exists and the state page lacks these rules",
+      "guides.py validates"
+     ]
+    },
+    {
+     "file": "data/guides/kentucky-motorcycle-permit-test-age-fee-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five official sources loaded (both statutes read as PDFs) and every stated fact was found on them",
+      "English and Spanish state the same facts; the existing Kentucky guide covers the car permit only, so this is not a duplicate",
+      "guides.py validates"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-24T19:30:08+00:00",
+   "day": "2026-12-24",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/georgia-provisional-license-rules-after-permit.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources are official dds.georgia.gov pages and loaded; the ages, holding time, hours, curfew, passenger limits, retake waits, fee and suspension rules were found on them.",
+      "English and Spanish state the same facts, and the Spanish half is in Spanish.",
+      "Not a duplicate: the other Georgia guide covers the knowledge exam score, retakes, languages and permit documents; the state page covers the practice test. A few facts overlap (retake waits, English-only road test, signer)."
+     ]
+    },
+    {
+     "file": "data/guides/wyoming-learners-permit-age-documents-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 official WYDOT sources loaded (the PDF was read from its saved copy) and every stated fact was found on them.",
+      "English and Spanish state the same facts; the Spanish is natural, with English only as quoted official terms.",
+      "No other Wyoming guide exists, and the state page does not cover documents, fees, the intermediate permit steps or the hardship permit."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-24T15:29:59+00:00",
+   "day": "2026-12-24",
+   "state": "ok",
+   "message": "published: data/guides/georgia-provisional-license-rules-after-permit.json\ndata/guides/wyoming-learners-permit-age-documents-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/georgia-provisional-license-rules-after-permit.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources are official dds.georgia.gov pages and loaded; the ages, holding time, hours, curfew, passenger limits, retake waits, fee and suspension rules were found on them.",
+      "English and Spanish state the same facts, and the Spanish half is in Spanish.",
+      "Not a duplicate: the other Georgia guide covers the knowledge exam score, retakes, languages and permit documents; the state page covers the practice test. A few facts overlap (retake waits, English-only road test, signer)."
+     ]
+    },
+    {
+     "file": "data/guides/wyoming-learners-permit-age-documents-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 official WYDOT sources loaded (the PDF was read from its saved copy) and every stated fact was found on them.",
+      "English and Spanish state the same facts; the Spanish is natural, with English only as quoted official terms.",
+      "No other Wyoming guide exists, and the state page does not cover documents, fees, the intermediate permit steps or the hardship permit."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-23T19:30:06+00:00",
+   "day": "2026-12-23",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/montana-learner-license-age-hours-restrictions.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources load, are official (Montana OPI and Montana Code), and support the stated ages, hours, limits and penalties.",
+      "English and Spanish give the same facts; no other Montana guide exists and the state page does not cover these rules.",
+      "Main phrase is built on Band B 'permit practice test', is in the title and h1, and is used 5 times in English."
+     ]
+    },
+    {
+     "file": "data/guides/new-hampshire-learners-permit-drive-at-15-and-a-half.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load, are official New Hampshire statutes, and support the stated ages, hours, limits and penalties.",
+      "The RSA 263:17 sentence follows the statute's own wording, including its unclear 'or' before emancipation by marriage.",
+      "English and Spanish give the same facts; no other New Hampshire guide exists and the state page does not cover these rules."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-23T15:26:29+00:00",
+   "day": "2026-12-23",
+   "state": "ok",
+   "message": "published: data/guides/montana-learner-license-age-hours-restrictions.json\ndata/guides/new-hampshire-learners-permit-drive-at-15-and-a-half.json",
+   "checker": [
+    {
+     "file": "data/guides/montana-learner-license-age-hours-restrictions.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources load, are official (Montana OPI and Montana Code), and support the stated ages, hours, limits and penalties.",
+      "English and Spanish give the same facts; no other Montana guide exists and the state page does not cover these rules.",
+      "Main phrase is built on Band B 'permit practice test', is in the title and h1, and is used 5 times in English."
+     ]
+    },
+    {
+     "file": "data/guides/new-hampshire-learners-permit-drive-at-15-and-a-half.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load, are official New Hampshire statutes, and support the stated ages, hours, limits and penalties.",
+      "The RSA 263:17 sentence follows the statute's own wording, including its unclear 'or' before emancipation by marriage.",
+      "English and Spanish give the same facts; no other New Hampshire guide exists and the state page does not cover these rules."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-22T19:30:09+00:00",
+   "day": "2026-12-22",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/arkansas-driving-test-what-to-bring-what-fails.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All facts were found in the Arkansas State Police study guide (printed pages 84-86, plus the appointment page near the front). Both sources load and are official.",
+      "English and Spanish state the same facts, there is no duplicate, copy rules hold, the main phrase is used 5 times in English, and tools/guides.py validates.",
+      "note: Spanish explains 'licencia f\u00edsica' as 'no una foto ni una copia digital'; the English says only 'hard-copy license'. This explains the same term and is not treated as a different fact."
+     ]
+    },
+    {
+     "file": "data/guides/arkansas-instruction-permit-age-14-documents-vision-2-years.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All three sources load and are official Arkansas State Police pages or files; every stated age, number, fee, document and rule was found in the November 2026 study guide or the under-18 checklist.",
+      "English and Spanish state the same facts.",
+      "Not a duplicate: the other Arkansas guide covers the driving test, and the state page does not cover documents, vision standards, permit length or license steps."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-22T15:29:06+00:00",
+   "day": "2026-12-22",
+   "state": "ok",
+   "message": "published: data/guides/arkansas-driving-test-what-to-bring-what-fails.json\ndata/guides/arkansas-instruction-permit-age-14-documents-vision-2-years.json",
+   "checker": [
+    {
+     "file": "data/guides/arkansas-driving-test-what-to-bring-what-fails.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All facts were found in the Arkansas State Police study guide (printed pages 84-86, plus the appointment page near the front). Both sources load and are official.",
+      "English and Spanish state the same facts, there is no duplicate, copy rules hold, the main phrase is used 5 times in English, and tools/guides.py validates.",
+      "note: Spanish explains 'licencia f\u00edsica' as 'no una foto ni una copia digital'; the English says only 'hard-copy license'. This explains the same term and is not treated as a different fact."
+     ]
+    },
+    {
+     "file": "data/guides/arkansas-instruction-permit-age-14-documents-vision-2-years.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All three sources load and are official Arkansas State Police pages or files; every stated age, number, fee, document and rule was found in the November 2026 study guide or the under-18 checklist.",
+      "English and Spanish state the same facts.",
+      "Not a duplicate: the other Arkansas guide covers the driving test, and the state page does not cover documents, vision standards, permit length or license steps."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-21T19:30:11+00:00",
+   "day": "2026-12-21",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/hawaii-online-permit-test-25-questions-age-15-6-months.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official (hidot.hawaii.gov, honolulu.gov, kauai.gov) and loaded; every fact checked was found on them: 25 questions, English and Spanish, one-hour limit, age 15 years 6 months, desktop/laptop with webcam, no phone/tablet/touchscreen, registration details, county fee paid by credit card, adult present for under-18 registration and out of webcam view, interpreter at (808) 831-7921, 30 days after passing, Kauai document list and CS-L (DL) 239 rules, Honolulu $5.00 permit fee, one-year validity, no renewal by mail, licensed driver 21 or older, 180 days before road test for ages 16-17",
+      "English and Spanish give the same facts",
+      "Not a duplicate: no other Hawaii guide exists, and practice/hawaii/ gives no test length, online test rules or permit steps"
+     ]
+    },
+    {
+     "file": "data/guides/north-dakota-permit-test-languages-fees-holding-period.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official NDDOT pages (dot.nd.gov) and both loaded; every fact was found on them: $5 knowledge test per attempt, one attempt a day, $15 permit, $5 road test, the 14 languages, the 8 ASL/audio offices, application, vision, SSN and sponsor rules, the 14-15 rules (driver's ed, 1 year or 6 months before 1/1/2012, 50 hours, supervisor in front seat, no devices, family-owned vehicle or dual controls, passenger limit), the 16-17 rules (6 months, supervisor, no devices), the minor's cancellation FAQ (12 months under 16, 6 months under 18), minimum age 16 with a restricted license at 15, appointments required, and the driver manual",
+      "English and Spanish give the same facts in the body and FAQ",
+      "Not a duplicate: no other North Dakota guide exists, and the state page is a quiz that does not cover fees, languages, attempt limits or the permit rules by age"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-21T15:23:52+00:00",
+   "day": "2026-12-21",
+   "state": "ok",
+   "message": "published: data/guides/hawaii-online-permit-test-25-questions-age-15-6-months.json\ndata/guides/north-dakota-permit-test-languages-fees-holding-period.json",
+   "checker": [
+    {
+     "file": "data/guides/hawaii-online-permit-test-25-questions-age-15-6-months.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official (hidot.hawaii.gov, honolulu.gov, kauai.gov) and loaded; every fact checked was found on them: 25 questions, English and Spanish, one-hour limit, age 15 years 6 months, desktop/laptop with webcam, no phone/tablet/touchscreen, registration details, county fee paid by credit card, adult present for under-18 registration and out of webcam view, interpreter at (808) 831-7921, 30 days after passing, Kauai document list and CS-L (DL) 239 rules, Honolulu $5.00 permit fee, one-year validity, no renewal by mail, licensed driver 21 or older, 180 days before road test for ages 16-17",
+      "English and Spanish give the same facts",
+      "Not a duplicate: no other Hawaii guide exists, and practice/hawaii/ gives no test length, online test rules or permit steps"
+     ]
+    },
+    {
+     "file": "data/guides/north-dakota-permit-test-languages-fees-holding-period.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official NDDOT pages (dot.nd.gov) and both loaded; every fact was found on them: $5 knowledge test per attempt, one attempt a day, $15 permit, $5 road test, the 14 languages, the 8 ASL/audio offices, application, vision, SSN and sponsor rules, the 14-15 rules (driver's ed, 1 year or 6 months before 1/1/2012, 50 hours, supervisor in front seat, no devices, family-owned vehicle or dual controls, passenger limit), the 16-17 rules (6 months, supervisor, no devices), the minor's cancellation FAQ (12 months under 16, 6 months under 18), minimum age 16 with a restricted license at 15, appointments required, and the driver manual",
+      "English and Spanish give the same facts in the body and FAQ",
+      "Not a duplicate: no other North Dakota guide exists, and the state page is a quiz that does not cover fees, languages, attempt limits or the permit rules by age"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-20T19:30:07+00:00",
+   "day": "2026-12-20",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/louisiana-permit-test-40-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official expresslane.la.gov OMV pages and loaded (HTTP 200).",
+      "Every fact was found on a listed source: 40 questions and 80% (permits page), 80% (new licenses), tests given by the driver ed provider, TIP at 14 and needed before the tests, TIP driving only with an instructor, no cost to convert the TIP, permit at 15, the 15/16 hold times, 17 permit or full license, 180 days unless 17+, supervisors 21+ or sibling 18+, GDL PDF, no photocopies, minor and adult document lists, vision 20/40 wording difference, $32.25, $6.00 vs $8.00 service fee, translator allowed except CDL, no Spanish test listed.",
+      "EN and ES state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/new-mexico-instruction-permit-test-70-percent-50-hours.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official mvd.newmexico.gov pages and loaded (HTTP 200).",
+      "Every fact verified: 70% for class D/M and the 8-language list (Chapter 11); age 15, driver ed approved by the Traffic Safety Bureau, the 5 application items, 6-month hold, 50 hours with 10 at night, supervisor 21+ licensed 3 years, 4-year permit (Chapter 3); $10.00 fee and 30-day extension per violation (learner's permit page); twice per week, scores valid 5 years, 6-month wait after a third failure, dated 2016 (exam changes notice).",
+      "The guide correctly declines to give a question count; no source states one."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-20T15:26:29+00:00",
+   "day": "2026-12-20",
+   "state": "ok",
+   "message": "published: data/guides/louisiana-permit-test-40-questions-passing-score.json\ndata/guides/new-mexico-instruction-permit-test-70-percent-50-hours.json",
+   "checker": [
+    {
+     "file": "data/guides/louisiana-permit-test-40-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official expresslane.la.gov OMV pages and loaded (HTTP 200).",
+      "Every fact was found on a listed source: 40 questions and 80% (permits page), 80% (new licenses), tests given by the driver ed provider, TIP at 14 and needed before the tests, TIP driving only with an instructor, no cost to convert the TIP, permit at 15, the 15/16 hold times, 17 permit or full license, 180 days unless 17+, supervisors 21+ or sibling 18+, GDL PDF, no photocopies, minor and adult document lists, vision 20/40 wording difference, $32.25, $6.00 vs $8.00 service fee, translator allowed except CDL, no Spanish test listed.",
+      "EN and ES state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/new-mexico-instruction-permit-test-70-percent-50-hours.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official mvd.newmexico.gov pages and loaded (HTTP 200).",
+      "Every fact verified: 70% for class D/M and the 8-language list (Chapter 11); age 15, driver ed approved by the Traffic Safety Bureau, the 5 application items, 6-month hold, 50 hours with 10 at night, supervisor 21+ licensed 3 years, 4-year permit (Chapter 3); $10.00 fee and 30-day extension per violation (learner's permit page); twice per week, scores valid 5 years, 6-month wait after a third failure, dated 2016 (exam changes notice).",
+      "The guide correctly declines to give a question count; no source states one."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-19T19:30:07+00:00",
+   "day": "2026-12-19",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/alabama-learners-permit-age-fee-documents-stage-1.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 ALEA sources load (HTTP 200) and are official alea.gov pages.",
+      "Every fact is on a listed source: age 15+, written exam with passing grade based on the Driver Manual, no question count or pass score given, $5 exam and $36.25 license fees, no checks / cash or money orders, possibly higher county fees, the age-15 and 16+ document lists, primary list items, residence examples incl. utility bill under 90 days, 50-hour form or SDE course, front-seat supervisor 21+ or instructor, valid four years, and the Stage II age, 6 months, permission, road test, midnight-6 a.m. exceptions, passenger, handheld and six-month extension rules.",
+      "EN and ES give the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/delaware-permit-test-32-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official dmv.de.gov pages and all loaded (HTTP 200).",
+      "Written test page says verbatim: 32 questions, 26 correct to pass; answers from the Delaware Driver's Manual; 10-question sample with answer key. General FAQ page says verbatim: 30 questions, at least 24 correct. The guide reports both and flags the conflict accurately.",
+      "Every Level One permit fact is on the GDL page: age 16 to under 18 (or under 22 with an active IEP), DE Driver Education Certificate and DOE approval for out-of-state courses, sponsor liability, signing in front of a DMV employee, sponsor order, ID/legal presence/SSN, 2 residency proofs and the waiver, eye screening, $40.00 Class D fee, supervisor 25+ with 5 years on a Class D license, front-seat rule, 12-month passenger limit and family exception, 6 months supervised, 50 hours with 10 at night, 6 a.m. to 10 p.m. after 6 months and its exceptions, carry permit, seat belts, no phones, violation counts as driving without a license, automatic Class D after 12 months."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-19T15:28:13+00:00",
+   "day": "2026-12-19",
+   "state": "ok",
+   "message": "published: data/guides/alabama-learners-permit-age-fee-documents-stage-1.json\ndata/guides/delaware-permit-test-32-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/alabama-learners-permit-age-fee-documents-stage-1.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 ALEA sources load (HTTP 200) and are official alea.gov pages.",
+      "Every fact is on a listed source: age 15+, written exam with passing grade based on the Driver Manual, no question count or pass score given, $5 exam and $36.25 license fees, no checks / cash or money orders, possibly higher county fees, the age-15 and 16+ document lists, primary list items, residence examples incl. utility bill under 90 days, 50-hour form or SDE course, front-seat supervisor 21+ or instructor, valid four years, and the Stage II age, 6 months, permission, road test, midnight-6 a.m. exceptions, passenger, handheld and six-month extension rules.",
+      "EN and ES give the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/delaware-permit-test-32-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official dmv.de.gov pages and all loaded (HTTP 200).",
+      "Written test page says verbatim: 32 questions, 26 correct to pass; answers from the Delaware Driver's Manual; 10-question sample with answer key. General FAQ page says verbatim: 30 questions, at least 24 correct. The guide reports both and flags the conflict accurately.",
+      "Every Level One permit fact is on the GDL page: age 16 to under 18 (or under 22 with an active IEP), DE Driver Education Certificate and DOE approval for out-of-state courses, sponsor liability, signing in front of a DMV employee, sponsor order, ID/legal presence/SSN, 2 residency proofs and the waiver, eye screening, $40.00 Class D fee, supervisor 25+ with 5 years on a Class D license, front-seat rule, 12-month passenger limit and family exception, 6 months supervised, 50 hours with 10 at night, 6 a.m. to 10 p.m. after 6 months and its exceptions, carry permit, seat belts, no phones, violation counts as driving without a license, automatic Class D after 12 months."
+     ]
+    }
+   ]
+  }
+ ],
+ "guides_total": 40,
+ "guides": [
+  {
+   "added": "2026-12-25",
+   "title": "DC permit practice test and learner permit rules",
+   "url": "/guides/dc-learner-permit-test-age-retakes-rules/",
+   "url_es": "/es/guias/examen-permiso-de-aprendizaje-dc-edad-reglas/",
+   "states": [
+    "DC"
+   ]
+  },
+  {
+   "added": "2026-12-25",
+   "title": "Kentucky motorcycle permit test: who can take it and what comes next",
+   "url": "/guides/kentucky-motorcycle-permit-test-age-fee-rules/",
+   "url_es": "/es/guias/kentucky-permiso-de-motocicleta-examen-edad-costo-reglas/",
+   "states": [
+    "KY"
+   ]
+  },
+  {
+   "added": "2026-12-24",
+   "title": "Georgia learners permit practice test, then the rules for Class D",
+   "url": "/guides/georgia-provisional-license-rules-after-permit/",
+   "url_es": "/es/guias/georgia-licencia-provisional-reglas-despues-del-permiso/",
+   "states": [
+    "GA"
+   ]
+  },
+  {
+   "added": "2026-12-24",
+   "title": "Wyoming permit practice test and learner's permit rules",
+   "url": "/guides/wyoming-learners-permit-age-documents-rules/",
+   "url_es": "/es/guias/wyoming-permiso-de-aprendizaje-edad-documentos-reglas/",
+   "states": [
+    "WY"
+   ]
+  },
+  {
+   "added": "2026-12-23",
+   "title": "Montana permit practice test and teen learner license rules",
+   "url": "/guides/montana-learner-license-age-hours-restrictions/",
+   "url_es": "/es/guias/montana-licencia-de-aprendiz-edad-horas-restricciones/",
+   "states": [
+    "MT"
+   ]
+  },
+  {
+   "added": "2026-12-23",
+   "title": "New Hampshire permit practice test: do you need a permit to drive?",
+   "url": "/guides/new-hampshire-learners-permit-drive-at-15-and-a-half/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-new-hampshire-manejar-a-los-15-y-medio/",
+   "states": [
+    "NH"
+   ]
+  },
+  {
+   "added": "2026-12-22",
+   "title": "Arkansas Driving Test: What to Bring and What Can Fail You",
+   "url": "/guides/arkansas-driving-test-what-to-bring-what-fails/",
+   "url_es": "/es/guias/examen-practico-manejo-arkansas-que-llevar-que-reprueba/",
+   "states": [
+    "AR"
+   ]
+  },
+  {
+   "added": "2026-12-22",
+   "title": "Arkansas Permit Practice Test: How to Get Your Permit",
+   "url": "/guides/arkansas-instruction-permit-age-14-documents-vision-2-years/",
+   "url_es": "/es/guias/permiso-aprendizaje-arkansas-14-anos-documentos-vision/",
+   "states": [
+    "AR"
+   ]
+  },
+  {
+   "added": "2026-12-21",
+   "title": "Hawaii Permit Practice Test: How the Online Permit Test Works",
+   "url": "/guides/hawaii-online-permit-test-25-questions-age-15-6-months/",
+   "url_es": "/es/guias/examen-permiso-hawai-en-linea-25-preguntas/",
+   "states": [
+    "HI"
+   ]
+  },
+  {
+   "added": "2026-12-21",
+   "title": "North Dakota Permit Practice Test: Test Fee, Languages and Permit Rules",
+   "url": "/guides/north-dakota-permit-test-languages-fees-holding-period/",
+   "url_es": "/es/guias/examen-permiso-dakota-del-norte-idiomas-tarifas/",
+   "states": [
+    "ND"
+   ]
+  },
+  {
+   "added": "2026-12-20",
+   "title": "Louisiana permit practice test: 40 questions and what score passes",
+   "url": "/guides/louisiana-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-louisiana-40-preguntas-puntaje/",
+   "states": [
+    "LA"
+   ]
+  },
+  {
+   "added": "2026-12-20",
+   "title": "New Mexico permit practice test: passing score, age and permit rules",
+   "url": "/guides/new-mexico-instruction-permit-test-70-percent-50-hours/",
+   "url_es": "/es/guias/permiso-aprendizaje-nuevo-mexico-examen-70-por-ciento/",
+   "states": [
+    "NM"
+   ]
+  },
+  {
+   "added": "2026-12-19",
+   "title": "Alabama Learners Permit: What You Need for the Stage I Learner's License",
+   "url": "/guides/alabama-learners-permit-age-fee-documents-stage-1/",
+   "url_es": "/es/guias/alabama-permiso-aprendizaje-edad-tarifa-documentos/",
+   "states": [
+    "AL"
+   ]
+  },
+  {
+   "added": "2026-12-19",
+   "title": "Delaware Permit Practice Test: How Many Questions and What Score Passes",
+   "url": "/guides/delaware-permit-test-32-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-delaware-32-preguntas-puntaje/",
+   "states": [
+    "DE"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma learner permit: age, documents and rules",
+   "url": "/guides/oklahoma-learner-permit-age-documents-180-days/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-oklahoma-edad-documentos/",
+   "states": [
+    "OK"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma permit test: questions, passing score and online testing",
+   "url": "/guides/oklahoma-permit-test-20-questions-online-passing-score/",
+   "url_es": "/es/guias/examen-teorico-oklahoma-20-preguntas-en-linea/",
+   "states": [
+    "OK"
+   ]
+  },
+  {
+   "added": "2026-12-16",
+   "title": "Idaho DMV practice test: when teens take the knowledge test",
+   "url": "/guides/idaho-permit-test-when-teens-take-it-hours-fees/",
+   "url_es": "/es/guias/examen-permiso-idaho-adolescentes-horas-costos/",
+   "states": [
+    "ID"
+   ]
+  },
+  {
+   "added": "2026-12-16",
+   "title": "South Carolina DMV practice test: how to get a beginner's permit",
+   "url": "/guides/south-carolina-beginners-permit-test-age-fees-rules/",
+   "url_es": "/es/guias/examen-permiso-principiante-carolina-del-sur/",
+   "states": [
+    "SC"
+   ]
+  },
+  {
+   "added": "2026-12-15",
+   "title": "Kentucky permit practice test: 80% to pass, what to bring and the rules",
+   "url": "/guides/kentucky-permit-test-80-percent-age-documents/",
+   "url_es": "/es/guias/examen-permiso-kentucky-80-por-ciento-requisitos/",
+   "states": [
+    "KY"
+   ]
+  },
+  {
+   "added": "2026-12-15",
+   "title": "Ohio permit practice test: questions, passing score and retakes",
+   "url": "/guides/ohio-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-ohio-40-preguntas-puntaje/",
+   "states": [
+    "OH"
+   ]
+  },
+  {
+   "added": "2026-12-14",
+   "title": "Kansas permit practice test: permit age, rules and retakes",
+   "url": "/guides/kansas-instruction-permit-age-rules-retakes/",
+   "url_es": "/es/guias/permiso-aprendizaje-kansas-edad-reglas-examen/",
+   "states": [
+    "KS"
+   ]
+  },
+  {
+   "added": "2026-12-14",
+   "title": "Pennsylvania permit practice test: how many questions and what passes",
+   "url": "/guides/pennsylvania-permit-test-18-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-pennsylvania-18-preguntas-puntaje/",
+   "states": [
+    "PA"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "California DMV written test for drivers who already have a license",
+   "url": "/guides/california-dmv-written-test-attempts-retakes/",
+   "url_es": "/es/guias/examen-manejo-california-licencia-de-otro-estado-o-pais/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Colorado permit test online: can you take the written test at home?",
+   "url": "/guides/colorado-permit-test-online-at-home-retakes/",
+   "url_es": "/es/guias/examen-permiso-colorado-en-linea-desde-casa/",
+   "states": [
+    "CO"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Florida permit practice test and what a teen needs for a learner's license",
+   "url": "/guides/florida-learners-license-requirements-documents/",
+   "url_es": "/es/guias/permiso-aprendizaje-florida-requisitos-documentos/",
+   "states": [
+    "FL"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Washington permit practice test: how many questions and what score passes?",
+   "url": "/guides/washington-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-washington-40-preguntas-puntaje/",
+   "states": [
+    "WA"
+   ]
+  },
+  {
+   "added": "2026-12-12",
+   "title": "Indiana BMV practice test: what score passes and what comes next",
+   "url": "/guides/indiana-bmv-permit-test-passing-score-rules/",
+   "url_es": "/es/guias/examen-permiso-indiana-puntaje-reglas/",
+   "states": [
+    "IN"
+   ]
+  },
+  {
+   "added": "2026-12-12",
+   "title": "Nebraska DMV practice test and learner's permit: age, tests and fees",
+   "url": "/guides/nebraska-learners-permit-age-tests-fees/",
+   "url_es": "/es/guias/permiso-aprendizaje-nebraska-edad-examenes-costo/",
+   "states": [
+    "NE"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "New York DMV practice test: questions, passing score and how to take the real one",
+   "url": "/guides/new-york-permit-test-20-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-nueva-york-20-preguntas-puntaje/",
+   "states": [
+    "NY"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "Wisconsin DMV practice test: can you take the permit test online?",
+   "url": "/guides/wisconsin-permit-test-online-teens-retakes/",
+   "url_es": "/es/guias/examen-permiso-wisconsin-en-linea-adolescentes/",
+   "states": [
+    "WI"
+   ]
+  }
+ ],
+ "search_console": {
+  "read_at": "2026-12-25T19:30:08.109Z",
+  "ok": true,
+  "range": {
+   "startDate": "2026-11-26",
+   "endDate": "2026-12-23"
+  },
+  "clicks": 43,
+  "impressions": 19819,
+  "top_pages": [
+   {
+    "page": "/practice/new-jersey/",
+    "impressions": 674,
+    "clicks": 4,
+    "position": 61.9
+   },
+   {
+    "page": "/practice/missouri/",
+    "impressions": 562,
+    "clicks": 4,
+    "position": 60.5
+   },
+   {
+    "page": "/practice/georgia/",
+    "impressions": 529,
+    "clicks": 0,
+    "position": 60.6
+   },
+   {
+    "page": "/practice/kentucky/",
+    "impressions": 495,
+    "clicks": 0,
+    "position": 66.6
+   },
+   {
+    "page": "/practice/tennessee/",
+    "impressions": 487,
+    "clicks": 2,
+    "position": 57.3
+   },
+   {
+    "page": "/practice/virginia/",
+    "impressions": 448,
+    "clicks": 4,
+    "position": 50.6
+   },
+   {
+    "page": "/practice/wisconsin/",
+    "impressions": 424,
+    "clicks": 0,
+    "position": 61.9
+   },
+   {
+    "page": "/practice/colorado/",
+    "impressions": 421,
+    "clicks": 0,
+    "position": 66.8
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "practice permit test nj",
+    "impressions": 97,
+    "clicks": 0,
+    "position": 55.5
+   },
+   {
+    "query": "nj permit practice test",
+    "impressions": 95,
+    "clicks": 0,
+    "position": 59.9
+   },
+   {
+    "query": "practice permit test ga",
+    "impressions": 80,
+    "clicks": 0,
+    "position": 63.5
+   },
+   {
+    "query": "nj practice permit test",
+    "impressions": 77,
+    "clicks": 0,
+    "position": 62.4
+   },
+   {
+    "query": "georgia permit practice test",
+    "impressions": 72,
+    "clicks": 0,
+    "position": 65.7
+   },
+   {
+    "query": "idaho practice drivers test",
+    "impressions": 71,
+    "clicks": 0,
+    "position": 54.3
+   },
+   {
+    "query": "michigan permit practice test",
+    "impressions": 69,
+    "clicks": 0,
+    "position": 54.7
+   },
+   {
+    "query": "kentucky permit practice test",
+    "impressions": 65,
+    "clicks": 0,
+    "position": 72.1
+   }
+  ],
+  "days": [
+   {
+    "day": "2026-09-25",
+    "clicks": 0,
+    "impressions": 227
+   },
+   {
+    "day": "2026-09-26",
+    "clicks": 0,
+    "impressions": 282
+   },
+   {
+    "day": "2026-09-27",
+    "clicks": 1,
+    "impressions": 243
+   },
+   {
+    "day": "2026-09-28",
+    "clicks": 1,
+    "impressions": 177
+   },
+   {
+    "day": "2026-09-29",
+    "clicks": 1,
+    "impressions": 194
+   },
+   {
+    "day": "2026-09-30",
+    "clicks": 1,
+    "impressions": 184
+   },
+   {
+    "day": "2026-10-01",
+    "clicks": 0,
+    "impressions": 196
+   },
+   {
+    "day": "2026-10-02",
+    "clicks": 2,
+    "impressions": 252
+   },
+   {
+    "day": "2026-10-03",
+    "clicks": 1,
+    "impressions": 233
+   },
+   {
+    "day": "2026-10-04",
+    "clicks": 0,
+    "impressions": 232
+   },
+   {
+    "day": "2026-10-05",
+    "clicks": 1,
+    "impressions": 247
+   },
+   {
+    "day": "2026-10-06",
+    "clicks": 1,
+    "impressions": 251
+   },
+   {
+    "day": "2026-10-07",
+    "clicks": 2,
+    "impressions": 343
+   },
+   {
+    "day": "2026-10-08",
+    "clicks": 0,
+    "impressions": 224
+   },
+   {
+    "day": "2026-10-09",
+    "clicks": 0,
+    "impressions": 26
+   },
+   {
+    "day": "2026-10-10",
+    "clicks": 0,
+    "impressions": 4
+   },
+   {
+    "day": "2026-10-11",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-10-12",
+    "clicks": 1,
+    "impressions": 3
+   },
+   {
+    "day": "2026-10-13",
+    "clicks": 1,
+    "impressions": 5
+   },
+   {
+    "day": "2026-10-14",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-15",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-16",
+    "clicks": 0,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-17",
+    "clicks": 0,
+    "impressions": 10
+   },
+   {
+    "day": "2026-10-18",
+    "clicks": 1,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-19",
+    "clicks": 0,
+    "impressions": 9
+   },
+   {
+    "day": "2026-10-20",
+    "clicks": 0,
+    "impressions": 18
+   },
+   {
+    "day": "2026-10-21",
+    "clicks": 0,
+    "impressions": 16
+   },
+   {
+    "day": "2026-10-22",
+    "clicks": 3,
+    "impressions": 33
+   },
+   {
+    "day": "2026-10-23",
+    "clicks": 2,
+    "impressions": 27
+   },
+   {
+    "day": "2026-10-24",
+    "clicks": 0,
+    "impressions": 20
+   },
+   {
+    "day": "2026-10-25",
+    "clicks": 0,
+    "impressions": 19
+   },
+   {
+    "day": "2026-10-26",
+    "clicks": 0,
+    "impressions": 22
+   },
+   {
+    "day": "2026-10-27",
+    "clicks": 1,
+    "impressions": 11
+   },
+   {
+    "day": "2026-10-28",
+    "clicks": 0,
+    "impressions": 73
+   },
+   {
+    "day": "2026-10-29",
+    "clicks": 0,
+    "impressions": 221
+   },
+   {
+    "day": "2026-10-30",
+    "clicks": 2,
+    "impressions": 151
+   },
+   {
+    "day": "2026-10-31",
+    "clicks": 0,
+    "impressions": 337
+   },
+   {
+    "day": "2026-11-01",
+    "clicks": 0,
+    "impressions": 410
+   },
+   {
+    "day": "2026-11-02",
+    "clicks": 1,
+    "impressions": 262
+   },
+   {
+    "day": "2026-11-03",
+    "clicks": 0,
+    "impressions": 309
+   },
+   {
+    "day": "2026-11-04",
+    "clicks": 1,
+    "impressions": 285
+   },
+   {
+    "day": "2026-11-05",
+    "clicks": 0,
+    "impressions": 321
+   },
+   {
+    "day": "2026-11-06",
+    "clicks": 3,
+    "impressions": 318
+   },
+   {
+    "day": "2026-11-07",
+    "clicks": 0,
+    "impressions": 297
+   },
+   {
+    "day": "2026-11-08",
+    "clicks": 0,
+    "impressions": 356
+   },
+   {
+    "day": "2026-11-09",
+    "clicks": 0,
+    "impressions": 368
+   },
+   {
+    "day": "2026-11-10",
+    "clicks": 1,
+    "impressions": 313
+   },
+   {
+    "day": "2026-11-11",
+    "clicks": 2,
+    "impressions": 280
+   },
+   {
+    "day": "2026-11-12",
+    "clicks": 2,
+    "impressions": 445
+   },
+   {
+    "day": "2026-11-13",
+    "clicks": 0,
+    "impressions": 538
+   },
+   {
+    "day": "2026-11-14",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-11-15",
+    "clicks": 0,
+    "impressions": 509
+   },
+   {
+    "day": "2026-11-16",
+    "clicks": 0,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-17",
+    "clicks": 1,
+    "impressions": 528
+   },
+   {
+    "day": "2026-11-18",
+    "clicks": 0,
+    "impressions": 513
+   },
+   {
+    "day": "2026-11-19",
+    "clicks": 2,
+    "impressions": 531
+   },
+   {
+    "day": "2026-11-20",
+    "clicks": 1,
+    "impressions": 434
+   },
+   {
+    "day": "2026-11-21",
+    "clicks": 1,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-22",
+    "clicks": 0,
+    "impressions": 493
+   },
+   {
+    "day": "2026-11-23",
+    "clicks": 1,
+    "impressions": 366
+   },
+   {
+    "day": "2026-11-24",
+    "clicks": 1,
+    "impressions": 415
+   },
+   {
+    "day": "2026-11-25",
+    "clicks": 4,
+    "impressions": 575
+   },
+   {
+    "day": "2026-11-26",
+    "clicks": 0,
+    "impressions": 615
+   },
+   {
+    "day": "2026-11-27",
+    "clicks": 3,
+    "impressions": 602
+   },
+   {
+    "day": "2026-11-28",
+    "clicks": 2,
+    "impressions": 916
+   },
+   {
+    "day": "2026-11-29",
+    "clicks": 1,
+    "impressions": 901
+   },
+   {
+    "day": "2026-11-30",
+    "clicks": 0,
+    "impressions": 950
+   },
+   {
+    "day": "2026-12-01",
+    "clicks": 1,
+    "impressions": 912
+   },
+   {
+    "day": "2026-12-02",
+    "clicks": 0,
+    "impressions": 736
+   },
+   {
+    "day": "2026-12-03",
+    "clicks": 2,
+    "impressions": 545
+   },
+   {
+    "day": "2026-12-04",
+    "clicks": 4,
+    "impressions": 639
+   },
+   {
+    "day": "2026-12-05",
+    "clicks": 0,
+    "impressions": 725
+   },
+   {
+    "day": "2026-12-06",
+    "clicks": 0,
+    "impressions": 804
+   },
+   {
+    "day": "2026-12-07",
+    "clicks": 3,
+    "impressions": 715
+   },
+   {
+    "day": "2026-12-08",
+    "clicks": 1,
+    "impressions": 610
+   },
+   {
+    "day": "2026-12-09",
+    "clicks": 3,
+    "impressions": 850
+   },
+   {
+    "day": "2026-12-10",
+    "clicks": 3,
+    "impressions": 814
+   },
+   {
+    "day": "2026-12-11",
+    "clicks": 1,
+    "impressions": 812
+   },
+   {
+    "day": "2026-12-12",
+    "clicks": 4,
+    "impressions": 694
+   },
+   {
+    "day": "2026-12-13",
+    "clicks": 2,
+    "impressions": 607
+   },
+   {
+    "day": "2026-12-14",
+    "clicks": 3,
+    "impressions": 747
+   },
+   {
+    "day": "2026-12-15",
+    "clicks": 0,
+    "impressions": 643
+   },
+   {
+    "day": "2026-12-16",
+    "clicks": 4,
+    "impressions": 503
+   },
+   {
+    "day": "2026-12-17",
+    "clicks": 0,
+    "impressions": 502
+   },
+   {
+    "day": "2026-12-18",
+    "clicks": 1,
+    "impressions": 509
+   },
+   {
+    "day": "2026-12-19",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-12-20",
+    "clicks": 3,
+    "impressions": 533
+   },
+   {
+    "day": "2026-12-21",
+    "clicks": 0,
+    "impressions": 592
+   },
+   {
+    "day": "2026-12-22",
+    "clicks": 1,
+    "impressions": 613
+   },
+   {
+    "day": "2026-12-23",
+    "clicks": 1,
+    "impressions": 658
+   }
+  ]
+ }
+}
