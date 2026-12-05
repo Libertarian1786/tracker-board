@@ -1,0 +1,1219 @@
+{
+ "updated": "2027-01-01T19:30:15+00:00",
+ "last_run": {
+  "run_at": "2027-01-01T19:30:15+00:00",
+  "day": "2027-01-01",
+  "state": "ok",
+  "message": "2 guides already published today",
+  "checker": [
+   {
+    "file": "data/guides/new-jersey-teen-permit-rules-curfew-passengers-decals.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All three sources loaded and are on nj.gov. Curfew, passenger limit and exceptions, decals, phone ban, $100 fine, license steps, supervisor rules, practice hours and periods, BA-CSD form, 2-year limit, 14-day retake and 3.5-year renewal rule were all found on them.",
+     "The earlier Spanish problem is fixed: 'Share the Keys' now appears only in quotes next to its Spanish name.",
+     "note: the main phrase is the same as in new-jersey-permit-test-50-questions-passing-score.json, and the supervisor, practice hours and retake facts overlap with it. Curfew, exemption, decals, fine and basic license steps are new, so it is not a duplicate."
+    ]
+   },
+   {
+    "file": "data/guides/south-dakota-instruction-permit-age-14-rules.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All five sources loaded and are official South Dakota pages. Ages, 80 percent score, retake rule, $38 fee, time windows, 275 and 180 day waits, 50 hours, restricted permit rules, license at 16 and the 30-day suspension were all found on them.",
+     "Both earlier fact problems are fixed: the 30-day suspension now says it is for a violation before the 16th birthday, and the application line now only says which signatures are not allowed.",
+     "note: the law says 'Ten of the mandated hours must be in inclement weather'. The guide says 'at least 10', which is a fair reading."
+    ]
+   }
+  ]
+ },
+ "recent_runs": [
+  {
+   "run_at": "2027-01-01T19:30:15+00:00",
+   "day": "2027-01-01",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/new-jersey-teen-permit-rules-curfew-passengers-decals.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All three sources loaded and are on nj.gov. Curfew, passenger limit and exceptions, decals, phone ban, $100 fine, license steps, supervisor rules, practice hours and periods, BA-CSD form, 2-year limit, 14-day retake and 3.5-year renewal rule were all found on them.",
+      "The earlier Spanish problem is fixed: 'Share the Keys' now appears only in quotes next to its Spanish name.",
+      "note: the main phrase is the same as in new-jersey-permit-test-50-questions-passing-score.json, and the supervisor, practice hours and retake facts overlap with it. Curfew, exemption, decals, fine and basic license steps are new, so it is not a duplicate."
+     ]
+    },
+    {
+     "file": "data/guides/south-dakota-instruction-permit-age-14-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five sources loaded and are official South Dakota pages. Ages, 80 percent score, retake rule, $38 fee, time windows, 275 and 180 day waits, 50 hours, restricted permit rules, license at 16 and the 30-day suspension were all found on them.",
+      "Both earlier fact problems are fixed: the 30-day suspension now says it is for a violation before the 16th birthday, and the application line now only says which signatures are not allowed.",
+      "note: the law says 'Ten of the mandated hours must be in inclement weather'. The guide says 'at least 10', which is a fair reading."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2027-01-01T15:25:45+00:00",
+   "day": "2027-01-01",
+   "state": "ok",
+   "message": "published: data/guides/new-jersey-teen-permit-rules-curfew-passengers-decals.json\ndata/guides/south-dakota-instruction-permit-age-14-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/new-jersey-teen-permit-rules-curfew-passengers-decals.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All three sources loaded and are on nj.gov. Curfew, passenger limit and exceptions, decals, phone ban, $100 fine, license steps, supervisor rules, practice hours and periods, BA-CSD form, 2-year limit, 14-day retake and 3.5-year renewal rule were all found on them.",
+      "The earlier Spanish problem is fixed: 'Share the Keys' now appears only in quotes next to its Spanish name.",
+      "note: the main phrase is the same as in new-jersey-permit-test-50-questions-passing-score.json, and the supervisor, practice hours and retake facts overlap with it. Curfew, exemption, decals, fine and basic license steps are new, so it is not a duplicate."
+     ]
+    },
+    {
+     "file": "data/guides/south-dakota-instruction-permit-age-14-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five sources loaded and are official South Dakota pages. Ages, 80 percent score, retake rule, $38 fee, time windows, 275 and 180 day waits, 50 hours, restricted permit rules, license at 16 and the 30-day suspension were all found on them.",
+      "Both earlier fact problems are fixed: the 30-day suspension now says it is for a violation before the 16th birthday, and the application line now only says which signatures are not allowed.",
+      "note: the law says 'Ten of the mandated hours must be in inclement weather'. The guide says 'at least 10', which is a fair reading."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-31T19:38:19+00:00",
+   "day": "2026-12-31",
+   "state": "ok",
+   "message": "published: data/guides/wisconsin-motorcycle-permit-test-age-riding-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/wisconsin-motorcycle-permit-test-age-riding-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All six sources load and are official wisconsindot.gov pages; every number, age, fee, test rule and riding rule in the guide was found on them.",
+      "The earlier sponsor problem is fixed in both languages: a parent or guardian usually sponsors, other adults may sign in some cases, and proof of insurance applies in others. This matches the DMV sponsor page.",
+      "English and Spanish state the same facts. No duplicate: the other Wisconsin guide and the state page cover the car test. tools/guides.py validates (52 guides)."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-31T15:29:52+00:00",
+   "day": "2026-12-31",
+   "state": "ok",
+   "message": "published: data/guides/maryland-provisional-license-rules-after-permit.json",
+   "checker": [
+    {
+     "file": "data/guides/maryland-provisional-license-rules-after-permit.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All three MVA pages load and support every number, age, deadline and penalty stated; English and Spanish match.",
+      "Not a duplicate: the existing Maryland guide covers the knowledge test; the curfew, passenger, penalty and full-license rules here are new.",
+      "note: the 3-month group is 'diploma or equivalent' on the MVA page; the guide says only 'diploma'."
+     ]
+    },
+    {
+     "file": "data/guides/south-dakota-permit-age-14-hours-night-rules.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Check 6: the Spanish half leaves the state name in English ('South Dakota') throughout: title, description, h1, intro, body links, FAQ and source names. The Spanish name is 'Dakota del Sur', which the linked page /es/south-dakota/ uses; the site's North Dakota, South Carolina and New Mexico guides also use the Spanish state name. Fix: use 'Dakota del Sur' in all Spanish text, e.g. 'Examen de manejo de Dakota del Sur', and in search_phrases.",
+      "note: no factual errors found. All five sources load (the DPS manual was read as a PDF) and support the ages, hours, 275/180 days, 80% score, $38 fee, passenger limits and 31-day rule.",
+      "note: the DPS manual says the permit needs the vision and knowledge tests; the guide says only 'every part of the license exam except the driving test'. Naming the two tests would be clearer."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-30T19:30:08+00:00",
+   "day": "2026-12-30",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/georgia-motorcycle-permit-age-test-riding-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 9 dds.georgia.gov sources load and are official; every age, fee, term, document, exam and waiver fact was found on them, including that the waiver does not cover the vision test or fees (test and exams page) and that partnered school pricing may differ (safety program page).",
+      "English and Spanish state the same facts, and the Spanish is natural.",
+      "Not a duplicate: no other Georgia guide or the Georgia state page covers the Class MP motorcycle permit."
+     ]
+    },
+    {
+     "file": "data/guides/road-signs-test-shapes-and-colors-meaning.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Sign classes, shapes, colors, borders and night visibility all match MUTCD 11th Edition Revision 1, Chapter 2A (Tables 2A-1 and 2A-2, Sections 2A.03, 2A.04, 2A.10, 2A.21). Both sources load and are federal government pages.",
+      "note: overlaps the Virginia road signs guide on basic colors and shapes, but it is national and adds the circle, pennant, crossbuck, trapezoid, county route pentagon, purple, black and border rules.",
+      "note: the sentence 'A road signs practice test or a traffic signs test from any study site is practice only' carries two search phrases, but it also serves as the practice-only disclaimer, so it is not counted as stuffing."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-30T15:28:58+00:00",
+   "day": "2026-12-30",
+   "state": "ok",
+   "message": "published: data/guides/georgia-motorcycle-permit-age-test-riding-rules.json\ndata/guides/road-signs-test-shapes-and-colors-meaning.json",
+   "checker": [
+    {
+     "file": "data/guides/georgia-motorcycle-permit-age-test-riding-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 9 dds.georgia.gov sources load and are official; every age, fee, term, document, exam and waiver fact was found on them, including that the waiver does not cover the vision test or fees (test and exams page) and that partnered school pricing may differ (safety program page).",
+      "English and Spanish state the same facts, and the Spanish is natural.",
+      "Not a duplicate: no other Georgia guide or the Georgia state page covers the Class MP motorcycle permit."
+     ]
+    },
+    {
+     "file": "data/guides/road-signs-test-shapes-and-colors-meaning.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Sign classes, shapes, colors, borders and night visibility all match MUTCD 11th Edition Revision 1, Chapter 2A (Tables 2A-1 and 2A-2, Sections 2A.03, 2A.04, 2A.10, 2A.21). Both sources load and are federal government pages.",
+      "note: overlaps the Virginia road signs guide on basic colors and shapes, but it is national and adds the circle, pennant, crossbuck, trapezoid, county route pentagon, purple, black and border rules.",
+      "note: the sentence 'A road signs practice test or a traffic signs test from any study site is practice only' carries two search phrases, but it also serves as the practice-only disclaimer, so it is not counted as stuffing."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-29T19:30:07+00:00",
+   "day": "2026-12-29",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/michigan-permit-practice-test-teen-level-1-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources (MCL 257.310e and 257.602c) load, are official, and support every age, hour, curfew, passenger, phone and extension rule in the guide.",
+      "English and Spanish state the same facts; no other Michigan guide exists and the state page does not explain the Level 1 to 3 rules.",
+      "note: the page is about teen license rules, not the test itself; 'Michigan learners permit' (Band B) would describe it more closely than 'Michigan permit practice test' (also Band B)."
+     ]
+    },
+    {
+     "file": "data/guides/pennsylvania-motorcycle-permit-tests-limits-under-18.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load and are official (pa.gov, palegis.us); every stated number, age, fee, document and rule was found on them",
+      "English and Spanish halves state the same facts",
+      "Not a duplicate: the other Pennsylvania guide covers the car permit test, and the state page only links to motorcycle practice"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-29T15:30:59+00:00",
+   "day": "2026-12-29",
+   "state": "ok",
+   "message": "published: data/guides/michigan-permit-practice-test-teen-level-1-rules.json\ndata/guides/pennsylvania-motorcycle-permit-tests-limits-under-18.json",
+   "checker": [
+    {
+     "file": "data/guides/michigan-permit-practice-test-teen-level-1-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources (MCL 257.310e and 257.602c) load, are official, and support every age, hour, curfew, passenger, phone and extension rule in the guide.",
+      "English and Spanish state the same facts; no other Michigan guide exists and the state page does not explain the Level 1 to 3 rules.",
+      "note: the page is about teen license rules, not the test itself; 'Michigan learners permit' (Band B) would describe it more closely than 'Michigan permit practice test' (also Band B)."
+     ]
+    },
+    {
+     "file": "data/guides/pennsylvania-motorcycle-permit-tests-limits-under-18.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load and are official (pa.gov, palegis.us); every stated number, age, fee, document and rule was found on them",
+      "English and Spanish halves state the same facts",
+      "Not a duplicate: the other Pennsylvania guide covers the car permit test, and the state page only links to motorcycle practice"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-28T19:30:07+00:00",
+   "day": "2026-12-28",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/california-motorcycle-permit-age-course-restrictions.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources load, are California DMV pages, and support every stated fact in both languages.",
+      "No existing guide covers the California motorcycle permit, and the state page has only a link to motorcycle practice.",
+      "note: the '17 and a half to under 18' bullet (en and es) does not repeat that the motorcycle course is still required; the intro and the course section do say it."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-motorcycle-learners-permit-test-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load and are official (Virginia DMV or Code of Virginia); every stated number, age, fee and rule was found on them.",
+      "English and Spanish state the same facts; the Spanish half is in Spanish, with the program's official name quoted once.",
+      "No duplicate: the other two Virginia guides cover the car knowledge exam and road signs, and the state page only links to motorcycle practice."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-28T15:24:43+00:00",
+   "day": "2026-12-28",
+   "state": "ok",
+   "message": "published: data/guides/california-motorcycle-permit-age-course-restrictions.json\ndata/guides/virginia-motorcycle-learners-permit-test-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/california-motorcycle-permit-age-course-restrictions.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources load, are California DMV pages, and support every stated fact in both languages.",
+      "No existing guide covers the California motorcycle permit, and the state page has only a link to motorcycle practice.",
+      "note: the '17 and a half to under 18' bullet (en and es) does not repeat that the motorcycle course is still required; the intro and the course section do say it."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-motorcycle-learners-permit-test-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources load and are official (Virginia DMV or Code of Virginia); every stated number, age, fee and rule was found on them.",
+      "English and Spanish state the same facts; the Spanish half is in Spanish, with the program's official name quoted once.",
+      "No duplicate: the other two Virginia guides cover the car knowledge exam and road signs, and the state page only links to motorcycle practice."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-27T19:30:05+00:00",
+   "day": "2026-12-27",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/new-jersey-motorcycle-permit-age-fee-riding-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources load and are official nj.gov pages; every stated age, fee, time limit and rule was found on them. The rider course sentence is now correctly limited to people who already have a New Jersey driver license.",
+      "English and Spanish match; no duplicate guide; copy rules and phrase counts hold (main phrase 4 times per language, no supporting phrase more than 3); tools/guides.py validates.",
+      "note: \"road test\" is used exactly 3 times in the en text, which is the limit."
+     ]
+    },
+    {
+     "file": "data/guides/oregon-drivers-permit-to-provisional-license-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources load and are official oregon.gov DMV pages; every stated age, hour count, fee, document, time limit and restriction was found on them.",
+      "The remaining office items (vision test, proof of identity and address) are listed under option 3A, Drive Test with DMV; the Social Security number bullet is gone from both halves.",
+      "English and Spanish state the same rules; no duplicate of the 35-question Oregon guide or the state page; copy rules hold; tools/guides.py validates."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-27T15:28:00+00:00",
+   "day": "2026-12-27",
+   "state": "ok",
+   "message": "published: data/guides/new-jersey-motorcycle-permit-age-fee-riding-rules.json\ndata/guides/oregon-drivers-permit-to-provisional-license-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/new-jersey-motorcycle-permit-age-fee-riding-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources load and are official nj.gov pages; every stated age, fee, time limit and rule was found on them. The rider course sentence is now correctly limited to people who already have a New Jersey driver license.",
+      "English and Spanish match; no duplicate guide; copy rules and phrase counts hold (main phrase 4 times per language, no supporting phrase more than 3); tools/guides.py validates.",
+      "note: \"road test\" is used exactly 3 times in the en text, which is the limit."
+     ]
+    },
+    {
+     "file": "data/guides/oregon-drivers-permit-to-provisional-license-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources load and are official oregon.gov DMV pages; every stated age, hour count, fee, document, time limit and restriction was found on them.",
+      "The remaining office items (vision test, proof of identity and address) are listed under option 3A, Drive Test with DMV; the Social Security number bullet is gone from both halves.",
+      "English and Spanish state the same rules; no duplicate of the 35-question Oregon guide or the state page; copy rules hold; tools/guides.py validates."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-26T19:30:06+00:00",
+   "day": "2026-12-26",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/new-york-motorcycle-permit-test-score-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five dmv.ny.gov sources loaded and every stated fact was found on them; English and Spanish match; no duplicate guide; guides.py validates.",
+      "note: the restrictions page also bans permit holders from DMV road test areas; the guide's list of banned places leaves that out (not wrong, just incomplete).",
+      "note: the DMV pages never spell out that MJ means junior motorcycle; it follows from 'Class DJ or MJ junior license' and 'motorcycle learner permit (Class M, MJ or Limited MJ)'."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-road-signs-test-colors-shapes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Every fact was found in the official Virginia Driver's Manual (DMV 39, April 27, 2026), sections 1 and 2. The source loaded.",
+      "Not a duplicate: the existing Virginia guide covers scoring, retakes and languages; this one covers sign meanings. The state page does not explain sign colors or shapes.",
+      "tools/guides.py validates."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-26T15:30:38+00:00",
+   "day": "2026-12-26",
+   "state": "ok",
+   "message": "published: data/guides/new-york-motorcycle-permit-test-score-rules.json\ndata/guides/virginia-road-signs-test-colors-shapes.json",
+   "checker": [
+    {
+     "file": "data/guides/new-york-motorcycle-permit-test-score-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All five dmv.ny.gov sources loaded and every stated fact was found on them; English and Spanish match; no duplicate guide; guides.py validates.",
+      "note: the restrictions page also bans permit holders from DMV road test areas; the guide's list of banned places leaves that out (not wrong, just incomplete).",
+      "note: the DMV pages never spell out that MJ means junior motorcycle; it follows from 'Class DJ or MJ junior license' and 'motorcycle learner permit (Class M, MJ or Limited MJ)'."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-road-signs-test-colors-shapes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Every fact was found in the official Virginia Driver's Manual (DMV 39, April 27, 2026), sections 1 and 2. The source loaded.",
+      "Not a duplicate: the existing Virginia guide covers scoring, retakes and languages; this one covers sign meanings. The state page does not explain sign colors or shapes.",
+      "tools/guides.py validates."
+     ]
+    }
+   ]
+  }
+ ],
+ "guides_total": 54,
+ "guides": [
+  {
+   "added": "2027-01-01",
+   "title": "New Jersey permit practice test: the driving rules that come after you pass",
+   "url": "/guides/new-jersey-teen-permit-rules-curfew-passengers-decals/",
+   "url_es": "/es/guias/reglas-permiso-adolescentes-new-jersey-toque-de-queda/",
+   "states": [
+    "NJ"
+   ]
+  },
+  {
+   "added": "2027-01-01",
+   "title": "South Dakota permit practice test: the instruction permit rules from age 14",
+   "url": "/guides/south-dakota-instruction-permit-age-14-rules/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-south-dakota-14-anos-reglas/",
+   "states": [
+    "SD"
+   ]
+  },
+  {
+   "added": "2026-12-31",
+   "title": "Maryland permit practice test and the provisional license rules that come next",
+   "url": "/guides/maryland-provisional-license-rules-after-permit/",
+   "url_es": "/es/guias/licencia-provisional-maryland-reglas-despues-del-permiso/",
+   "states": [
+    "MD"
+   ]
+  },
+  {
+   "added": "2026-12-31",
+   "title": "Wisconsin motorcycle permit: test, age and riding rules",
+   "url": "/guides/wisconsin-motorcycle-permit-test-age-riding-rules/",
+   "url_es": "/es/guias/wisconsin-permiso-de-motocicleta-edad-examen-reglas/",
+   "states": [
+    "WI"
+   ]
+  },
+  {
+   "added": "2026-12-30",
+   "title": "Georgia motorcycle permit: age, tests and riding rules",
+   "url": "/guides/georgia-motorcycle-permit-age-test-riding-rules/",
+   "url_es": "/es/guias/permiso-de-motocicleta-georgia-edad-examen-reglas/",
+   "states": [
+    "GA"
+   ]
+  },
+  {
+   "added": "2026-12-30",
+   "title": "Road signs test: what sign shapes and colors mean",
+   "url": "/guides/road-signs-test-shapes-and-colors-meaning/",
+   "url_es": "/es/guias/examen-de-senales-de-transito-formas-y-colores/",
+   "states": []
+  },
+  {
+   "added": "2026-12-29",
+   "title": "Michigan permit practice test and the Level 1 rules teens need",
+   "url": "/guides/michigan-permit-practice-test-teen-level-1-rules/",
+   "url_es": "/es/guias/examen-manejo-michigan-reglas-nivel-1-adolescentes/",
+   "states": [
+    "MI"
+   ]
+  },
+  {
+   "added": "2026-12-29",
+   "title": "Pennsylvania motorcycle permit: how to get it and ride with it",
+   "url": "/guides/pennsylvania-motorcycle-permit-tests-limits-under-18/",
+   "url_es": "/es/guias/permiso-de-motocicleta-pennsylvania-reglas-menores/",
+   "states": [
+    "PA"
+   ]
+  },
+  {
+   "added": "2026-12-28",
+   "title": "California motorcycle permit: who can get it and what it allows",
+   "url": "/guides/california-motorcycle-permit-age-course-restrictions/",
+   "url_es": "/es/guias/california-permiso-de-motocicleta-edad-curso-reglas/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-28",
+   "title": "Virginia motorcycle permit: test, age and riding rules",
+   "url": "/guides/virginia-motorcycle-learners-permit-test-rules/",
+   "url_es": "/es/guias/virginia-permiso-de-motocicleta-examen-reglas/",
+   "states": [
+    "VA"
+   ]
+  },
+  {
+   "added": "2026-12-27",
+   "title": "New Jersey motorcycle permit: how to get it and what it allows",
+   "url": "/guides/new-jersey-motorcycle-permit-age-fee-riding-rules/",
+   "url_es": "/es/guias/new-jersey-permiso-de-motocicleta-edad-costo-reglas/",
+   "states": [
+    "NJ"
+   ]
+  },
+  {
+   "added": "2026-12-27",
+   "title": "Oregon drivers permit: what it takes to get a provisional license",
+   "url": "/guides/oregon-drivers-permit-to-provisional-license-rules/",
+   "url_es": "/es/guias/oregon-permiso-de-aprendizaje-a-licencia-provisional/",
+   "states": [
+    "OR"
+   ]
+  },
+  {
+   "added": "2026-12-26",
+   "title": "New York motorcycle permit test: passing score and riding rules",
+   "url": "/guides/new-york-motorcycle-permit-test-score-rules/",
+   "url_es": "/es/guias/new-york-permiso-de-motocicleta-examen-puntaje-reglas/",
+   "states": [
+    "NY"
+   ]
+  },
+  {
+   "added": "2026-12-26",
+   "title": "Virginia DMV practice test: the road signs you need to know",
+   "url": "/guides/virginia-road-signs-test-colors-shapes/",
+   "url_es": "/es/guias/virginia-senales-de-transito-colores-formas-examen/",
+   "states": [
+    "VA"
+   ]
+  },
+  {
+   "added": "2026-12-25",
+   "title": "DC permit practice test and learner permit rules",
+   "url": "/guides/dc-learner-permit-test-age-retakes-rules/",
+   "url_es": "/es/guias/examen-permiso-de-aprendizaje-dc-edad-reglas/",
+   "states": [
+    "DC"
+   ]
+  },
+  {
+   "added": "2026-12-25",
+   "title": "Kentucky motorcycle permit test: who can take it and what comes next",
+   "url": "/guides/kentucky-motorcycle-permit-test-age-fee-rules/",
+   "url_es": "/es/guias/kentucky-permiso-de-motocicleta-examen-edad-costo-reglas/",
+   "states": [
+    "KY"
+   ]
+  },
+  {
+   "added": "2026-12-24",
+   "title": "Georgia learners permit practice test, then the rules for Class D",
+   "url": "/guides/georgia-provisional-license-rules-after-permit/",
+   "url_es": "/es/guias/georgia-licencia-provisional-reglas-despues-del-permiso/",
+   "states": [
+    "GA"
+   ]
+  },
+  {
+   "added": "2026-12-24",
+   "title": "Wyoming permit practice test and learner's permit rules",
+   "url": "/guides/wyoming-learners-permit-age-documents-rules/",
+   "url_es": "/es/guias/wyoming-permiso-de-aprendizaje-edad-documentos-reglas/",
+   "states": [
+    "WY"
+   ]
+  },
+  {
+   "added": "2026-12-23",
+   "title": "Montana permit practice test and teen learner license rules",
+   "url": "/guides/montana-learner-license-age-hours-restrictions/",
+   "url_es": "/es/guias/montana-licencia-de-aprendiz-edad-horas-restricciones/",
+   "states": [
+    "MT"
+   ]
+  },
+  {
+   "added": "2026-12-23",
+   "title": "New Hampshire permit practice test: do you need a permit to drive?",
+   "url": "/guides/new-hampshire-learners-permit-drive-at-15-and-a-half/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-new-hampshire-manejar-a-los-15-y-medio/",
+   "states": [
+    "NH"
+   ]
+  },
+  {
+   "added": "2026-12-22",
+   "title": "Arkansas Driving Test: What to Bring and What Can Fail You",
+   "url": "/guides/arkansas-driving-test-what-to-bring-what-fails/",
+   "url_es": "/es/guias/examen-practico-manejo-arkansas-que-llevar-que-reprueba/",
+   "states": [
+    "AR"
+   ]
+  },
+  {
+   "added": "2026-12-22",
+   "title": "Arkansas Permit Practice Test: How to Get Your Permit",
+   "url": "/guides/arkansas-instruction-permit-age-14-documents-vision-2-years/",
+   "url_es": "/es/guias/permiso-aprendizaje-arkansas-14-anos-documentos-vision/",
+   "states": [
+    "AR"
+   ]
+  },
+  {
+   "added": "2026-12-21",
+   "title": "Hawaii Permit Practice Test: How the Online Permit Test Works",
+   "url": "/guides/hawaii-online-permit-test-25-questions-age-15-6-months/",
+   "url_es": "/es/guias/examen-permiso-hawai-en-linea-25-preguntas/",
+   "states": [
+    "HI"
+   ]
+  },
+  {
+   "added": "2026-12-21",
+   "title": "North Dakota Permit Practice Test: Test Fee, Languages and Permit Rules",
+   "url": "/guides/north-dakota-permit-test-languages-fees-holding-period/",
+   "url_es": "/es/guias/examen-permiso-dakota-del-norte-idiomas-tarifas/",
+   "states": [
+    "ND"
+   ]
+  },
+  {
+   "added": "2026-12-20",
+   "title": "Louisiana permit practice test: 40 questions and what score passes",
+   "url": "/guides/louisiana-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-louisiana-40-preguntas-puntaje/",
+   "states": [
+    "LA"
+   ]
+  },
+  {
+   "added": "2026-12-20",
+   "title": "New Mexico permit practice test: passing score, age and permit rules",
+   "url": "/guides/new-mexico-instruction-permit-test-70-percent-50-hours/",
+   "url_es": "/es/guias/permiso-aprendizaje-nuevo-mexico-examen-70-por-ciento/",
+   "states": [
+    "NM"
+   ]
+  },
+  {
+   "added": "2026-12-19",
+   "title": "Alabama Learners Permit: What You Need for the Stage I Learner's License",
+   "url": "/guides/alabama-learners-permit-age-fee-documents-stage-1/",
+   "url_es": "/es/guias/alabama-permiso-aprendizaje-edad-tarifa-documentos/",
+   "states": [
+    "AL"
+   ]
+  },
+  {
+   "added": "2026-12-19",
+   "title": "Delaware Permit Practice Test: How Many Questions and What Score Passes",
+   "url": "/guides/delaware-permit-test-32-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-delaware-32-preguntas-puntaje/",
+   "states": [
+    "DE"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma learner permit: age, documents and rules",
+   "url": "/guides/oklahoma-learner-permit-age-documents-180-days/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-oklahoma-edad-documentos/",
+   "states": [
+    "OK"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma permit test: questions, passing score and online testing",
+   "url": "/guides/oklahoma-permit-test-20-questions-online-passing-score/",
+   "url_es": "/es/guias/examen-teorico-oklahoma-20-preguntas-en-linea/",
+   "states": [
+    "OK"
+   ]
+  }
+ ],
+ "search_console": {
+  "read_at": "2027-01-01T19:30:14.590Z",
+  "ok": true,
+  "range": {
+   "startDate": "2026-12-03",
+   "endDate": "2026-12-30"
+  },
+  "clicks": 53,
+  "impressions": 20811,
+  "top_pages": [
+   {
+    "page": "/practice/new-jersey/",
+    "impressions": 793,
+    "clicks": 3,
+    "position": 64.5
+   },
+   {
+    "page": "/practice/new-york/",
+    "impressions": 602,
+    "clicks": 3,
+    "position": 58.8
+   },
+   {
+    "page": "/practice/virginia/",
+    "impressions": 580,
+    "clicks": 6,
+    "position": 56.9
+   },
+   {
+    "page": "/practice/missouri/",
+    "impressions": 526,
+    "clicks": 6,
+    "position": 55.1
+   },
+   {
+    "page": "/practice/tennessee/",
+    "impressions": 520,
+    "clicks": 3,
+    "position": 60
+   },
+   {
+    "page": "/practice/oregon/",
+    "impressions": 476,
+    "clicks": 0,
+    "position": 51.2
+   },
+   {
+    "page": "/practice/kentucky/",
+    "impressions": 463,
+    "clicks": 0,
+    "position": 71.9
+   },
+   {
+    "page": "/practice/ohio/",
+    "impressions": 434,
+    "clicks": 0,
+    "position": 60.7
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "nj permit practice test",
+    "impressions": 95,
+    "clicks": 0,
+    "position": 63.9
+   },
+   {
+    "query": "practice permit test nj",
+    "impressions": 95,
+    "clicks": 0,
+    "position": 61.4
+   },
+   {
+    "query": "nj practice permit test",
+    "impressions": 91,
+    "clicks": 0,
+    "position": 65.9
+   },
+   {
+    "query": "idaho practice drivers test",
+    "impressions": 73,
+    "clicks": 0,
+    "position": 54.5
+   },
+   {
+    "query": "michigan permit practice test",
+    "impressions": 71,
+    "clicks": 0,
+    "position": 53.3
+   },
+   {
+    "query": "missouri permit test practice",
+    "impressions": 68,
+    "clicks": 1,
+    "position": 52.1
+   },
+   {
+    "query": "practice permit test ga",
+    "impressions": 66,
+    "clicks": 0,
+    "position": 65.8
+   },
+   {
+    "query": "missouri permit practice test",
+    "impressions": 65,
+    "clicks": 0,
+    "position": 60.9
+   }
+  ],
+  "days": [
+   {
+    "day": "2026-10-02",
+    "clicks": 2,
+    "impressions": 252
+   },
+   {
+    "day": "2026-10-03",
+    "clicks": 1,
+    "impressions": 233
+   },
+   {
+    "day": "2026-10-04",
+    "clicks": 0,
+    "impressions": 232
+   },
+   {
+    "day": "2026-10-05",
+    "clicks": 1,
+    "impressions": 247
+   },
+   {
+    "day": "2026-10-06",
+    "clicks": 1,
+    "impressions": 251
+   },
+   {
+    "day": "2026-10-07",
+    "clicks": 2,
+    "impressions": 343
+   },
+   {
+    "day": "2026-10-08",
+    "clicks": 0,
+    "impressions": 224
+   },
+   {
+    "day": "2026-10-09",
+    "clicks": 0,
+    "impressions": 26
+   },
+   {
+    "day": "2026-10-10",
+    "clicks": 0,
+    "impressions": 4
+   },
+   {
+    "day": "2026-10-11",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-10-12",
+    "clicks": 1,
+    "impressions": 3
+   },
+   {
+    "day": "2026-10-13",
+    "clicks": 1,
+    "impressions": 5
+   },
+   {
+    "day": "2026-10-14",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-15",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-16",
+    "clicks": 0,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-17",
+    "clicks": 0,
+    "impressions": 10
+   },
+   {
+    "day": "2026-10-18",
+    "clicks": 1,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-19",
+    "clicks": 0,
+    "impressions": 9
+   },
+   {
+    "day": "2026-10-20",
+    "clicks": 0,
+    "impressions": 18
+   },
+   {
+    "day": "2026-10-21",
+    "clicks": 0,
+    "impressions": 16
+   },
+   {
+    "day": "2026-10-22",
+    "clicks": 3,
+    "impressions": 33
+   },
+   {
+    "day": "2026-10-23",
+    "clicks": 2,
+    "impressions": 27
+   },
+   {
+    "day": "2026-10-24",
+    "clicks": 0,
+    "impressions": 20
+   },
+   {
+    "day": "2026-10-25",
+    "clicks": 0,
+    "impressions": 19
+   },
+   {
+    "day": "2026-10-26",
+    "clicks": 0,
+    "impressions": 22
+   },
+   {
+    "day": "2026-10-27",
+    "clicks": 1,
+    "impressions": 11
+   },
+   {
+    "day": "2026-10-28",
+    "clicks": 0,
+    "impressions": 73
+   },
+   {
+    "day": "2026-10-29",
+    "clicks": 0,
+    "impressions": 221
+   },
+   {
+    "day": "2026-10-30",
+    "clicks": 2,
+    "impressions": 151
+   },
+   {
+    "day": "2026-10-31",
+    "clicks": 0,
+    "impressions": 337
+   },
+   {
+    "day": "2026-11-01",
+    "clicks": 0,
+    "impressions": 410
+   },
+   {
+    "day": "2026-11-02",
+    "clicks": 1,
+    "impressions": 262
+   },
+   {
+    "day": "2026-11-03",
+    "clicks": 0,
+    "impressions": 309
+   },
+   {
+    "day": "2026-11-04",
+    "clicks": 1,
+    "impressions": 285
+   },
+   {
+    "day": "2026-11-05",
+    "clicks": 0,
+    "impressions": 321
+   },
+   {
+    "day": "2026-11-06",
+    "clicks": 3,
+    "impressions": 318
+   },
+   {
+    "day": "2026-11-07",
+    "clicks": 0,
+    "impressions": 297
+   },
+   {
+    "day": "2026-11-08",
+    "clicks": 0,
+    "impressions": 356
+   },
+   {
+    "day": "2026-11-09",
+    "clicks": 0,
+    "impressions": 368
+   },
+   {
+    "day": "2026-11-10",
+    "clicks": 1,
+    "impressions": 313
+   },
+   {
+    "day": "2026-11-11",
+    "clicks": 2,
+    "impressions": 280
+   },
+   {
+    "day": "2026-11-12",
+    "clicks": 2,
+    "impressions": 445
+   },
+   {
+    "day": "2026-11-13",
+    "clicks": 0,
+    "impressions": 538
+   },
+   {
+    "day": "2026-11-14",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-11-15",
+    "clicks": 0,
+    "impressions": 509
+   },
+   {
+    "day": "2026-11-16",
+    "clicks": 0,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-17",
+    "clicks": 1,
+    "impressions": 528
+   },
+   {
+    "day": "2026-11-18",
+    "clicks": 0,
+    "impressions": 513
+   },
+   {
+    "day": "2026-11-19",
+    "clicks": 2,
+    "impressions": 531
+   },
+   {
+    "day": "2026-11-20",
+    "clicks": 1,
+    "impressions": 434
+   },
+   {
+    "day": "2026-11-21",
+    "clicks": 1,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-22",
+    "clicks": 0,
+    "impressions": 493
+   },
+   {
+    "day": "2026-11-23",
+    "clicks": 1,
+    "impressions": 366
+   },
+   {
+    "day": "2026-11-24",
+    "clicks": 1,
+    "impressions": 415
+   },
+   {
+    "day": "2026-11-25",
+    "clicks": 4,
+    "impressions": 575
+   },
+   {
+    "day": "2026-11-26",
+    "clicks": 0,
+    "impressions": 615
+   },
+   {
+    "day": "2026-11-27",
+    "clicks": 3,
+    "impressions": 602
+   },
+   {
+    "day": "2026-11-28",
+    "clicks": 2,
+    "impressions": 916
+   },
+   {
+    "day": "2026-11-29",
+    "clicks": 1,
+    "impressions": 901
+   },
+   {
+    "day": "2026-11-30",
+    "clicks": 0,
+    "impressions": 950
+   },
+   {
+    "day": "2026-12-01",
+    "clicks": 1,
+    "impressions": 912
+   },
+   {
+    "day": "2026-12-02",
+    "clicks": 0,
+    "impressions": 736
+   },
+   {
+    "day": "2026-12-03",
+    "clicks": 2,
+    "impressions": 545
+   },
+   {
+    "day": "2026-12-04",
+    "clicks": 4,
+    "impressions": 639
+   },
+   {
+    "day": "2026-12-05",
+    "clicks": 0,
+    "impressions": 725
+   },
+   {
+    "day": "2026-12-06",
+    "clicks": 0,
+    "impressions": 804
+   },
+   {
+    "day": "2026-12-07",
+    "clicks": 3,
+    "impressions": 715
+   },
+   {
+    "day": "2026-12-08",
+    "clicks": 1,
+    "impressions": 610
+   },
+   {
+    "day": "2026-12-09",
+    "clicks": 3,
+    "impressions": 850
+   },
+   {
+    "day": "2026-12-10",
+    "clicks": 3,
+    "impressions": 814
+   },
+   {
+    "day": "2026-12-11",
+    "clicks": 1,
+    "impressions": 812
+   },
+   {
+    "day": "2026-12-12",
+    "clicks": 4,
+    "impressions": 694
+   },
+   {
+    "day": "2026-12-13",
+    "clicks": 2,
+    "impressions": 607
+   },
+   {
+    "day": "2026-12-14",
+    "clicks": 3,
+    "impressions": 747
+   },
+   {
+    "day": "2026-12-15",
+    "clicks": 0,
+    "impressions": 643
+   },
+   {
+    "day": "2026-12-16",
+    "clicks": 4,
+    "impressions": 503
+   },
+   {
+    "day": "2026-12-17",
+    "clicks": 0,
+    "impressions": 502
+   },
+   {
+    "day": "2026-12-18",
+    "clicks": 1,
+    "impressions": 509
+   },
+   {
+    "day": "2026-12-19",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-12-20",
+    "clicks": 3,
+    "impressions": 533
+   },
+   {
+    "day": "2026-12-21",
+    "clicks": 0,
+    "impressions": 592
+   },
+   {
+    "day": "2026-12-22",
+    "clicks": 1,
+    "impressions": 613
+   },
+   {
+    "day": "2026-12-23",
+    "clicks": 1,
+    "impressions": 658
+   },
+   {
+    "day": "2026-12-24",
+    "clicks": 3,
+    "impressions": 735
+   },
+   {
+    "day": "2026-12-25",
+    "clicks": 1,
+    "impressions": 796
+   },
+   {
+    "day": "2026-12-26",
+    "clicks": 4,
+    "impressions": 668
+   },
+   {
+    "day": "2026-12-27",
+    "clicks": 1,
+    "impressions": 772
+   },
+   {
+    "day": "2026-12-28",
+    "clicks": 3,
+    "impressions": 1210
+   },
+   {
+    "day": "2026-12-29",
+    "clicks": 5,
+    "impressions": 1244
+   },
+   {
+    "day": "2026-12-30",
+    "clicks": 0,
+    "impressions": 1129
+   }
+  ]
+ }
+}
