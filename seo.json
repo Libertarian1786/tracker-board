@@ -1,0 +1,998 @@
+{
+ "updated": "2026-12-12T15:27:27+00:00",
+ "last_run": {
+  "run_at": "2026-12-12T15:27:27+00:00",
+  "day": "2026-12-12",
+  "state": "ok",
+  "message": "published: data/guides/indiana-bmv-permit-test-passing-score-rules.json\ndata/guides/nebraska-learners-permit-age-tests-fees.json",
+  "checker": [
+   {
+    "file": "data/guides/indiana-bmv-permit-test-passing-score-rules.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All 5 in.gov/bmv sources load (HTTP 200) and are official; every fact checked was found: 80 percent on each of two parts, retake next business day, result valid 180 days, no appointment, arrive 30 minutes before close, one interpreter, ages 15/16, residency two documents, supervisor 25 / spouse 21, 50 hours with 10 at night, permit held 180 days, 16 or 16 years 270 days, 10 p.m.-5 a.m. and passenger limits for 180 days, curfew exceptions",
+     "English and Spanish halves state the same facts",
+     "Not a duplicate: no other Indiana guide; practice/indiana/ is a quiz page without the exam rules or permit/probationary steps"
+    ]
+   },
+   {
+    "file": "data/guides/nebraska-learners-permit-age-tests-fees.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All 7 sources are dmv.nebraska.gov pages and all loaded",
+     "Every age, fee, test, document, waiver, validity period, POP restriction and Class O fact checked out on the listed pages (LPD apply 60 days before 15, $8+$5=$13, 1 year; LPE from 14, 6 months, $13; SCP 14y2m, city of 5,000, expires 16y3m; POP 16, 6 months held, under 3 points, 50 hours with 10 at night, 6 a.m. to midnight, 1 passenger under 19 in first 6 months, $20; Class O 17; Spanish car manual; online practice test)",
+     "English and Spanish halves state the same facts"
+    ]
+   }
+  ]
+ },
+ "recent_runs": [
+  {
+   "run_at": "2026-12-12T15:27:27+00:00",
+   "day": "2026-12-12",
+   "state": "ok",
+   "message": "published: data/guides/indiana-bmv-permit-test-passing-score-rules.json\ndata/guides/nebraska-learners-permit-age-tests-fees.json",
+   "checker": [
+    {
+     "file": "data/guides/indiana-bmv-permit-test-passing-score-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 in.gov/bmv sources load (HTTP 200) and are official; every fact checked was found: 80 percent on each of two parts, retake next business day, result valid 180 days, no appointment, arrive 30 minutes before close, one interpreter, ages 15/16, residency two documents, supervisor 25 / spouse 21, 50 hours with 10 at night, permit held 180 days, 16 or 16 years 270 days, 10 p.m.-5 a.m. and passenger limits for 180 days, curfew exceptions",
+      "English and Spanish halves state the same facts",
+      "Not a duplicate: no other Indiana guide; practice/indiana/ is a quiz page without the exam rules or permit/probationary steps"
+     ]
+    },
+    {
+     "file": "data/guides/nebraska-learners-permit-age-tests-fees.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources are dmv.nebraska.gov pages and all loaded",
+      "Every age, fee, test, document, waiver, validity period, POP restriction and Class O fact checked out on the listed pages (LPD apply 60 days before 15, $8+$5=$13, 1 year; LPE from 14, 6 months, $13; SCP 14y2m, city of 5,000, expires 16y3m; POP 16, 6 months held, under 3 points, 50 hours with 10 at night, 6 a.m. to midnight, 1 passenger under 19 in first 6 months, $20; Class O 17; Spanish car manual; online practice test)",
+      "English and Spanish halves state the same facts"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-11T19:30:07+00:00",
+   "day": "2026-12-11",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/new-york-permit-test-20-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are dmv.ny.gov pages and all loaded",
+      "Every fact checked was found on a listed source: 20 questions, 14 to pass, 2 of 4 sign questions; 20/40 vision; touch screen or paper; 20 languages including Spanish; online test for under 18 with a 3-business-day review; school program at 15 and 11 months; MV-44, ID-44, MV-45; fee table rows and MCTD counties; Enhanced permit $30 more; supervisor 21+; NYC, Long Island and Upstate permit rules; Westchester parkways; 6 months, 50 hours with 15 after sunset, MV-262; learner permit at 16",
+      "English and Spanish give the same facts"
+     ]
+    },
+    {
+     "file": "data/guides/wisconsin-permit-test-online-teens-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are wisconsindot.gov pages and all loaded",
+      "Every fact checked was found on a listed source: online Class D test for ages 15-17; classroom training plus school notice (from the release); parent monitoring; laptop or desktop with webcam, no tablet or phone; random photos; $10 per test; English and Spanish; two-part test; 80% to pass (from the release); two online tries, then the third at a service center; emailed certificate; no appointments; about 45 minutes; touch screen or paper; audio help; no testing at Milwaukee Downtown or Sauk City; the 11 languages; retry the next day, 5 tries a year, then special permission; $0 knowledge test and $35 permit; 18-month permit; the under-18 requirements; supervisor rules; 50 hours with 10 in darkness, 6 months, no tickets",
+      "English and Spanish give the same facts"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-11T15:27:36+00:00",
+   "day": "2026-12-11",
+   "state": "ok",
+   "message": "published: data/guides/new-york-permit-test-20-questions-passing-score.json\ndata/guides/wisconsin-permit-test-online-teens-retakes.json",
+   "checker": [
+    {
+     "file": "data/guides/new-york-permit-test-20-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are dmv.ny.gov pages and all loaded",
+      "Every fact checked was found on a listed source: 20 questions, 14 to pass, 2 of 4 sign questions; 20/40 vision; touch screen or paper; 20 languages including Spanish; online test for under 18 with a 3-business-day review; school program at 15 and 11 months; MV-44, ID-44, MV-45; fee table rows and MCTD counties; Enhanced permit $30 more; supervisor 21+; NYC, Long Island and Upstate permit rules; Westchester parkways; 6 months, 50 hours with 15 after sunset, MV-262; learner permit at 16",
+      "English and Spanish give the same facts"
+     ]
+    },
+    {
+     "file": "data/guides/wisconsin-permit-test-online-teens-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are wisconsindot.gov pages and all loaded",
+      "Every fact checked was found on a listed source: online Class D test for ages 15-17; classroom training plus school notice (from the release); parent monitoring; laptop or desktop with webcam, no tablet or phone; random photos; $10 per test; English and Spanish; two-part test; 80% to pass (from the release); two online tries, then the third at a service center; emailed certificate; no appointments; about 45 minutes; touch screen or paper; audio help; no testing at Milwaukee Downtown or Sauk City; the 11 languages; retry the next day, 5 tries a year, then special permission; $0 knowledge test and $35 permit; 18-month permit; the under-18 requirements; supervisor rules; 50 hours with 10 in darkness, 6 months, no tickets",
+      "English and Spanish give the same facts"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-10T19:36:06+00:00",
+   "day": "2026-12-10",
+   "state": "ok",
+   "message": "published: data/guides/maryland-permit-test-25-questions-passing-score.json\ndata/guides/new-jersey-permit-test-50-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/maryland-permit-test-25-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official mva.maryland.gov pages and loaded (HTTP 200).",
+      "Every stated fact was found on a listed source: 25 questions, 20 minutes, 88%, Class M and moped also 25, no knowledge test fee, retest next business day or after 7 calendar days, how to schedule a retest, languages including Spanish and ASL, interpreters allowed, manual in English and Spanish, age 15y9m, documents, DL-300/DL-300A for under 16, $65 permit fee, supervisor 21+ with 3 years licensed, 60/10 and 14/3 hours, 30+6 driver ed, 9 months/3 months/45 days holding periods, consent for under 18.",
+      "English and Spanish give the same facts. The Spanish is natural and fully in Spanish."
+     ]
+    },
+    {
+     "file": "data/guides/new-jersey-permit-test-50-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources are official nj.gov/mvc pages and loaded (HTTP 200).",
+      "Every stated fact was found on a listed source: 50 questions, 80% = 40 correct, retest in 7 days (firstlic and youngadult), 13 written-test languages, oral tests in English and Spanish, interpreter arranged and paid by MVC within 4-6 weeks, examination permit then appointment, 6 Points ID/residency/SSN-ITIN-affidavit/BA-208, certified translation, 20/50 vision with lens restriction and ST-14, special permit at 16, license at 17, 6/3 months supervised, supervisor rules, passenger limit, phone ban including hands-free, seat belts, 50 hours with 10 in darkness under 21, 2-year permit window, 14-day road test retest.",
+      "English and Spanish give the same facts. The Spanish is natural and fully in Spanish. 'examination permit' and '6 Points of ID' appear only as quoted official terms next to the Spanish."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-10T15:25:27+00:00",
+   "day": "2026-12-10",
+   "state": "ok",
+   "message": "checker rejected today's draft(s), also after the fix rounds",
+   "checker": [
+    {
+     "file": "data/guides/tennessee-learner-permit-what-to-bring-under-18.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Sources did not load: all 3 listed tn.gov pages (teengdl.html, helpful-information/fees.html, teengdl/knowledge-test-online.html) returned HTTP 403 Forbidden to WebFetch. Archived copies on web.archive.org were blocked, and curl was not approved in this session. No fact could be checked on a source. Unverified facts include: age 15, no photocopies, 1 citizenship/legal presence proof, 1 SSN proof, 2 residency proofs, online pre-approval within up to 5 business days, the parent affidavit and financial responsibility form, the SR22 responsible-party rule, the previous-state school letter signed within 30 days, $10.50 under-18 fee, the $4.00 county clerk fee, and the 180-day hold.",
+      "English and Spanish give the same facts. Minor: the EN link sentence adds 'and the online knowledge test', which the ES link text leaves out. This is not a fact difference.",
+      "Not a duplicate. The other guides cover other states. practice/tennessee/index.html has no document list, parent rules, school proof or fees."
+     ]
+    },
+    {
+     "file": "data/guides/tennessee-permit-practice-test-online-30-questions.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Sources did not load: both listed tn.gov pages (knowledge-test-online.html, teengdl.html) returned HTTP 403 Forbidden to WebFetch. Archived copies were blocked, and curl was not approved. No fact could be checked: 30 questions, 80%, ages 15 to 17, English and Spanish, possible retest at a center, up to 5 applicants per proctor, 24-hour wait, at most 2 tries, the 180-day hold, a driver 21 or older in the front seat, no driving 10 P.M. to 6 A.M., and the list of proofs.",
+      "English and Spanish give the same facts.",
+      "Not a strict duplicate. The state page already gives 30 questions, 24 correct and Spanish. The guide adds the online-test ages, the proctor rules, the retake limits and the GDL restrictions."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-09T19:40:20+00:00",
+   "day": "2026-12-09",
+   "state": "error",
+   "message": "site check failed: - /guides/: a trial length in the copy ('t to pass, Spanish available, 7-day wait to retest, and what to b'); only the exact trial strings in ALLOWED_COPY may state a trial length",
+   "checker": [
+    {
+     "file": "data/guides/maryland-permit-test-25-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official mva.maryland.gov pages and load",
+      "Every fact checked is stated on a listed MVA page, including 25 questions, 20 minutes, 88%, the retest waits, the languages and interpreters, the 15y9m age, the documents, DL-300/DL-300A, the $65 Type I permit fee, the 60/10 and 14/3 practice hours, the 30+6 driver ed hours and the 9 month/3 month/45 day holding periods",
+      "English and Spanish halves state the same facts"
+     ]
+    },
+    {
+     "file": "data/guides/new-jersey-permit-test-50-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 7 sources are official nj.gov/mvc pages and loaded (HTTP 200).",
+      "Every fact was found on a listed source: 50 questions and 80%/40 correct (sample_knowledge_test); 13 written-test languages, oral tests in English and Spanish, interpreter booked within 4 to 6 weeks, 6 Points of ID plus examination permit plus appointment (knowledgetest); 7-day knowledge retest, 6 or 3 months supervised driving, supervisor rules, passenger, phone and seat belt rules, 50 hours with 10 in darkness for under 21, 2-year permit window, 14-day road retest (firstlic); special permit at 16 and license at 17 (youngadult); ID, residency, SSN/ITIN/affidavit, BA-208, certified translation (6pointid); 20/50 vision standard, restriction, ST-14 (visiontest); manuals in Spanish and other languages (manuals).",
+      "The English and Spanish halves state the same facts."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-09T15:17:21+00:00",
+   "day": "2026-12-09",
+   "state": "ok",
+   "message": "no new guide today (writer found none it could source)",
+   "checker": []
+  },
+  {
+   "run_at": "2026-12-08T19:30:09+00:00",
+   "day": "2026-12-08",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/minnesota-permit-practice-test-passing-score-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official (revisor.mn.gov, dps.mn.gov) and load. All 20 stated facts were found on them: the 80 percent pass rule, exam station vs proctor rules (no time limit, first two tests free, $10 proctor fee, 40/30 minute limits, no interpreters), $10 retest after two fails, 8 test languages, verbal exam rules, the under-18 steps, the $29.50 permit fee valid 2 years, and the 180/180/90 day holding periods.",
+      "The guide correctly avoids giving a question count. None of the sources states one.",
+      "EN and ES give the same facts. The ES line 'DVS lo llama examen escrito' matches the DVS pages, which say 'written test'."
+     ]
+    },
+    {
+     "file": "data/guides/nevada-permit-practice-test-25-questions-online.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Sources are official dmv.nv.gov pages, and all load. 22 facts were found on wtestteens.htm and dlipteens.htm: 25 questions, 80%/20 correct, 60 minutes online, no limit in person, results valid 1 year, the online option details (24/7, no appointment, English/Spanish, camera, no touch screens, auto results), the in-office format, the 30-60 minute testing cutoff, the interpreter rules, next-day / 24-hour retakes, the $10 retest fee, $22.50 and $25 fees, age 15 and a half, documents, the DMV 002/301/DP-38 forms with the 60-day attendance form, 20/40 vision, the 10 business day mail time, permit valid 1 year, and the retest after more than 30 days expired.",
+      "dlbook.pdf loads from dmv.nv.gov (HTTP 200, PDF). It is only cited as the study handbook, and no fact depends on it.",
+      "The 25-question count is also confirmed on the adult page wtestadult.htm, so the figure holds for all ages."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-08T15:22:46+00:00",
+   "day": "2026-12-08",
+   "state": "ok",
+   "message": "published: data/guides/minnesota-permit-practice-test-passing-score-retakes.json\ndata/guides/nevada-permit-practice-test-25-questions-online.json",
+   "checker": [
+    {
+     "file": "data/guides/minnesota-permit-practice-test-passing-score-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official (revisor.mn.gov, dps.mn.gov) and load. All 20 stated facts were found on them: the 80 percent pass rule, exam station vs proctor rules (no time limit, first two tests free, $10 proctor fee, 40/30 minute limits, no interpreters), $10 retest after two fails, 8 test languages, verbal exam rules, the under-18 steps, the $29.50 permit fee valid 2 years, and the 180/180/90 day holding periods.",
+      "The guide correctly avoids giving a question count. None of the sources states one.",
+      "EN and ES give the same facts. The ES line 'DVS lo llama examen escrito' matches the DVS pages, which say 'written test'."
+     ]
+    },
+    {
+     "file": "data/guides/nevada-permit-practice-test-25-questions-online.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Sources are official dmv.nv.gov pages, and all load. 22 facts were found on wtestteens.htm and dlipteens.htm: 25 questions, 80%/20 correct, 60 minutes online, no limit in person, results valid 1 year, the online option details (24/7, no appointment, English/Spanish, camera, no touch screens, auto results), the in-office format, the 30-60 minute testing cutoff, the interpreter rules, next-day / 24-hour retakes, the $10 retest fee, $22.50 and $25 fees, age 15 and a half, documents, the DMV 002/301/DP-38 forms with the 60-day attendance form, 20/40 vision, the 10 business day mail time, permit valid 1 year, and the retest after more than 30 days expired.",
+      "dlbook.pdf loads from dmv.nv.gov (HTTP 200, PDF). It is only cited as the study handbook, and no fact depends on it.",
+      "The 25-question count is also confirmed on the adult page wtestadult.htm, so the figure holds for all ages."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-07T21:42:28+00:00",
+   "day": "2026-12-07",
+   "state": "ok",
+   "message": "published: data/guides/georgia-learners-permit-test-passing-score-languages.json\ndata/guides/virginia-dmv-knowledge-exam-passing-score-retake.json",
+   "checker": [
+    {
+     "file": "data/guides/georgia-learners-permit-test-passing-score-languages.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official dds.georgia.gov pages and load (HTTP 200).",
+      "Every fact found on a listed source: 15 of 20 on Road Rules and Road Signs, no appointment for the knowledge exam, 1-day and 7-day retest waits, retest needs appointment and permit fee, cash/card only with no checks, money orders or refunds, 26 languages including Spanish, Road Skills Test English only, 20/60 in one eye with or without corrective lenses, 140-degree field, DS-MR-274, age 15, document list, documents in English, under-18 signer, $10.00 fee.",
+      "English and Spanish halves state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-dmv-knowledge-exam-passing-score-retake.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Single source (dmv.virginia.gov know-exam) loads and is official; every stated fact found on it: 10 sign + 30 general questions, all 10 signs and 24 of 30 to pass, multiple choice on computer at CSCs or participating high schools, oral on request, appointment Mon-Fri, walk-in cutoffs 4:30 p.m. weekdays and 11:30 a.m. Saturday, unlawful help/answers/cell phone, under-18 full 15-day wait with Jan 1 -> Jan 17 example, 18+ once per day, three failures -> classroom portion of approved Driver Training School and Driver Education Certificate completed after third failure, reapply for learner's permit with documents, retest if no license/permit within 1 year, language list and CDL HAZMAT English-only exception, Document Guide and Fee Chart links",
+      "English and Spanish halves carry the same facts",
+      "Not a duplicate: only Virginia guide; state page covers format and Spanish but not retake waits, three-failure rule, 1-year retest, oral/walk-in rules or unlawful conduct"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-07T15:23:17+00:00",
+   "day": "2026-12-07",
+   "state": "ok",
+   "message": "checker rejected today's draft(s), also after the fix rounds",
+   "checker": [
+    {
+     "file": "data/guides/georgia-learners-permit-test-passing-score-languages.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Search phrase 'permit test ga' is in search_phrases but its exact wording never appears in the text. Only variants appear: 'GA permit test practice questions' and 'permit test in GA'. Add it once in natural wording, or drop it from the list.",
+      "All other checks hold. All 3 official DDS sources load. Every fact was found on them: two tests at 15 of 20 each, no appointment, free DDS practice test, retest waits of 1 day then 7 days, retest needs an appointment and fee, cash or card only, 26 languages, Road Skills Test in English only, vision 20/60 and 140 degrees, form DS-MR-274, age 15, the document list, documents in English, an adult signer for under 18, and the $10.00 fee.",
+      "Minor: the DDS page applies the six-month date rule only to utility bills. Other residency categories need a current or preceding year date, and 'items like utility bills' blurs that. The DDS retest-wait rule also covers the Road Skills Test."
+     ]
+    },
+    {
+     "file": "data/guides/virginia-dmv-knowledge-exam-passing-score-retake.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Keyword stuffing in the Spanish half. The h2 'DMV Virginia examen te\u00f3rico: las dos partes' is unnatural Spanish word order and exists only to hold the phrase 'dmv virginia examen'. It is the only place that phrase appears. It needs natural wording, for example in a sentence that quotes the search term, or the phrase should be dropped from the list.",
+      "Minor mismatch between halves: the EN FAQ says '18 or older can test only one time per day', but the ES FAQ says 'Los mayores de 18 a\u00f1os', which reads as over 18. The ES section body correctly says '18 a\u00f1os o m\u00e1s'.",
+      "The facts all hold. The official VA DMV source loads, and every fact was found on it: 10 sign questions all correct, 24 of 30 general, questions from the manual, computer or high school classroom, oral by request, walk-in times of 4:30 p.m. and 11:30 a.m. Saturday, prohibited acts, a 15-day wait under 18 with the Jan 1 to Jan 17 example as the page states it, once per day at 18 or older, a driver ed classroom course after the third failure, reapplying for each retake, a retest after 1 year, the language list, and HAZMAT in English only."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-07T02:59:35+00:00",
+   "day": "2026-12-06",
+   "state": "ok",
+   "message": "published: data/guides/iowa-instruction-permit-under-18-age-test-fee.json data/guides/oregon-permit-test-35-questions-online-or-dmv.json",
+   "checker": [
+    {
+     "file": "data/guides/iowa-instruction-permit-under-18-age-test-fee.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 Iowa DOT sources load and are official; every fact matched: age 14, knowledge and vision test, consent form 430018, ID/residency/SSN proof, medical note, three test options, home test rules (no phone or tablet, 7-14 days, 72-hour link, then DMV or county treasurer for issuance), Skip the Trip program, $6 Class C permit valid 4 years, $1.50 card fee, manual PDFs and archived Spanish PDF, 25-question practice test",
+      "Correctly says the sources give no question count, pass score, test languages or fail rule (checked: none of the 4 pages state them)",
+      "EN and ES carry the same facts; Spanish is natural, English kept only as the quoted program name and Iowa DOT next to its Spanish name"
+     ]
+    },
+    {
+     "file": "data/guides/oregon-permit-test-35-questions-online-or-dmv.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 Oregon DMV sources load and are official; every fact matched: 35 multiple-choice questions, Class C, Provisional Instruction Permit at 15-17, touch screen, three ways to test, stops 1 hour before closing, online rules (desktop or laptop, webcam, proctor 21+ and need not be a parent, SSN, 2 tries per 24 hours, 4 online tries), $7 per attempt and the same fee online, the conflict between the pages on languages (quoted accurately), manual in English and Spanish, same-day retest, 90-day cheating ban, office steps, permit valid 2 years, supervisor 21+ beside you",
+      "Correctly says no passing score is stated (none of the 3 sources give one); note that practice/oregon/ says 'pass with 28', so the site contradicts itself. That comes from the state page, not this guide",
+      "EN and ES carry the same facts; Spanish is natural, with 'Provisional Instruction Permit' kept only as the quoted term"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-07T02:58:04+00:00",
+   "day": "2026-12-06",
+   "state": "error",
+   "message": "site check failed: - /: a price or currency in the copy ('Practice Test: 35 Questions, $7 Fee, Online or at the DMV Iow'); only the exact strings in ALLOWED_COPY may state a price",
+   "checker": [
+    {
+     "file": "data/guides/iowa-instruction-permit-under-18-age-test-fee.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 Iowa DOT sources load and are official; every fact matched: age 14, knowledge and vision test, consent form 430018, ID/residency/SSN proof, medical note, three test options, home test rules (no phone or tablet, 7-14 days, 72-hour link, then DMV or county treasurer for issuance), Skip the Trip program, $6 Class C permit valid 4 years, $1.50 card fee, manual PDFs and archived Spanish PDF, 25-question practice test",
+      "Correctly says the sources give no question count, pass score, test languages or fail rule (checked: none of the 4 pages state them)",
+      "EN and ES carry the same facts; Spanish is natural, English kept only as the quoted program name and Iowa DOT next to its Spanish name"
+     ]
+    },
+    {
+     "file": "data/guides/oregon-permit-test-35-questions-online-or-dmv.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 Oregon DMV sources load and are official; every fact matched: 35 multiple-choice questions, Class C, Provisional Instruction Permit at 15-17, touch screen, three ways to test, stops 1 hour before closing, online rules (desktop or laptop, webcam, proctor 21+ and need not be a parent, SSN, 2 tries per 24 hours, 4 online tries), $7 per attempt and the same fee online, the conflict between the pages on languages (quoted accurately), manual in English and Spanish, same-day retest, 90-day cheating ban, office steps, permit valid 2 years, supervisor 21+ beside you",
+      "Correctly says no passing score is stated (none of the 3 sources give one); note that practice/oregon/ says 'pass with 28', so the site contradicts itself. That comes from the state page, not this guide",
+      "EN and ES carry the same facts; Spanish is natural, with 'Provisional Instruction Permit' kept only as the quoted term"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-07T02:47:26+00:00",
+   "day": "2026-12-06",
+   "state": "ok",
+   "message": "checker rejected today's draft(s), also after the fix rounds",
+   "checker": []
+  }
+ ],
+ "guides_total": 14,
+ "guides": [
+  {
+   "added": "2026-12-12",
+   "title": "Indiana BMV practice test: what score passes and what comes next",
+   "url": "/guides/indiana-bmv-permit-test-passing-score-rules/",
+   "url_es": "/es/guias/examen-permiso-indiana-puntaje-reglas/",
+   "states": [
+    "IN"
+   ]
+  },
+  {
+   "added": "2026-12-12",
+   "title": "Nebraska DMV practice test and learner's permit: age, tests and fees",
+   "url": "/guides/nebraska-learners-permit-age-tests-fees/",
+   "url_es": "/es/guias/permiso-aprendizaje-nebraska-edad-examenes-costo/",
+   "states": [
+    "NE"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "New York DMV practice test: questions, passing score and how to take the real one",
+   "url": "/guides/new-york-permit-test-20-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-nueva-york-20-preguntas-puntaje/",
+   "states": [
+    "NY"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "Wisconsin DMV practice test: can you take the permit test online?",
+   "url": "/guides/wisconsin-permit-test-online-teens-retakes/",
+   "url_es": "/es/guias/examen-permiso-wisconsin-en-linea-adolescentes/",
+   "states": [
+    "WI"
+   ]
+  },
+  {
+   "added": "2026-12-10",
+   "title": "Maryland permit practice test: questions, passing score and retakes",
+   "url": "/guides/maryland-permit-test-25-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-maryland-25-preguntas-puntaje/",
+   "states": [
+    "MD"
+   ]
+  },
+  {
+   "added": "2026-12-10",
+   "title": "New Jersey permit practice test: how many questions and what score passes",
+   "url": "/guides/new-jersey-permit-test-50-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-new-jersey-50-preguntas-puntaje/",
+   "states": [
+    "NJ"
+   ]
+  },
+  {
+   "added": "2026-12-08",
+   "title": "Minnesota permit practice test: passing score and retakes",
+   "url": "/guides/minnesota-permit-practice-test-passing-score-retakes/",
+   "url_es": "/es/guias/examen-teorico-minnesota-puntaje-repetir/",
+   "states": [
+    "MN"
+   ]
+  },
+  {
+   "added": "2026-12-08",
+   "title": "Nevada permit practice test: what the real written test looks like",
+   "url": "/guides/nevada-permit-practice-test-25-questions-online/",
+   "url_es": "/es/guias/examen-teorico-nevada-25-preguntas-en-linea/",
+   "states": [
+    "NV"
+   ]
+  },
+  {
+   "added": "2026-12-07",
+   "title": "Georgia Permit Practice Test: What Score Passes the DDS Knowledge Exam?",
+   "url": "/guides/georgia-learners-permit-test-passing-score-languages/",
+   "url_es": "/es/guias/examen-permiso-georgia-puntaje-idiomas/",
+   "states": [
+    "GA"
+   ]
+  },
+  {
+   "added": "2026-12-07",
+   "title": "Virginia DMV Permit Practice Test: How the Knowledge Exam Is Scored",
+   "url": "/guides/virginia-dmv-knowledge-exam-passing-score-retake/",
+   "url_es": "/es/guias/examen-teorico-virginia-dmv-puntaje-repetir/",
+   "states": [
+    "VA"
+   ]
+  },
+  {
+   "added": "2026-12-06",
+   "title": "Iowa Permit Practice Test and Instruction Permit Rules Under 18",
+   "url": "/guides/iowa-instruction-permit-under-18-age-test-fee/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-iowa-menores-edad-examen-costo/",
+   "states": [
+    "IA"
+   ]
+  },
+  {
+   "added": "2026-12-06",
+   "title": "Oregon Permit Practice Test: 35 Questions, Online or at the DMV",
+   "url": "/guides/oregon-permit-test-35-questions-online-or-dmv/",
+   "url_es": "/es/guias/examen-permiso-oregon-35-preguntas-en-linea-o-dmv/",
+   "states": [
+    "OR"
+   ]
+  },
+  {
+   "added": "2026-12-05",
+   "title": "California DMV practice test and what a teen needs for a learner permit",
+   "url": "/guides/california-teen-learner-permit-requirements/",
+   "url_es": "/es/guias/requisitos-permiso-aprendizaje-california-adolescentes/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-05",
+   "title": "Texas permit practice test and what a teen should bring to DPS for a learner license",
+   "url": "/guides/texas-teen-learner-license-what-to-bring/",
+   "url_es": "/es/guias/que-llevar-permiso-aprendizaje-texas-adolescentes/",
+   "states": [
+    "TX"
+   ]
+  }
+ ],
+ "search_console": {
+  "read_at": "2026-12-12T15:15:08.448Z",
+  "ok": true,
+  "range": {
+   "startDate": "2026-11-13",
+   "endDate": "2026-12-10"
+  },
+  "clicks": 34,
+  "impressions": 17945,
+  "top_pages": [
+   {
+    "page": "/practice/missouri/",
+    "impressions": 595,
+    "clicks": 3,
+    "position": 64.7
+   },
+   {
+    "page": "/practice/new-jersey/",
+    "impressions": 574,
+    "clicks": 3,
+    "position": 60.1
+   },
+   {
+    "page": "/practice/georgia/",
+    "impressions": 545,
+    "clicks": 0,
+    "position": 62
+   },
+   {
+    "page": "/practice/tennessee/",
+    "impressions": 539,
+    "clicks": 2,
+    "position": 55.8
+   },
+   {
+    "page": "/practice/oregon/",
+    "impressions": 492,
+    "clicks": 0,
+    "position": 41.5
+   },
+   {
+    "page": "/practice/kentucky/",
+    "impressions": 456,
+    "clicks": 0,
+    "position": 62.5
+   },
+   {
+    "page": "/practice/minnesota/",
+    "impressions": 455,
+    "clicks": 0,
+    "position": 53.4
+   },
+   {
+    "page": "/practice/massachusetts/",
+    "impressions": 447,
+    "clicks": 1,
+    "position": 70.9
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "nj permit practice test",
+    "impressions": 93,
+    "clicks": 0,
+    "position": 55.9
+   },
+   {
+    "query": "practice permit test nj",
+    "impressions": 93,
+    "clicks": 0,
+    "position": 57.5
+   },
+   {
+    "query": "practice permit test ga",
+    "impressions": 85,
+    "clicks": 0,
+    "position": 61.8
+   },
+   {
+    "query": "nj practice permit test",
+    "impressions": 80,
+    "clicks": 0,
+    "position": 54.1
+   },
+   {
+    "query": "idaho practice drivers test",
+    "impressions": 69,
+    "clicks": 0,
+    "position": 53.2
+   },
+   {
+    "query": "dmv practice test oregon",
+    "impressions": 65,
+    "clicks": 0,
+    "position": 21.9
+   },
+   {
+    "query": "kentucky permit practice test",
+    "impressions": 62,
+    "clicks": 0,
+    "position": 66.2
+   },
+   {
+    "query": "west virginia permit practice test",
+    "impressions": 62,
+    "clicks": 0,
+    "position": 53.8
+   }
+  ],
+  "days": [
+   {
+    "day": "2026-09-22",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-09-23",
+    "clicks": 0,
+    "impressions": 5
+   },
+   {
+    "day": "2026-09-24",
+    "clicks": 0,
+    "impressions": 81
+   },
+   {
+    "day": "2026-09-25",
+    "clicks": 0,
+    "impressions": 227
+   },
+   {
+    "day": "2026-09-26",
+    "clicks": 0,
+    "impressions": 282
+   },
+   {
+    "day": "2026-09-27",
+    "clicks": 1,
+    "impressions": 243
+   },
+   {
+    "day": "2026-09-28",
+    "clicks": 1,
+    "impressions": 177
+   },
+   {
+    "day": "2026-09-29",
+    "clicks": 1,
+    "impressions": 194
+   },
+   {
+    "day": "2026-09-30",
+    "clicks": 1,
+    "impressions": 184
+   },
+   {
+    "day": "2026-10-01",
+    "clicks": 0,
+    "impressions": 196
+   },
+   {
+    "day": "2026-10-02",
+    "clicks": 2,
+    "impressions": 252
+   },
+   {
+    "day": "2026-10-03",
+    "clicks": 1,
+    "impressions": 233
+   },
+   {
+    "day": "2026-10-04",
+    "clicks": 0,
+    "impressions": 232
+   },
+   {
+    "day": "2026-10-05",
+    "clicks": 1,
+    "impressions": 247
+   },
+   {
+    "day": "2026-10-06",
+    "clicks": 1,
+    "impressions": 251
+   },
+   {
+    "day": "2026-10-07",
+    "clicks": 2,
+    "impressions": 343
+   },
+   {
+    "day": "2026-10-08",
+    "clicks": 0,
+    "impressions": 224
+   },
+   {
+    "day": "2026-10-09",
+    "clicks": 0,
+    "impressions": 26
+   },
+   {
+    "day": "2026-10-10",
+    "clicks": 0,
+    "impressions": 4
+   },
+   {
+    "day": "2026-10-11",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-10-12",
+    "clicks": 1,
+    "impressions": 3
+   },
+   {
+    "day": "2026-10-13",
+    "clicks": 1,
+    "impressions": 5
+   },
+   {
+    "day": "2026-10-14",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-15",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-16",
+    "clicks": 0,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-17",
+    "clicks": 0,
+    "impressions": 10
+   },
+   {
+    "day": "2026-10-18",
+    "clicks": 1,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-19",
+    "clicks": 0,
+    "impressions": 9
+   },
+   {
+    "day": "2026-10-20",
+    "clicks": 0,
+    "impressions": 18
+   },
+   {
+    "day": "2026-10-21",
+    "clicks": 0,
+    "impressions": 16
+   },
+   {
+    "day": "2026-10-22",
+    "clicks": 3,
+    "impressions": 33
+   },
+   {
+    "day": "2026-10-23",
+    "clicks": 2,
+    "impressions": 27
+   },
+   {
+    "day": "2026-10-24",
+    "clicks": 0,
+    "impressions": 20
+   },
+   {
+    "day": "2026-10-25",
+    "clicks": 0,
+    "impressions": 19
+   },
+   {
+    "day": "2026-10-26",
+    "clicks": 0,
+    "impressions": 22
+   },
+   {
+    "day": "2026-10-27",
+    "clicks": 1,
+    "impressions": 11
+   },
+   {
+    "day": "2026-10-28",
+    "clicks": 0,
+    "impressions": 73
+   },
+   {
+    "day": "2026-10-29",
+    "clicks": 0,
+    "impressions": 221
+   },
+   {
+    "day": "2026-10-30",
+    "clicks": 2,
+    "impressions": 151
+   },
+   {
+    "day": "2026-10-31",
+    "clicks": 0,
+    "impressions": 337
+   },
+   {
+    "day": "2026-11-01",
+    "clicks": 0,
+    "impressions": 410
+   },
+   {
+    "day": "2026-11-02",
+    "clicks": 1,
+    "impressions": 262
+   },
+   {
+    "day": "2026-11-03",
+    "clicks": 0,
+    "impressions": 309
+   },
+   {
+    "day": "2026-11-04",
+    "clicks": 1,
+    "impressions": 285
+   },
+   {
+    "day": "2026-11-05",
+    "clicks": 0,
+    "impressions": 321
+   },
+   {
+    "day": "2026-11-06",
+    "clicks": 3,
+    "impressions": 318
+   },
+   {
+    "day": "2026-11-07",
+    "clicks": 0,
+    "impressions": 297
+   },
+   {
+    "day": "2026-11-08",
+    "clicks": 0,
+    "impressions": 356
+   },
+   {
+    "day": "2026-11-09",
+    "clicks": 0,
+    "impressions": 368
+   },
+   {
+    "day": "2026-11-10",
+    "clicks": 1,
+    "impressions": 313
+   },
+   {
+    "day": "2026-11-11",
+    "clicks": 2,
+    "impressions": 280
+   },
+   {
+    "day": "2026-11-12",
+    "clicks": 2,
+    "impressions": 445
+   },
+   {
+    "day": "2026-11-13",
+    "clicks": 0,
+    "impressions": 538
+   },
+   {
+    "day": "2026-11-14",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-11-15",
+    "clicks": 0,
+    "impressions": 509
+   },
+   {
+    "day": "2026-11-16",
+    "clicks": 0,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-17",
+    "clicks": 1,
+    "impressions": 528
+   },
+   {
+    "day": "2026-11-18",
+    "clicks": 0,
+    "impressions": 513
+   },
+   {
+    "day": "2026-11-19",
+    "clicks": 2,
+    "impressions": 531
+   },
+   {
+    "day": "2026-11-20",
+    "clicks": 1,
+    "impressions": 434
+   },
+   {
+    "day": "2026-11-21",
+    "clicks": 1,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-22",
+    "clicks": 0,
+    "impressions": 493
+   },
+   {
+    "day": "2026-11-23",
+    "clicks": 1,
+    "impressions": 366
+   },
+   {
+    "day": "2026-11-24",
+    "clicks": 1,
+    "impressions": 415
+   },
+   {
+    "day": "2026-11-25",
+    "clicks": 4,
+    "impressions": 575
+   },
+   {
+    "day": "2026-11-26",
+    "clicks": 0,
+    "impressions": 615
+   },
+   {
+    "day": "2026-11-27",
+    "clicks": 3,
+    "impressions": 602
+   },
+   {
+    "day": "2026-11-28",
+    "clicks": 2,
+    "impressions": 916
+   },
+   {
+    "day": "2026-11-29",
+    "clicks": 1,
+    "impressions": 901
+   },
+   {
+    "day": "2026-11-30",
+    "clicks": 0,
+    "impressions": 950
+   },
+   {
+    "day": "2026-12-01",
+    "clicks": 1,
+    "impressions": 912
+   },
+   {
+    "day": "2026-12-02",
+    "clicks": 0,
+    "impressions": 736
+   },
+   {
+    "day": "2026-12-03",
+    "clicks": 2,
+    "impressions": 545
+   },
+   {
+    "day": "2026-12-04",
+    "clicks": 4,
+    "impressions": 639
+   },
+   {
+    "day": "2026-12-05",
+    "clicks": 0,
+    "impressions": 725
+   },
+   {
+    "day": "2026-12-06",
+    "clicks": 0,
+    "impressions": 804
+   },
+   {
+    "day": "2026-12-07",
+    "clicks": 3,
+    "impressions": 715
+   },
+   {
+    "day": "2026-12-08",
+    "clicks": 1,
+    "impressions": 610
+   },
+   {
+    "day": "2026-12-09",
+    "clicks": 3,
+    "impressions": 850
+   },
+   {
+    "day": "2026-12-10",
+    "clicks": 3,
+    "impressions": 814
+   }
+  ]
+ }
+}
