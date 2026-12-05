@@ -458,6 +458,14 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <h2 class="gh">Ratings</h2>
 <p class="gcap">Stars, reviews, the /rate page and in-app asks. Full history, Nashville time.</p>
 <div class="gbody">
+<!-- 2026-12-05 owner: "1-2 high quality a day" guide pages, written + checked on the Mac mini; data = seo branch -->
+<section class="card" id="seo">
+<h2>Google search and new guide pages</h2>
+<p class="cap">How often drivedrill.app shows up in Google, and the guide pages the Mac writes each morning.</p>
+<div id="seohead"></div>
+<div id="seolist"></div>
+<details class="nt"><summary><span>Search Console (about 2 days behind) and the Mac's daily run.</span> <span class="mo"></span></summary><p class="note" id="seonote"></p></details>
+</section>
 <section class="card" id="reviews">
 <h2>Ratings and reviews</h2>
 <p class="cap">Star ratings and written reviews from the App Store.</p>
@@ -1491,6 +1499,22 @@ function fcCard() {
   $('fc_rline').textContent = (R.count ? R.count + ' ratings, average ' + Number(R.avg).toFixed(1) + ' stars' : 'No ratings yet') + ' · ' + (RV.count || 0) + ' written reviews' + (R.version ? ' · store shows version ' + R.version : '');
   $('fc_reviews').innerHTML = (RV.rows || []).map((r) => `<div class="rv"><span class="st">${'★'.repeat(r.rating || 0)}${'☆'.repeat(5 - (r.rating || 0))}</span> <b>${esc(r.title)}</b><div>${esc(r.body)}</div><div class="sub">${esc(r.nickname)} · ${esc(r.territory)} · ${esc(r.when)}</div></div>`).join('');
 }
+const SEO = 'https://raw.githubusercontent.com/Libertarian1786/tracker-board/seo/seo.json';
+async function seoCard() {  // 2026-12-05 owner: daily guide pages on the Mac mini
+  let s;
+  try { s = await (await fetch(SEO + '?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { $('seohead').innerHTML = '<p class="note">Not connected yet.</p>'; return; }
+  const g = s.search_console || {}, lr = s.last_run || {};
+  const site = 'https://drivedrill.app';
+  const gsc = g.ok ? `<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="big">${g.impressions}</div><div class="l">Times shown in Google (28 days)</div></div><div><div class="big">${g.clicks}</div><div class="l">Clicks to the site</div></div><div><div class="big">${s.guides_total}</div><div class="l">Guide pages live</div></div></div>`
+    : `<p class="note">Google numbers: ${esc(g.note || 'not read yet')}. Guide pages live: ${s.guides_total || 0}.</p>`;
+  const ok = lr.state === 'ok';
+  $('seohead').innerHTML = gsc + `<p class="sline"><b>Last run ${lr.run_at ? ago(lr.run_at) : ''}:</b> <span class="${ok ? '' : 'down'}">${esc(lr.message || '')}</span></p>`;
+  const rows = (s.guides || []).slice(0, 10).map((x) => `<div class="rv"><span class="upd">${esc(x.added.slice(5))}</span> <a href="${site}${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> · <a href="${site}${esc(x.url_es)}" target="_blank" rel="noopener">ES</a></div>`).join('');
+  const tq = (g.top_queries || []).map((q) => `<div class="sub">"${esc(q.query)}": shown ${q.impressions}, clicks ${q.clicks}, position ${q.position}</div>`).join('');
+  const rej = (lr.checker || []).filter((c) => c.verdict !== 'PASS').map((c) => `<div class="sub down">Rejected ${esc((c.file || '').replace('data/guides/', ''))}: ${esc((c.reasons || [])[0] || '')}</div>`).join('');
+  $('seolist').innerHTML = (rows || '<p class="note">No guide pages yet.</p>') + rej + (tq ? '<p class="sline"><b>Top Google searches</b></p>' + tq : '');
+  $('seonote').textContent = 'Runs every morning at 9:15 on the Mac mini: a writer drafts up to 2 pages (English + Spanish) from official state sources, a separate checker verifies every fact on its source, and only pages that pass go live. Status updated ' + (s.updated ? ago(s.updated) : '') + '.';
+}
 async function load() {
   try {
     const d = await (await fetch(DATA + '?t=' + Date.now(), { cache: 'no-store' })).json();
@@ -1502,6 +1526,7 @@ async function load() {
     try { ratingsCard(); } catch (e) { console.error(e); }
     try { ascCard(); } catch (e) { console.error(e); }
     try { fcCard(); } catch (e) { console.error(e); }
+    seoCard().catch((e) => console.error(e));
     chart(d.ads_through_today || []);
     $('days').tBodies[0].innerHTML = (d.ads_days || []).map((r) =>
       `<tr><td>${r.day.slice(5)}</td><td class="n">${r.impressions}</td><td class="n">${r.taps}</td><td class="n">${r.installs}</td><td class="n">${money(r.spend)}</td></tr>`).join('');
