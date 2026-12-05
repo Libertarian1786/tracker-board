@@ -164,6 +164,8 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 #fc_days td:first-child,#fc_camps td:first-child,#fc_ranks td:first-child{white-space:normal}
 #fc_days tr.nofile td{color:var(--mute)}
 .fcph{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}
+/* 2026-12-05 owner "Yes, hide them": nine sections hidden, data still collected; remove class trim to bring one back */
+.card.trim{display:none!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -393,7 +395,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <table id="days"><thead><tr><th>Day</th><th class="n">Impr.</th><th class="n">Taps</th><th class="n">Installs</th><th class="n">Spent</th></tr></thead><tbody></tbody></table>
 </section>
 
-<section class="card" id="terms" data-title="Search terms">
+<section class="card trim" id="terms" data-title="Search terms">
 <h2 id="tsdlabel">Search terms to dollars</h2>
 <p class="cap">Each search term: what ads spent on it and what people did afterwards (Apple Ads numbers plus RevenueCat people).</p>
 <div style="overflow-x:auto"><table id="tsd"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
@@ -495,7 +497,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Where visitors are, last activity, and the page's own counter.</span> <span class="mo"></span></summary><p class="note" id="sum_rp_where"></p></details>
 </section>
 
-<section class="card" id="rp_days" data-title="Rate page by day">
+<section class="card trim" id="rp_days" data-title="Rate page by day">
 <h2>Rate page by day</h2>
 <div id="rp_sum"></div>
 <details class="lst"><summary>Each day</summary>
@@ -504,13 +506,13 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Days with activity; full history kept from Nov 18.</span> <span class="mo"></span></summary><p class="rnote" id="rp_daynote"></p></details>
 </section>
 
-<section class="card" id="rp_states" data-title="Rate page by state">
+<section class="card trim" id="rp_states" data-title="Rate page by state">
 <h2>Rate page by state</h2>
 <table id="rp_statetab"><thead><tr><th>State</th><th class="n">Visits</th><th class="n">Install taps</th><th class="n">Rate-it taps</th></tr></thead><tbody></tbody></table>
 <details class="nt"><summary><span>Approximate place from the visitor's connection; no IP is kept.</span> <span class="mo"></span></summary><p class="rnote">Place = the visitor's approximate city and state from their internet connection, looked up by the page itself; no IP or ID is kept. "Unknown" = the lookup gave nothing (often a VPN or private relay).</p></details>
 </section>
 
-<section class="card" id="rt_rate" data-title="Rate page, each event">
+<section class="card trim" id="rt_rate" data-title="Rate page, each event">
 <h2>Rate page, each event</h2>
 <details class="lst"><summary>Show every visit and tap</summary>
 <div style="overflow-x:auto"><table id="rt_ratelist"><thead><tr><th>When</th><th>What</th><th>City</th><th>State</th></tr></thead><tbody></tbody></table></div>
@@ -518,7 +520,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Newest first; a tap does not prove the person rated.</span> <span class="mo"></span></summary><p class="rnote" id="rt_ratenote"></p></details>
 </section>
 
-<section class="card" id="rt_asks" data-title="In-app rating asks">
+<section class="card trim" id="rt_asks" data-title="In-app rating asks">
 <h2>In-app rating asks and Write-a-review taps</h2>
 <div id="rt_asksum"></div>
 <details class="lst"><summary>Each ask and tap</summary>
@@ -527,7 +529,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>The last time each person was asked, from what the app sends.</span> <span class="mo"></span></summary><p class="rnote" id="rt_asknote"></p></details>
 </section>
 
-<section class="card" id="rt_over" data-title="Ratings over time">
+<section class="card trim" id="rt_over" data-title="Ratings over time">
 <h2>Ratings over time</h2>
 <div id="rt_now"></div>
 <details class="lst"><summary>Each day</summary>
@@ -536,7 +538,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Highest count seen each day on the US listing.</span> <span class="mo"></span></summary><p class="rnote" id="rt_overnote"></p></details>
 </section>
 
-<section class="card" id="rt_timeline" data-title="Taps, asks, then ratings">
+<section class="card trim" id="rt_timeline" data-title="Taps, asks, then ratings">
 <h2>Rate page taps, asks, then new ratings</h2>
 <details class="lst"><summary>Each day</summary>
 <div style="overflow-x:auto"><table id="rt_tl"><thead><tr><th>Day</th><th class="n">Rate page taps</th><th class="n">In-app asks</th><th class="n">Write-review taps</th><th class="n">New ratings</th><th class="n">Reviews</th><th class="n">Installs</th></tr></thead><tbody></tbody></table></div>
@@ -544,13 +546,13 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Days with any activity; highlighted = rating count went up.</span> <span class="mo"></span></summary><p class="rnote" id="rt_tlnote"></p></details>
 </section>
 
-<section class="card" id="rt_where" data-title="Where ratings come from">
+<section class="card trim" id="rt_where" data-title="Where ratings come from">
 <h2>Where ratings come from</h2>
 <table id="rt_cc"><thead><tr><th>Store</th><th class="n">Ratings</th><th class="n">Average</th><th class="n">This version</th></tr></thead><tbody></tbody></table>
 <details class="nt"><summary><span>Sold in the US store only, so every rating is a US rating.</span> <span class="mo"></span></summary><p class="rnote" id="rt_ccnote"></p></details>
 </section>
 
-<section class="card" id="rt_inst" data-title="Installs by day and country">
+<section class="card trim" id="rt_inst" data-title="Installs by day and country">
 <h2>Installs by day and country</h2>
 <div id="rt_instsum"></div>
 <details class="lst"><summary>Each day</summary>
