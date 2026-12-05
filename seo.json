@@ -1,0 +1,1187 @@
+{
+ "updated": "2026-12-19T15:28:13+00:00",
+ "last_run": {
+  "run_at": "2026-12-19T15:28:13+00:00",
+  "day": "2026-12-19",
+  "state": "ok",
+  "message": "published: data/guides/alabama-learners-permit-age-fee-documents-stage-1.json\ndata/guides/delaware-permit-test-32-questions-passing-score.json",
+  "checker": [
+   {
+    "file": "data/guides/alabama-learners-permit-age-fee-documents-stage-1.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All 3 ALEA sources load (HTTP 200) and are official alea.gov pages.",
+     "Every fact is on a listed source: age 15+, written exam with passing grade based on the Driver Manual, no question count or pass score given, $5 exam and $36.25 license fees, no checks / cash or money orders, possibly higher county fees, the age-15 and 16+ document lists, primary list items, residence examples incl. utility bill under 90 days, 50-hour form or SDE course, front-seat supervisor 21+ or instructor, valid four years, and the Stage II age, 6 months, permission, road test, midnight-6 a.m. exceptions, passenger, handheld and six-month extension rules.",
+     "EN and ES give the same facts."
+    ]
+   },
+   {
+    "file": "data/guides/delaware-permit-test-32-questions-passing-score.json",
+    "verdict": "PASS",
+    "reasons": [
+     "All 3 sources are official dmv.de.gov pages and all loaded (HTTP 200).",
+     "Written test page says verbatim: 32 questions, 26 correct to pass; answers from the Delaware Driver's Manual; 10-question sample with answer key. General FAQ page says verbatim: 30 questions, at least 24 correct. The guide reports both and flags the conflict accurately.",
+     "Every Level One permit fact is on the GDL page: age 16 to under 18 (or under 22 with an active IEP), DE Driver Education Certificate and DOE approval for out-of-state courses, sponsor liability, signing in front of a DMV employee, sponsor order, ID/legal presence/SSN, 2 residency proofs and the waiver, eye screening, $40.00 Class D fee, supervisor 25+ with 5 years on a Class D license, front-seat rule, 12-month passenger limit and family exception, 6 months supervised, 50 hours with 10 at night, 6 a.m. to 10 p.m. after 6 months and its exceptions, carry permit, seat belts, no phones, violation counts as driving without a license, automatic Class D after 12 months."
+    ]
+   }
+  ]
+ },
+ "recent_runs": [
+  {
+   "run_at": "2026-12-19T15:28:13+00:00",
+   "day": "2026-12-19",
+   "state": "ok",
+   "message": "published: data/guides/alabama-learners-permit-age-fee-documents-stage-1.json\ndata/guides/delaware-permit-test-32-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/alabama-learners-permit-age-fee-documents-stage-1.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 ALEA sources load (HTTP 200) and are official alea.gov pages.",
+      "Every fact is on a listed source: age 15+, written exam with passing grade based on the Driver Manual, no question count or pass score given, $5 exam and $36.25 license fees, no checks / cash or money orders, possibly higher county fees, the age-15 and 16+ document lists, primary list items, residence examples incl. utility bill under 90 days, 50-hour form or SDE course, front-seat supervisor 21+ or instructor, valid four years, and the Stage II age, 6 months, permission, road test, midnight-6 a.m. exceptions, passenger, handheld and six-month extension rules.",
+      "EN and ES give the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/delaware-permit-test-32-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 3 sources are official dmv.de.gov pages and all loaded (HTTP 200).",
+      "Written test page says verbatim: 32 questions, 26 correct to pass; answers from the Delaware Driver's Manual; 10-question sample with answer key. General FAQ page says verbatim: 30 questions, at least 24 correct. The guide reports both and flags the conflict accurately.",
+      "Every Level One permit fact is on the GDL page: age 16 to under 18 (or under 22 with an active IEP), DE Driver Education Certificate and DOE approval for out-of-state courses, sponsor liability, signing in front of a DMV employee, sponsor order, ID/legal presence/SSN, 2 residency proofs and the waiver, eye screening, $40.00 Class D fee, supervisor 25+ with 5 years on a Class D license, front-seat rule, 12-month passenger limit and family exception, 6 months supervised, 50 hours with 10 at night, 6 a.m. to 10 p.m. after 6 months and its exceptions, carry permit, seat belts, no phones, violation counts as driving without a license, automatic Class D after 12 months."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-18T19:30:07+00:00",
+   "day": "2026-12-18",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/oklahoma-learner-permit-age-documents-180-days.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official oklahoma.gov (Service Oklahoma) pages and load (HTTP 200).",
+      "Every fact checked is on the learner permit page: who must apply (15 to 18), the 18+ option with its 30-day hold, the age 15 and 16 rules, 20 questions, the vision test, the temporary paper permit, the written-test waiver and parent-taught exclusion, the documents (one proof each, two proofs of address for REAL ID, SSN card not required, parent or guardian, notarized form, driver ed proof), the fees ($42.50, $4, $25 at Career Tech), driving hours of 5 a.m. to 10 p.m. with a driver 21 or older, the drive-test rules (16, 16 1/2, 180 days, 50 hours with 10 at night, supervisor 21 and licensed 2 years, no convictions) and the free WorkZone Safe certificate.",
+      "English and Spanish state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/oklahoma-permit-test-20-questions-online-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official oklahoma.gov Service Oklahoma pages and both loaded (HTTP 200).",
+      "Every fact was found on a listed source: 20 questions and topics, 15 of 20 to pass, results right after the test, Driver Manual, online or in-person, front camera with no touchscreen or phones, microphone, quiet room, testing vendor, two photos, 60 minutes, adult proxy for under 18, no extra online fee, disconnection pauses and possible retake, two online attempts then in person, $4 per failed attempt due at issuance, online age rules (14, or 13.5 on a farm; no suspension), driver ed rules at 15 and 16, waiver by certificate but not parent-taught, English only, vision test, documents, parent or guardian under 18.",
+      "EN and ES state the same facts. ES adds only an extra internal link to the English practice page, which is not a fact."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-18T15:24:50+00:00",
+   "day": "2026-12-18",
+   "state": "ok",
+   "message": "published: data/guides/oklahoma-learner-permit-age-documents-180-days.json\ndata/guides/oklahoma-permit-test-20-questions-online-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/oklahoma-learner-permit-age-documents-180-days.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official oklahoma.gov (Service Oklahoma) pages and load (HTTP 200).",
+      "Every fact checked is on the learner permit page: who must apply (15 to 18), the 18+ option with its 30-day hold, the age 15 and 16 rules, 20 questions, the vision test, the temporary paper permit, the written-test waiver and parent-taught exclusion, the documents (one proof each, two proofs of address for REAL ID, SSN card not required, parent or guardian, notarized form, driver ed proof), the fees ($42.50, $4, $25 at Career Tech), driving hours of 5 a.m. to 10 p.m. with a driver 21 or older, the drive-test rules (16, 16 1/2, 180 days, 50 hours with 10 at night, supervisor 21 and licensed 2 years, no convictions) and the free WorkZone Safe certificate.",
+      "English and Spanish state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/oklahoma-permit-test-20-questions-online-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official oklahoma.gov Service Oklahoma pages and both loaded (HTTP 200).",
+      "Every fact was found on a listed source: 20 questions and topics, 15 of 20 to pass, results right after the test, Driver Manual, online or in-person, front camera with no touchscreen or phones, microphone, quiet room, testing vendor, two photos, 60 minutes, adult proxy for under 18, no extra online fee, disconnection pauses and possible retake, two online attempts then in person, $4 per failed attempt due at issuance, online age rules (14, or 13.5 on a farm; no suspension), driver ed rules at 15 and 16, waiver by certificate but not parent-taught, English only, vision test, documents, parent or guardian under 18.",
+      "EN and ES state the same facts. ES adds only an extra internal link to the English practice page, which is not a fact."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-17T19:44:35+00:00",
+   "day": "2026-12-17",
+   "state": "error",
+   "message": "site check failed: - /guides/west-virginia-learners-permit-age-fee-rules/: a trial length in the copy ('the Level 1 permit conviction-free for 180 days. You also pass a road skills'); only the exact trial strings in ALLOWED_COPY may state a trial length",
+   "checker": [
+    {
+     "file": "data/guides/utah-permit-test-50-questions-age-hours.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 dld.utah.gov sources load, and every state fact in the guide was found on them.",
+      "English and Spanish state the same facts; no other Utah guide exists, and it adds retake, age, hours, document and teen-limit rules beyond the state page.",
+      "note: the guide says the passing score could not be confirmed, but the Utah practice page it links to says 40 of 50. The guide's statement about its sources is true, but readers will see the mismatch."
+     ]
+    },
+    {
+     "file": "data/guides/west-virginia-learners-permit-age-fee-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources are official West Virginia pages and load; every state fact in the guide was found on them, including the Level 1 revocation rule (second final conviction, 90 days before retesting) and the Level 3 phone rule under 18.",
+      "English and Spanish state the same facts; no other West Virginia guide exists, and it adds age, fee, document and Level 1-3 rules that the state page does not have.",
+      "Main phrase is built on the Band B phrase 'permit practice test', is in the title and h1, and is used 5 times; the Spanish one is built on 'examen de manejo' and is used 5 times. tools/guides.py validates."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-17T15:27:41+00:00",
+   "day": "2026-12-17",
+   "state": "error",
+   "message": "site check failed: - /guides/: a trial length in the copy ('n, sign and vision tests, the 7-day retake wait, what a teen brin'); only the exact trial strings in ALLOWED_COPY may state a trial length",
+   "checker": [
+    {
+     "file": "data/guides/connecticut-permit-test-25-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official portal.ct.gov DMV pages and all loaded; every number, fee, form, age and rule was found in the exact page text (25 questions, 20 correct, seven-day wait, $40 reschedule, vision reschedule immediately, Spanish plus hard-copy languages, Work Zone course, R-229, 2-D, $40 fee covering three tests, $19 permit, 40 hours, 120/180 days, two-hour parent course, trainer 20+ with 4 years and no suspensions, permit passenger limit, 11 p.m.-5 a.m. license curfew and its exceptions, adult permit at 18)",
+      "English and Spanish halves state the same facts",
+      "No other Connecticut guide exists; the state page only gives 25/20 and a one-line Spanish note, and this guide adds retake rules, documents, fees and teen training rules"
+     ]
+    },
+    {
+     "file": "data/guides/north-carolina-permit-test-signs-retakes-level-1.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Every fact was found on the listed ncdot.gov pages: knowledge, sign and vision test contents; 7-calendar-day retake; multiple languages and oral tests; ages 15-17 and Driver's Education Certificate; the three documents; a parent or guardian present or written consent; Driving Eligibility Certificate dropped effective Oct. 1, 2026; $25.50 fee; permit by mail within 20 business days; 5 a.m.-9 p.m. supervised for the first six months; supervisor rules; mobile devices prohibited; Level 2 (9 months, 60 hours, road test, clean 6 months); Level 3 (6 months, clean record); Spanish handbook title.",
+      "It honestly says the NCDMV does not publish the question count or passing score, which is useful and not padding.",
+      "EN and ES state the same facts. The ES half is natural Spanish, and English appears only as quoted official terms."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-16T19:30:08+00:00",
+   "day": "2026-12-16",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/idaho-permit-test-when-teens-take-it-hours-fees.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official (itd.idaho.gov, legislature.idaho.gov) and loaded",
+      "Every fact checked against the ITD pages or Idaho Code 49-307: 30/6/6 course hours, 6 months and 50 hours (10 at night), minimum age 15, permit conditions, expiry rules, test languages, translator rule, phone number, fees $21.50/$20/$5/$35, documents, under-18 signer, 5 a.m.-10 p.m. limit, one-passenger limit",
+      "The start age of 14 1/2 for the driver training instruction permit is not stated in so many words. It is supported by ITD (courses open at 14 1/2 and require the permit) and by 49-307(4), which sets expiry for permittees aged 14 1/2 and up"
+     ]
+    },
+    {
+     "file": "data/guides/south-carolina-beginners-permit-test-age-fees-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official (dmv.sc.gov, scstatehouse.gov) and loaded",
+      "Every fact checked against SCDMV pages or Title 56 Ch. 1: age 15, vision and knowledge tests, $2/$2.50 fees, before 4 p.m., any branch, One-Stop testers, contractor may charge more (56-1-15), SSN, birth certificate and address (two for REAL ID), 20/40 vision, adult signer and liability, 56-1-100(A) list, permit hours, 12-month validity, 180/30 days, 40 hours (10 at night), 8+6 course hours, Form PDLA, conditional license from 15 1/2 (SCDMV), 6 p.m./8 p.m. limits, two-passenger limit and exemptions, waiver",
+      "English and Spanish give the same facts. The Spanish advice to ask the branch about a Spanish-language test matches the English 'call or visit a branch' and adds no new fact"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-16T15:27:23+00:00",
+   "day": "2026-12-16",
+   "state": "ok",
+   "message": "published: data/guides/idaho-permit-test-when-teens-take-it-hours-fees.json\ndata/guides/south-carolina-beginners-permit-test-age-fees-rules.json",
+   "checker": [
+    {
+     "file": "data/guides/idaho-permit-test-when-teens-take-it-hours-fees.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official (itd.idaho.gov, legislature.idaho.gov) and loaded",
+      "Every fact checked against the ITD pages or Idaho Code 49-307: 30/6/6 course hours, 6 months and 50 hours (10 at night), minimum age 15, permit conditions, expiry rules, test languages, translator rule, phone number, fees $21.50/$20/$5/$35, documents, under-18 signer, 5 a.m.-10 p.m. limit, one-passenger limit",
+      "The start age of 14 1/2 for the driver training instruction permit is not stated in so many words. It is supported by ITD (courses open at 14 1/2 and require the permit) and by 49-307(4), which sets expiry for permittees aged 14 1/2 and up"
+     ]
+    },
+    {
+     "file": "data/guides/south-carolina-beginners-permit-test-age-fees-rules.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official (dmv.sc.gov, scstatehouse.gov) and loaded",
+      "Every fact checked against SCDMV pages or Title 56 Ch. 1: age 15, vision and knowledge tests, $2/$2.50 fees, before 4 p.m., any branch, One-Stop testers, contractor may charge more (56-1-15), SSN, birth certificate and address (two for REAL ID), 20/40 vision, adult signer and liability, 56-1-100(A) list, permit hours, 12-month validity, 180/30 days, 40 hours (10 at night), 8+6 course hours, Form PDLA, conditional license from 15 1/2 (SCDMV), 6 p.m./8 p.m. limits, two-passenger limit and exemptions, waiver",
+      "English and Spanish give the same facts. The Spanish advice to ask the branch about a Spanish-language test matches the English 'call or visit a branch' and adds no new fact"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-15T19:30:08+00:00",
+   "day": "2026-12-15",
+   "state": "ok",
+   "message": "2 guides already published today",
+   "checker": [
+    {
+     "file": "data/guides/kentucky-permit-test-80-percent-age-documents.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official drive.ky.gov pages and load (HTTP 200).",
+      "Each fact was found on the GDLP or Permit Restrictions page: age 15, 80% to pass, retake the next available day, Spanish manual under parent resources, expired more than one year means retest, under-18 documents incl. TC 94-200, parent signs and attends, court-ordered paperwork, $15/$18 permit and intermediate fees, 21+ supervisor, one unrelated passenger under 20, midnight to 6 a.m. curfew, .02 BAC, a moving violation resets the 180 days, parent withdrawal cancels the permit, 60 hours with 10 at night, 180 days and age 16.",
+      "The guide correctly says the page gives no question count and no test-language info. It invents neither."
+     ]
+    },
+    {
+     "file": "data/guides/ohio-permit-test-40-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "The single source, bmv.ohio.gov/dl-gdl.aspx, is the official Ohio BMV page and loads (HTTP 200).",
+      "Each fact was found on the page: 40 multiple-choice questions, 75% to pass (30 of 40 is arithmetic), 24-hour wait, no limit in person, 2 online attempts per 6 months, the nine text/audio languages plus ASL, a proctored test with an interpreter, signs must be read in English, 15 years 6 months, the adult 18-20 and over-21 sections, name/DOB/SSN, residency and legal presence, ID card surrendered, responsible person under ORC 4507.07 with ID to co-sign, the under-16 and 16+ supervision rules, midnight to 6 a.m. and notarized BMV 2438, adults practice with a 21+ driver, and the term temporary instruction permit.",
+      "The guide correctly says the page lists no fees."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-15T15:22:36+00:00",
+   "day": "2026-12-15",
+   "state": "ok",
+   "message": "published: data/guides/kentucky-permit-test-80-percent-age-documents.json\ndata/guides/ohio-permit-test-40-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/kentucky-permit-test-80-percent-age-documents.json",
+     "verdict": "PASS",
+     "reasons": [
+      "Both sources are official drive.ky.gov pages and load (HTTP 200).",
+      "Each fact was found on the GDLP or Permit Restrictions page: age 15, 80% to pass, retake the next available day, Spanish manual under parent resources, expired more than one year means retest, under-18 documents incl. TC 94-200, parent signs and attends, court-ordered paperwork, $15/$18 permit and intermediate fees, 21+ supervisor, one unrelated passenger under 20, midnight to 6 a.m. curfew, .02 BAC, a moving violation resets the 180 days, parent withdrawal cancels the permit, 60 hours with 10 at night, 180 days and age 16.",
+      "The guide correctly says the page gives no question count and no test-language info. It invents neither."
+     ]
+    },
+    {
+     "file": "data/guides/ohio-permit-test-40-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "The single source, bmv.ohio.gov/dl-gdl.aspx, is the official Ohio BMV page and loads (HTTP 200).",
+      "Each fact was found on the page: 40 multiple-choice questions, 75% to pass (30 of 40 is arithmetic), 24-hour wait, no limit in person, 2 online attempts per 6 months, the nine text/audio languages plus ASL, a proctored test with an interpreter, signs must be read in English, 15 years 6 months, the adult 18-20 and over-21 sections, name/DOB/SSN, residency and legal presence, ID card surrendered, responsible person under ORC 4507.07 with ID to co-sign, the under-16 and 16+ supervision rules, midnight to 6 a.m. and notarized BMV 2438, adults practice with a 21+ driver, and the term temporary instruction permit.",
+      "The guide correctly says the page lists no fees."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-14T19:38:13+00:00",
+   "day": "2026-12-14",
+   "state": "ok",
+   "message": "published: data/guides/pennsylvania-permit-test-18-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/pennsylvania-permit-test-18-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 5 sources are official pa.gov PennDOT pages and all loaded",
+      "Every fact was found word for word on a listed source: 18 questions and 15 correct, topics, retake the next business day, Spanish with written and audio format on request (testing page); one try a day at any location, age 16, DL-180 and DL-180TD rules, notary, original documents, signed SSN card, two proofs of residency, vision test, permit valid one year, supervising driver, 65/10/5 hours, six-month wait (applying page); Chapters 2-4 sample questions (test-your-knowledge); $45.50 and no cash (payments-and-fees)",
+      "English and Spanish halves state the same facts"
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-14T15:26:00+00:00",
+   "day": "2026-12-14",
+   "state": "ok",
+   "message": "published: data/guides/kansas-instruction-permit-age-rules-retakes.json",
+   "checker": [
+    {
+     "file": "data/guides/idaho-permit-rules-teens-training-hours-retakes.json",
+     "verdict": "FAIL",
+     "reasons": [
+      "Fact overreach: the FAQ 'How long do I wait if I fail the Idaho permit test?' answers 'You may not retake a failed knowledge test within three calendar days. You pay the testing fee again.' (ES: '\u00bfCu\u00e1nto debo esperar si repruebo el examen te\u00f3rico?' same answer). Idaho Code 49-313(5) applies the 3-day wait to a knowledge or skills test 'for a class A, B, C or D driver's license', a seasonal license or an endorsement. 49-313(6) applies the retake fee to tests 'for a driver's license'. Neither names the instruction permit test. The ITD test page gives a 3-day wait only for the skills test. No listed source says the wait or the repeat fee applies to a permit knowledge test. The same scope problem is in the 'Knowledge test: fees, language and retakes' section, where the rule appears under a permit-test framing.",
+      "All 7 sources are official (itd.idaho.gov, legislature.idaho.gov) and all loaded.",
+      "All other facts checked out on the sources: the 30/6/6 training hours; public course ages 14 1/2 to 21 and commercial schools 14 1/2 and up; the 49-307 parent-taught option; the supervisor 21 or older; 50 hours over 6 months, 10 of them in darkness; permit possession; seat belts; cancellation and reissue; age 15 and 6 months after the course; the 5 a.m. to 10 p.m. daylight rule; the passenger limit; the 49-305 permit at 17 and proof of identity; county office; Spanish written and aural; the not-allowed items; fees $5, $21.50, $20, $35; required documents; no photocopies or laminated documents; the under-18 consent, school proof and liability signer; the Spanish handbook."
+     ]
+    },
+    {
+     "file": "data/guides/kansas-instruction-permit-age-rules-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All seven sources are official ksrevenue.gov or ksrevisor.gov pages and load (HTTP 200).",
+      "Every fact is confirmed on a listed source: minimum age 14, parental approval at 14 and 15, vision test, written test or driver ed certificate, 21+ adult in the front seat, the wireless ban for ages 14 to 16, the 1-year permit and 1 year of supervisor experience (8-239), the $1.50 retake fee, the 6-month wait after 4 failures and the parent signing for under 16 (8-240), the documents from Lists A/B, C and D with originals only, 25 hours and the restricted license at 15, driver ed permit slip time not counting, the 16+ rules (5am to 9pm, one non-sibling passenger under 18, the 50/10 hour affidavit), the log being encouraged, restrictions lasting until 17, KnowTo Drive Online, and a Spanish handbook.",
+      "EN and ES give the same facts. The question is answered in the first two sentences. Not a duplicate of any guide or of practice/kansas/. No price, 'free', rating or affiliation claim, and no exclamation marks."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-13T21:33:38+00:00",
+   "day": "2026-12-13",
+   "state": "ok",
+   "message": "published: data/guides/california-dmv-written-test-attempts-retakes.json\ndata/guides/colorado-permit-test-online-at-home-retakes.json\ndata/guides/florida-learners-license-requirements-documents.json\ndata/guides/washington-permit-test-40-questions-passing-score.json",
+   "checker": [
+    {
+     "file": "data/guides/california-dmv-written-test-attempts-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 9 sources are dmv.ca.gov pages and all loaded; every number, step, fee and rule in both halves was found on a listed source (out-of-state steps, other-country drive test, financial responsibility, accompanying driver, 3 attempts and reapply, 12-month validity, 30 minutes before closing, 4:30 p.m. and 80% for permits, $46 Class C, no testing aids, eLearning details and eligibility, the 2023 release's webcam/hours/35 languages/2 online tries, 4 Class C and 2 Class M sample tests, questions come from the handbook)",
+      "English and Spanish state the same facts",
+      "Not a duplicate: the only other CA guide covers teen learner permits; the state page covers neither out-of-state/foreign licensees nor renewals"
+     ]
+    },
+    {
+     "file": "data/guides/colorado-permit-test-online-at-home-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official dmv.colorado.gov pages and loaded. Every fact was found on them: @Home test, webcam, photos, 60 minutes, proxy under 19, pre-registration and CIN, $6.50 = $5 + $1.50, $11.50 state retake fee, twice a day, $23/$20 permit fees, documents and affidavits, age and course rules before and after 1 Jan 2027, three-year permit, 12 months and 50/10 hours.",
+      "English and Spanish give the same facts. The Spanish is natural. English appears only as quoted official terms next to Spanish (Driving Knowledge Test, @Home, proxy, Standard License/ID).",
+      "No other Colorado guide exists, and it adds well beyond the state page."
+     ]
+    },
+    {
+     "file": "data/guides/florida-learners-license-requirements-documents.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 9 sources are official (flhsmv.gov and leg.state.fl.us) and loaded. Every fact was found on them: age 15, DETS 6 hours from 1 Aug 2025, DELAP substitute, TLSAE one-year carryover, parental consent and the step-parent rule, U.S. citizen documents and Certification of Address, online test for under 18 with the Parent Proctoring Form, random free retest, 50 questions with 40 to pass, English only from 6 Feb 2026, $48/$10/$6.25, daylight for 3 months then 10 p.m., supervisor 21+ in the closest seat to the right, 12 months, 50/10 hours, and the one-violation rule.",
+      "The guide openly handles the conflict between the Class E page (TLSAE) and the DETS page.",
+      "English and Spanish match. The Spanish is natural, and English appears only as quoted official terms with a Spanish gloss."
+     ]
+    },
+    {
+     "file": "data/guides/washington-permit-test-40-questions-passing-score.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 4 sources are official dol.wa.gov pages and loaded. Every rule and number was found on them: 32 of 40, multiple choice, score good for 2 years, possible wait, 12 languages, English/Spanish online practice test, permit at 15 with a course or 15 and a half without, WDL number and License Express, the 10-day window, $35 for 1 year, parent consent and photo appointment, 5-year supervisor, the 911 exception, 6 months and 40/10 hours, passenger and 1-5 a.m. limits, the 1 Nov 2026 work zone course and the 1 Jan 2027 driver ed rule for 18-year-olds.",
+      "English and Spanish give the same facts, and the Spanish is natural.",
+      "No other Washington guide exists. The state page already gives 40/32, but the guide adds the languages, both permit paths, fees, parent rules, teen license limits and the 2026-2027 changes."
+     ]
+    }
+   ]
+  },
+  {
+   "run_at": "2026-12-13T21:24:16+00:00",
+   "day": "2026-12-13",
+   "state": "error",
+   "message": "Claude on the Mac is not signed in (checker)",
+   "checker": []
+  },
+  {
+   "run_at": "2026-12-13T19:41:05+00:00",
+   "day": "2026-12-13",
+   "state": "error",
+   "message": "site check failed: - /es/guias/: line 78: store-link es-car href https://apps.apple.com/us/app/id6813140105 != tools/store_links.py",
+   "checker": [
+    {
+     "file": "data/guides/california-dmv-written-test-attempts-retakes.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 8 sources are dmv.ca.gov pages and all loaded.",
+      "Every fact was found on a listed source: three attempts, the 7-day wait in the handbook against 8 days on the teen page (the guide reports both), 80 percent, the 4:30 p.m. start, 30 minutes before closing, no testing aids, the non-refundable fee valid 12 months, $46, the 2023 online-test release details, the eLearning limits, and 4 Class C and 2 Class M sample tests.",
+      "English and Spanish state the same facts."
+     ]
+    },
+    {
+     "file": "data/guides/florida-learners-license-requirements-documents.json",
+     "verdict": "PASS",
+     "reasons": [
+      "All 9 sources are official (flhsmv.gov, leg.state.fl.us) and all loaded",
+      "Every stated fact found on a listed source: age 15, DETS 6-hour course from Aug 1 2025, DELAP substitute, TLSAE one-year carryover, vision/hearing test, consent form, step-parent rule, examiner/notary signing, ID/SSN/address documents, hospital birth certificates refused, Certification of Address, online test via third party, Parent Proctoring Form, random free retest, 50 questions/40 to pass, English only from Feb 6 2026, $48/$10/$6.25 fees, daylight 3 months then 10 p.m., 21+ driver in closest right seat, 12 months or age 18, 50 hours with 10 at night, moving-violation rule",
+      "English and Spanish give the same facts"
+     ]
+    }
+   ]
+  }
+ ],
+ "guides_total": 28,
+ "guides": [
+  {
+   "added": "2026-12-19",
+   "title": "Alabama Learners Permit: What You Need for the Stage I Learner's License",
+   "url": "/guides/alabama-learners-permit-age-fee-documents-stage-1/",
+   "url_es": "/es/guias/alabama-permiso-aprendizaje-edad-tarifa-documentos/",
+   "states": [
+    "AL"
+   ]
+  },
+  {
+   "added": "2026-12-19",
+   "title": "Delaware Permit Practice Test: How Many Questions and What Score Passes",
+   "url": "/guides/delaware-permit-test-32-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-delaware-32-preguntas-puntaje/",
+   "states": [
+    "DE"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma learner permit: age, documents and rules",
+   "url": "/guides/oklahoma-learner-permit-age-documents-180-days/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-oklahoma-edad-documentos/",
+   "states": [
+    "OK"
+   ]
+  },
+  {
+   "added": "2026-12-18",
+   "title": "Oklahoma permit test: questions, passing score and online testing",
+   "url": "/guides/oklahoma-permit-test-20-questions-online-passing-score/",
+   "url_es": "/es/guias/examen-teorico-oklahoma-20-preguntas-en-linea/",
+   "states": [
+    "OK"
+   ]
+  },
+  {
+   "added": "2026-12-16",
+   "title": "Idaho DMV practice test: when teens take the knowledge test",
+   "url": "/guides/idaho-permit-test-when-teens-take-it-hours-fees/",
+   "url_es": "/es/guias/examen-permiso-idaho-adolescentes-horas-costos/",
+   "states": [
+    "ID"
+   ]
+  },
+  {
+   "added": "2026-12-16",
+   "title": "South Carolina DMV practice test: how to get a beginner's permit",
+   "url": "/guides/south-carolina-beginners-permit-test-age-fees-rules/",
+   "url_es": "/es/guias/examen-permiso-principiante-carolina-del-sur/",
+   "states": [
+    "SC"
+   ]
+  },
+  {
+   "added": "2026-12-15",
+   "title": "Kentucky permit practice test: 80% to pass, what to bring and the rules",
+   "url": "/guides/kentucky-permit-test-80-percent-age-documents/",
+   "url_es": "/es/guias/examen-permiso-kentucky-80-por-ciento-requisitos/",
+   "states": [
+    "KY"
+   ]
+  },
+  {
+   "added": "2026-12-15",
+   "title": "Ohio permit practice test: questions, passing score and retakes",
+   "url": "/guides/ohio-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-ohio-40-preguntas-puntaje/",
+   "states": [
+    "OH"
+   ]
+  },
+  {
+   "added": "2026-12-14",
+   "title": "Kansas permit practice test: permit age, rules and retakes",
+   "url": "/guides/kansas-instruction-permit-age-rules-retakes/",
+   "url_es": "/es/guias/permiso-aprendizaje-kansas-edad-reglas-examen/",
+   "states": [
+    "KS"
+   ]
+  },
+  {
+   "added": "2026-12-14",
+   "title": "Pennsylvania permit practice test: how many questions and what passes",
+   "url": "/guides/pennsylvania-permit-test-18-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-pennsylvania-18-preguntas-puntaje/",
+   "states": [
+    "PA"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "California DMV written test for drivers who already have a license",
+   "url": "/guides/california-dmv-written-test-attempts-retakes/",
+   "url_es": "/es/guias/examen-manejo-california-licencia-de-otro-estado-o-pais/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Colorado permit test online: can you take the written test at home?",
+   "url": "/guides/colorado-permit-test-online-at-home-retakes/",
+   "url_es": "/es/guias/examen-permiso-colorado-en-linea-desde-casa/",
+   "states": [
+    "CO"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Florida permit practice test and what a teen needs for a learner's license",
+   "url": "/guides/florida-learners-license-requirements-documents/",
+   "url_es": "/es/guias/permiso-aprendizaje-florida-requisitos-documentos/",
+   "states": [
+    "FL"
+   ]
+  },
+  {
+   "added": "2026-12-13",
+   "title": "Washington permit practice test: how many questions and what score passes?",
+   "url": "/guides/washington-permit-test-40-questions-passing-score/",
+   "url_es": "/es/guias/examen-permiso-washington-40-preguntas-puntaje/",
+   "states": [
+    "WA"
+   ]
+  },
+  {
+   "added": "2026-12-12",
+   "title": "Indiana BMV practice test: what score passes and what comes next",
+   "url": "/guides/indiana-bmv-permit-test-passing-score-rules/",
+   "url_es": "/es/guias/examen-permiso-indiana-puntaje-reglas/",
+   "states": [
+    "IN"
+   ]
+  },
+  {
+   "added": "2026-12-12",
+   "title": "Nebraska DMV practice test and learner's permit: age, tests and fees",
+   "url": "/guides/nebraska-learners-permit-age-tests-fees/",
+   "url_es": "/es/guias/permiso-aprendizaje-nebraska-edad-examenes-costo/",
+   "states": [
+    "NE"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "New York DMV practice test: questions, passing score and how to take the real one",
+   "url": "/guides/new-york-permit-test-20-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-nueva-york-20-preguntas-puntaje/",
+   "states": [
+    "NY"
+   ]
+  },
+  {
+   "added": "2026-12-11",
+   "title": "Wisconsin DMV practice test: can you take the permit test online?",
+   "url": "/guides/wisconsin-permit-test-online-teens-retakes/",
+   "url_es": "/es/guias/examen-permiso-wisconsin-en-linea-adolescentes/",
+   "states": [
+    "WI"
+   ]
+  },
+  {
+   "added": "2026-12-10",
+   "title": "Maryland permit practice test: questions, passing score and retakes",
+   "url": "/guides/maryland-permit-test-25-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-maryland-25-preguntas-puntaje/",
+   "states": [
+    "MD"
+   ]
+  },
+  {
+   "added": "2026-12-10",
+   "title": "New Jersey permit practice test: how many questions and what score passes",
+   "url": "/guides/new-jersey-permit-test-50-questions-passing-score/",
+   "url_es": "/es/guias/examen-teorico-new-jersey-50-preguntas-puntaje/",
+   "states": [
+    "NJ"
+   ]
+  },
+  {
+   "added": "2026-12-08",
+   "title": "Minnesota permit practice test: passing score and retakes",
+   "url": "/guides/minnesota-permit-practice-test-passing-score-retakes/",
+   "url_es": "/es/guias/examen-teorico-minnesota-puntaje-repetir/",
+   "states": [
+    "MN"
+   ]
+  },
+  {
+   "added": "2026-12-08",
+   "title": "Nevada permit practice test: what the real written test looks like",
+   "url": "/guides/nevada-permit-practice-test-25-questions-online/",
+   "url_es": "/es/guias/examen-teorico-nevada-25-preguntas-en-linea/",
+   "states": [
+    "NV"
+   ]
+  },
+  {
+   "added": "2026-12-07",
+   "title": "Georgia Permit Practice Test: What Score Passes the DDS Knowledge Exam?",
+   "url": "/guides/georgia-learners-permit-test-passing-score-languages/",
+   "url_es": "/es/guias/examen-permiso-georgia-puntaje-idiomas/",
+   "states": [
+    "GA"
+   ]
+  },
+  {
+   "added": "2026-12-07",
+   "title": "Virginia DMV Permit Practice Test: How the Knowledge Exam Is Scored",
+   "url": "/guides/virginia-dmv-knowledge-exam-passing-score-retake/",
+   "url_es": "/es/guias/examen-teorico-virginia-dmv-puntaje-repetir/",
+   "states": [
+    "VA"
+   ]
+  },
+  {
+   "added": "2026-12-06",
+   "title": "Iowa Permit Practice Test and Instruction Permit Rules Under 18",
+   "url": "/guides/iowa-instruction-permit-under-18-age-test-fee/",
+   "url_es": "/es/guias/permiso-de-aprendizaje-iowa-menores-edad-examen-costo/",
+   "states": [
+    "IA"
+   ]
+  },
+  {
+   "added": "2026-12-06",
+   "title": "Oregon Permit Practice Test: 35 Questions, Online or at the DMV",
+   "url": "/guides/oregon-permit-test-35-questions-online-or-dmv/",
+   "url_es": "/es/guias/examen-permiso-oregon-35-preguntas-en-linea-o-dmv/",
+   "states": [
+    "OR"
+   ]
+  },
+  {
+   "added": "2026-12-05",
+   "title": "California DMV practice test and what a teen needs for a learner permit",
+   "url": "/guides/california-teen-learner-permit-requirements/",
+   "url_es": "/es/guias/requisitos-permiso-aprendizaje-california-adolescentes/",
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "added": "2026-12-05",
+   "title": "Texas permit practice test and what a teen should bring to DPS for a learner license",
+   "url": "/guides/texas-teen-learner-license-what-to-bring/",
+   "url_es": "/es/guias/que-llevar-permiso-aprendizaje-texas-adolescentes/",
+   "states": [
+    "TX"
+   ]
+  }
+ ],
+ "search_console": {
+  "read_at": "2026-12-19T15:15:08.255Z",
+  "ok": true,
+  "range": {
+   "startDate": "2026-11-20",
+   "endDate": "2026-12-17"
+  },
+  "clicks": 45,
+  "impressions": 19186,
+  "top_pages": [
+   {
+    "page": "/practice/new-jersey/",
+    "impressions": 607,
+    "clicks": 3,
+    "position": 60.3
+   },
+   {
+    "page": "/practice/missouri/",
+    "impressions": 603,
+    "clicks": 4,
+    "position": 63.1
+   },
+   {
+    "page": "/practice/georgia/",
+    "impressions": 517,
+    "clicks": 0,
+    "position": 60.7
+   },
+   {
+    "page": "/practice/kentucky/",
+    "impressions": 491,
+    "clicks": 0,
+    "position": 63
+   },
+   {
+    "page": "/practice/tennessee/",
+    "impressions": 488,
+    "clicks": 2,
+    "position": 55.7
+   },
+   {
+    "page": "/practice/oregon/",
+    "impressions": 438,
+    "clicks": 0,
+    "position": 44.6
+   },
+   {
+    "page": "/practice/colorado/",
+    "impressions": 423,
+    "clicks": 0,
+    "position": 64.5
+   },
+   {
+    "page": "/practice/massachusetts/",
+    "impressions": 420,
+    "clicks": 1,
+    "position": 66
+   }
+  ],
+  "top_queries": [
+   {
+    "query": "practice permit test nj",
+    "impressions": 90,
+    "clicks": 0,
+    "position": 54.5
+   },
+   {
+    "query": "nj permit practice test",
+    "impressions": 89,
+    "clicks": 0,
+    "position": 56.5
+   },
+   {
+    "query": "practice permit test ga",
+    "impressions": 76,
+    "clicks": 0,
+    "position": 61.9
+   },
+   {
+    "query": "nj practice permit test",
+    "impressions": 73,
+    "clicks": 0,
+    "position": 55
+   },
+   {
+    "query": "idaho practice drivers test",
+    "impressions": 66,
+    "clicks": 0,
+    "position": 53.8
+   },
+   {
+    "query": "michigan permit practice test",
+    "impressions": 66,
+    "clicks": 0,
+    "position": 55.8
+   },
+   {
+    "query": "georgia permit practice test",
+    "impressions": 65,
+    "clicks": 0,
+    "position": 67.4
+   },
+   {
+    "query": "kentucky permit practice test",
+    "impressions": 62,
+    "clicks": 0,
+    "position": 66.6
+   }
+  ],
+  "days": [
+   {
+    "day": "2026-09-22",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-09-23",
+    "clicks": 0,
+    "impressions": 5
+   },
+   {
+    "day": "2026-09-24",
+    "clicks": 0,
+    "impressions": 81
+   },
+   {
+    "day": "2026-09-25",
+    "clicks": 0,
+    "impressions": 227
+   },
+   {
+    "day": "2026-09-26",
+    "clicks": 0,
+    "impressions": 282
+   },
+   {
+    "day": "2026-09-27",
+    "clicks": 1,
+    "impressions": 243
+   },
+   {
+    "day": "2026-09-28",
+    "clicks": 1,
+    "impressions": 177
+   },
+   {
+    "day": "2026-09-29",
+    "clicks": 1,
+    "impressions": 194
+   },
+   {
+    "day": "2026-09-30",
+    "clicks": 1,
+    "impressions": 184
+   },
+   {
+    "day": "2026-10-01",
+    "clicks": 0,
+    "impressions": 196
+   },
+   {
+    "day": "2026-10-02",
+    "clicks": 2,
+    "impressions": 252
+   },
+   {
+    "day": "2026-10-03",
+    "clicks": 1,
+    "impressions": 233
+   },
+   {
+    "day": "2026-10-04",
+    "clicks": 0,
+    "impressions": 232
+   },
+   {
+    "day": "2026-10-05",
+    "clicks": 1,
+    "impressions": 247
+   },
+   {
+    "day": "2026-10-06",
+    "clicks": 1,
+    "impressions": 251
+   },
+   {
+    "day": "2026-10-07",
+    "clicks": 2,
+    "impressions": 343
+   },
+   {
+    "day": "2026-10-08",
+    "clicks": 0,
+    "impressions": 224
+   },
+   {
+    "day": "2026-10-09",
+    "clicks": 0,
+    "impressions": 26
+   },
+   {
+    "day": "2026-10-10",
+    "clicks": 0,
+    "impressions": 4
+   },
+   {
+    "day": "2026-10-11",
+    "clicks": 0,
+    "impressions": 0
+   },
+   {
+    "day": "2026-10-12",
+    "clicks": 1,
+    "impressions": 3
+   },
+   {
+    "day": "2026-10-13",
+    "clicks": 1,
+    "impressions": 5
+   },
+   {
+    "day": "2026-10-14",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-15",
+    "clicks": 0,
+    "impressions": 6
+   },
+   {
+    "day": "2026-10-16",
+    "clicks": 0,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-17",
+    "clicks": 0,
+    "impressions": 10
+   },
+   {
+    "day": "2026-10-18",
+    "clicks": 1,
+    "impressions": 15
+   },
+   {
+    "day": "2026-10-19",
+    "clicks": 0,
+    "impressions": 9
+   },
+   {
+    "day": "2026-10-20",
+    "clicks": 0,
+    "impressions": 18
+   },
+   {
+    "day": "2026-10-21",
+    "clicks": 0,
+    "impressions": 16
+   },
+   {
+    "day": "2026-10-22",
+    "clicks": 3,
+    "impressions": 33
+   },
+   {
+    "day": "2026-10-23",
+    "clicks": 2,
+    "impressions": 27
+   },
+   {
+    "day": "2026-10-24",
+    "clicks": 0,
+    "impressions": 20
+   },
+   {
+    "day": "2026-10-25",
+    "clicks": 0,
+    "impressions": 19
+   },
+   {
+    "day": "2026-10-26",
+    "clicks": 0,
+    "impressions": 22
+   },
+   {
+    "day": "2026-10-27",
+    "clicks": 1,
+    "impressions": 11
+   },
+   {
+    "day": "2026-10-28",
+    "clicks": 0,
+    "impressions": 73
+   },
+   {
+    "day": "2026-10-29",
+    "clicks": 0,
+    "impressions": 221
+   },
+   {
+    "day": "2026-10-30",
+    "clicks": 2,
+    "impressions": 151
+   },
+   {
+    "day": "2026-10-31",
+    "clicks": 0,
+    "impressions": 337
+   },
+   {
+    "day": "2026-11-01",
+    "clicks": 0,
+    "impressions": 410
+   },
+   {
+    "day": "2026-11-02",
+    "clicks": 1,
+    "impressions": 262
+   },
+   {
+    "day": "2026-11-03",
+    "clicks": 0,
+    "impressions": 309
+   },
+   {
+    "day": "2026-11-04",
+    "clicks": 1,
+    "impressions": 285
+   },
+   {
+    "day": "2026-11-05",
+    "clicks": 0,
+    "impressions": 321
+   },
+   {
+    "day": "2026-11-06",
+    "clicks": 3,
+    "impressions": 318
+   },
+   {
+    "day": "2026-11-07",
+    "clicks": 0,
+    "impressions": 297
+   },
+   {
+    "day": "2026-11-08",
+    "clicks": 0,
+    "impressions": 356
+   },
+   {
+    "day": "2026-11-09",
+    "clicks": 0,
+    "impressions": 368
+   },
+   {
+    "day": "2026-11-10",
+    "clicks": 1,
+    "impressions": 313
+   },
+   {
+    "day": "2026-11-11",
+    "clicks": 2,
+    "impressions": 280
+   },
+   {
+    "day": "2026-11-12",
+    "clicks": 2,
+    "impressions": 445
+   },
+   {
+    "day": "2026-11-13",
+    "clicks": 0,
+    "impressions": 538
+   },
+   {
+    "day": "2026-11-14",
+    "clicks": 0,
+    "impressions": 503
+   },
+   {
+    "day": "2026-11-15",
+    "clicks": 0,
+    "impressions": 509
+   },
+   {
+    "day": "2026-11-16",
+    "clicks": 0,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-17",
+    "clicks": 1,
+    "impressions": 528
+   },
+   {
+    "day": "2026-11-18",
+    "clicks": 0,
+    "impressions": 513
+   },
+   {
+    "day": "2026-11-19",
+    "clicks": 2,
+    "impressions": 531
+   },
+   {
+    "day": "2026-11-20",
+    "clicks": 1,
+    "impressions": 434
+   },
+   {
+    "day": "2026-11-21",
+    "clicks": 1,
+    "impressions": 546
+   },
+   {
+    "day": "2026-11-22",
+    "clicks": 0,
+    "impressions": 493
+   },
+   {
+    "day": "2026-11-23",
+    "clicks": 1,
+    "impressions": 366
+   },
+   {
+    "day": "2026-11-24",
+    "clicks": 1,
+    "impressions": 415
+   },
+   {
+    "day": "2026-11-25",
+    "clicks": 4,
+    "impressions": 575
+   },
+   {
+    "day": "2026-11-26",
+    "clicks": 0,
+    "impressions": 615
+   },
+   {
+    "day": "2026-11-27",
+    "clicks": 3,
+    "impressions": 602
+   },
+   {
+    "day": "2026-11-28",
+    "clicks": 2,
+    "impressions": 916
+   },
+   {
+    "day": "2026-11-29",
+    "clicks": 1,
+    "impressions": 901
+   },
+   {
+    "day": "2026-11-30",
+    "clicks": 0,
+    "impressions": 950
+   },
+   {
+    "day": "2026-12-01",
+    "clicks": 1,
+    "impressions": 912
+   },
+   {
+    "day": "2026-12-02",
+    "clicks": 0,
+    "impressions": 736
+   },
+   {
+    "day": "2026-12-03",
+    "clicks": 2,
+    "impressions": 545
+   },
+   {
+    "day": "2026-12-04",
+    "clicks": 4,
+    "impressions": 639
+   },
+   {
+    "day": "2026-12-05",
+    "clicks": 0,
+    "impressions": 725
+   },
+   {
+    "day": "2026-12-06",
+    "clicks": 0,
+    "impressions": 804
+   },
+   {
+    "day": "2026-12-07",
+    "clicks": 3,
+    "impressions": 715
+   },
+   {
+    "day": "2026-12-08",
+    "clicks": 1,
+    "impressions": 610
+   },
+   {
+    "day": "2026-12-09",
+    "clicks": 3,
+    "impressions": 850
+   },
+   {
+    "day": "2026-12-10",
+    "clicks": 3,
+    "impressions": 814
+   },
+   {
+    "day": "2026-12-11",
+    "clicks": 1,
+    "impressions": 812
+   },
+   {
+    "day": "2026-12-12",
+    "clicks": 4,
+    "impressions": 694
+   },
+   {
+    "day": "2026-12-13",
+    "clicks": 2,
+    "impressions": 607
+   },
+   {
+    "day": "2026-12-14",
+    "clicks": 3,
+    "impressions": 747
+   },
+   {
+    "day": "2026-12-15",
+    "clicks": 0,
+    "impressions": 643
+   },
+   {
+    "day": "2026-12-16",
+    "clicks": 4,
+    "impressions": 503
+   },
+   {
+    "day": "2026-12-17",
+    "clicks": 0,
+    "impressions": 502
+   }
+  ]
+ }
+}
