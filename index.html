@@ -152,6 +152,10 @@ details.lst[open]>summary{margin-bottom:4px}
 .appsw button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font-size:16px;font-weight:700}
 .appsw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #fcwrap{display:none}
+.mlink{display:block;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#1877F2;color:#fff !important;font-weight:700;text-decoration:none;text-align:center}
+.mlink-fc{display:none}
+body.fcmode .mlink-fc{display:block}
+body.fcmode .mlink-dd{display:none}
 body.fcmode #fcwrap{display:block}
 body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!important}
 @media (min-width:900px){#fcwrap .gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}}
@@ -169,6 +173,9 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <header><h1>Tracker</h1><span class="upd" id="upd">Loading…</span></header>
 <p class="upd" style="margin:-4px 0 8px">Nashville time · days are Apple Ads days (Alaska) · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
 <div class="appsw" role="tablist" aria-label="Pick an app"><button data-app="dd" class="on">DriveDrill</button><button data-app="fc">FlipCue</button></div>
+<!-- 2026-12-05 owner: Meta ad link at the very top of both tabs. Campaign ids are the ones running on 12-05; update when campaigns change. -->
+<a class="mlink mlink-dd" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861218583360797%2C23861218714240797" target="_blank" rel="noopener">Open DriveDrill ads in Meta Ads Manager &rarr;</a>
+<a class="mlink mlink-fc" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861224415000797" target="_blank" rel="noopener">Open FlipCue ads in Meta Ads Manager &rarr;</a>
 <nav aria-label="Jump to a group"><a href="#g-summary" class="on">Today</a><a href="#g-money">Money</a><a href="#g-funnel">Funnel</a><a href="#g-ads">Ads &amp; store</a><a href="#g-ratings">Ratings</a><a href="#g-review">Apple review</a></nav>
 <div class="cols">
 
