@@ -447,6 +447,9 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div style="overflow-x:auto"><table id="ascsum"><thead></thead><tbody></tbody></table></div>
 <div class="ctitle">Not from ads (Apple's count, 2–3 days behind)</div>
 <div style="overflow-x:auto"><table id="ascsrc"><thead></thead><tbody></tbody></table></div>
+<div class="ctitle">By store page (Apple, 2–3 days behind)</div>
+<div style="overflow-x:auto"><table id="ascpages"><thead></thead><tbody></tbody></table></div>
+<p class="sub" id="ascpagesnote"></p>
 <details class="lst"><summary>Each day, newest first</summary><div style="overflow-x:auto"><table id="ascdays"><thead></thead><tbody></tbody></table></div></details>
 <details class="nt"><summary><span>Apple's files run 2–3 days behind; Likely organic = search minus ads.</span> <span class="mo"></span></summary><p class="note" id="ascnote"></p></details>
 </section>
@@ -884,8 +887,23 @@ function buyOutRow(cols) {
     + (B.all && B.since ? `<span class="pc" style="white-space:normal">Since ${esc(B.since)} (all recorded): ${B.all.bought} bought · ${B.all.backed_out} backed out · ${B.all.waiting_parent} waiting on a parent · ${B.all.failed} payment failed${(B.all.top_errors || []).length ? ' (' + B.all.top_errors.map(([c, n]) => esc(c) + (n > 1 ? ' ×' + n : '')).join(', ') + ')' : ''}</span>` : '') + '</td></tr>';
 }
 
+// 2026-12-05 (owner "yes"): page views -> downloads per store page (store_pages in data.json); Español always listed.
+function storePagesCard() {
+  const P = last.store_pages, T = $('ascpages'); if (!T) return;
+  if (!P || !P.d7) { T.tBodies[0].innerHTML = '<tr><td>No store page numbers yet</td></tr>'; return; }
+  const W = [['7 days', P.d7], ['30 days', P.d30], ['Since Dec 5', P.since_switch]];
+  const names = [...new Set(['Español', ...W.flatMap(([, w]) => Object.keys(w.pages || {}))])];
+  const nice = (n) => n === 'Default product page' ? 'Main page' : n === 'Español' ? 'Español page' : n + ' page';
+  T.tHead.innerHTML = '<tr><th>Views → downloads</th>' + W.map(([l, w]) => `<th class="n">${l}<div class="sub" style="font-weight:400">${w.first ? esc(w.first.slice(5) + ' – ' + w.last.slice(5)) : 'no data yet'}</div></th>`).join('') + '</tr>';
+  T.tBodies[0].innerHTML = names.map((n) => `<tr><td>${esc(nice(n))}</td>` + W.map(([, w]) => { const x = (w.pages || {})[n];
+    if (!x) return '<td class="n">–</td>';
+    return `<td class="n">${x.views} → ${x.downloads}<span class="sub" style="display:block">${x.views ? (x.downloads / x.views * 100).toFixed(0) + '%' : '–'}</span></td>`; }).join('') + '</tr>').join('');
+  $('ascpagesnote').textContent = 'Apple data through ' + (P.newest || '–') + '. Apple leaves small counts out, so these run under the real totals. Ads were pointed at the Español page Dec 5.';
+}
+
 // 2026-11-20 (owner "Sure"): Apple's App Store search funnel (asc_funnel in data.json), last day / 7 / 30 days, baseline 8.6%.
 function ascCard() {
+  try { storePagesCard(); } catch (e) {}
   const A = last.asc_funnel;
   const S = $('ascsum'), D = $('ascdays');
   if (!A || !(A.days || []).length) { S.tBodies[0].innerHTML = '<tr><td>No App Store analytics yet</td></tr>'; return; }
