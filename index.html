@@ -617,7 +617,12 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 </section>
 <section class="card" id="fc_funcard" data-title="FlipCue funnel">
 <h2>Funnel</h2>
-<div class="fcph"><b>RevenueCat funnel: needs a read key.</b> There is no FlipCue RevenueCat read key on this PC, so per-person steps (paywall seen, trial, paid) can't be shown yet. Trials and paid above come from Apple.</div>
+<p class="sline" id="fc_fun_lbl">–</p>
+<div style="overflow-x:auto"><table id="fc_fun"><thead><tr><th>Step</th><th class="n">People</th><th class="n">Of new users</th></tr></thead><tbody></tbody></table></div>
+<div class="fcph" id="fc_rc_ph" style="display:none"></div>
+<p class="nt1" id="fc_fun_note"></p>
+<details class="lst"><summary>People (newest first)</summary><div style="overflow-x:auto"><table id="fc_people"><thead><tr><th>Person</th><th>First seen</th><th>Got to</th></tr></thead><tbody></tbody></table></div></details>
+<details class="lst"><summary>Trials (RevenueCat)</summary><div style="overflow-x:auto"><table id="fc_rctrials"><thead><tr><th>Started</th><th>Person</th><th>Result</th></tr></thead><tbody></tbody></table></div></details>
 <h3 class="subh">App server counts (last read by hand)</h3>
 <div style="overflow-x:auto"><table id="fc_usage"><thead><tr><th>Day (UTC)</th><th class="n">New users</th><th class="n">Scans</th><th class="n">Trials</th><th class="n">Paid</th></tr></thead><tbody></tbody></table></div>
 <p class="nt1" id="fc_usage_note"></p>
@@ -1445,6 +1450,21 @@ function fcCard() {
   $('fc_meta').innerHTML = `<p class="sline"><b>${esc(MC.name || 'Meta')}</b> · ${esc(MC.state || '')}${MC.daily_budget_usd ? ' · $' + MC.daily_budget_usd + '/day' : ''}</p>
     <p class="sline">Spend <b>${money(M.spend_usd)}</b> · impressions <b>${M.impressions || 0}</b> · installs (Meta's count) <b>${M.installs || 0}</b>${M.installs ? ' · ' + money(M.spend_usd / M.installs) + ' each' : ''}</p>
     <p class="sline" style="color:var(--mute)">Last read: ${esc(M.read_label || 'not read yet')}</p>`;
+  // funnel: RevenueCat (fc_rc.py), same window as the summary, by the day each person was first seen
+  const RC = F.revenuecat || {};
+  if (RC.available) {
+    const f = (RC.funnel || {})[fcWin] || {}, base = f.new_users || 0, pc = (n) => base ? Math.round(100 * n / base) + '%' : '–';
+    $('fc_fun_lbl').textContent = 'RevenueCat · people first seen ' + ({ d1: 'today', d7: 'in the last 7 days', d30: 'in the last 30 days', all: 'since ' + md2(f.first) }[fcWin]) + (RC.pulled ? ' · read ' + RC.pulled : '');
+    $('fc_fun').tBodies[0].innerHTML = [['New users', base], ['From Apple Ads', f.from_ads], ['Finished setup', f.setup], ['Saw paywall', f.paywall], ['Started trial', f.trial], ['Paid', f.paid]]
+      .map(([k, v], i) => `<tr><td>${k}</td><td class="n">${v ?? 0}</td><td class="n">${i ? pc(v || 0) : ''}</td></tr>`).join('') + `<tr><td>Collected</td><td class="n">${money(f.collected)}</td><td></td></tr>`;
+    $('fc_rc_ph').style.display = 'none';
+    $('fc_fun_note').textContent = 'Setup and paywall are only sent by version 1.5 and newer. May include our own test phones. All time collected ' + money(RC.collected_usd) + ' (kept ' + money(RC.kept_usd) + ').';
+    $('fc_people').tBodies[0].innerHTML = (RC.people || []).map((p) => `<tr><td>${esc(p.user)}<div class="sub">${esc(p.country || '')} · v${esc(p.version || '?')}${p.ad ? ' · <b>Apple ad</b>' + (p.keyword ? ' "' + esc(p.keyword) + '"' : '') : ''}</div></td><td>${esc(p.first)}</td><td>${p.paid_usd ? '<span class="chip charged">paid ' + money(p.paid_usd) + '</span>' : p.trial ? '<span class="chip new">trial</span>' + esc(p.trial_outcome) : p.paywall ? 'saw paywall' : p.setup ? 'finished setup' : 'opened app'}${p.plan ? '<div class="sub">' + esc(p.plan) + '</div>' : ''}</td></tr>`).join('') || '<tr><td colspan="3">No one yet</td></tr>';
+    $('fc_rctrials').tBodies[0].innerHTML = (RC.trials || []).slice().reverse().map((t) => `<tr><td>${esc(t.when)}</td><td>${esc(t.user)}</td><td>${esc(t.outcome)}${t.converted_usd ? ' (' + money(t.converted_usd) + ')' : ''}</td></tr>`).join('') || '<tr><td colspan="3">No trials yet</td></tr>';
+  } else {
+    $('fc_fun_lbl').textContent = ''; $('fc_fun').tBodies[0].innerHTML = '';
+    $('fc_rc_ph').style.display = ''; $('fc_rc_ph').textContent = RC.note || 'RevenueCat funnel: no data yet';
+  }
   // funnel: app server counts
   const U = F.usage || {};
   $('fc_usage').tBodies[0].innerHTML = (U.rows || []).map((r) => `<tr><td>${md2(r.day)}</td><td class="n">${r.new_users}</td><td class="n">${r.scans}</td><td class="n">${r.trials}</td><td class="n">${r.purchases}</td></tr>`).join('') || '<tr><td colspan="5">Not read yet</td></tr>';
