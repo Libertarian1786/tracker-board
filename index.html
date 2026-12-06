@@ -213,10 +213,10 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <p class="cap">Everyone who has paid real money, what each has paid so far, and whether their weekly plan is still running.</p>
 <div class="grid">
 <div><div class="k" id="py_active">–</div><div class="l">Paying weekly now</div></div>
-<div><div class="k" id="py_cancel">–</div><div class="l">Weekly, cancelled<div class="sub" style="font-size:11px;opacity:.75">paid, access ends soon</div></div></div>
+<div><div class="k" id="py_cancel">–</div><div class="l">Weekly, renewal turned off<div class="sub" style="font-size:11px;opacity:.75">paid; will not be charged again</div></div></div>
 <div><div class="k" id="py_total">–</div><div class="l">Paid in total<div class="sub" id="py_sub" style="font-size:11px;opacity:.75"></div></div></div>
 </div>
-<div style="overflow-x:auto;margin-top:10px"><table id="pyt"><thead><tr><th>Customer</th><th>Plan</th><th class="n">Paid so far</th><th>Next</th></tr></thead><tbody></tbody></table></div>
+<div style="overflow-x:auto;margin-top:10px"><table id="pyt"><thead><tr><th>Bought</th><th>Customer</th><th>Plan</th><th class="n">Paid so far</th><th>Next</th></tr></thead><tbody></tbody></table></div>
 <details class="nt"><summary><span>Real App Store customers only; amounts are before Apple's cut.</span> <span class="mo"></span></summary><p class="note" id="pynote"></p></details>
 </section>
 
@@ -1013,11 +1013,11 @@ function payersCard() {
   const plan = (r) => r.plan_kind === 'pass' ? 'One-time pass' : r.plan_kind === 'weekly' ? 'Weekly' : esc(r.plan_kind || '?');
   const state = (r) => r.plan_kind === 'pass' ? '<span class="chip charged">owned</span>'
     : r.plan_state === 'active' ? '<span class="chip charged">renewing</span>'
-    : r.plan_state === 'cancelled' ? '<span class="chip ended">cancelled</span>'
-    : `<span class="chip ended">${esc(r.plan_state || 'ended')}</span>`;
+    : r.plan_state === 'cancelled' ? '<span class="chip ended">renewal off</span>'
+    : `<span class="chip ended">${esc(r.plan_state === 'expired' ? 'ended' : r.plan_state || 'ended')}</span>`;
   const next = (r) => r.plan_kind === 'pass' ? '–' : r.plan_state === 'active' && r.renews_at ? `bills ${esc(r.renews_at)}` : r.ends_at ? `access ends ${esc(r.ends_at)}` : '–';
-  $('pyt').tBodies[0].innerHTML = rows.length ? rows.map((r) => `<tr><td>#${esc(r.user)}<div class="sub">${esc(lo(r.source))}${r.state ? ' · ' + esc(r.state) : ''}${r.purchase_app_version ? ' · ' + esc(r.purchase_app_version) : ''}</div></td><td>${plan(r)} ${state(r)}<div class="sub">${esc((r.product || '').replace(/^premium_/, ''))} · since ${esc(r.started_at || r.purchased_at || '')}</div></td><td class="n">${money(r.paid_usd)}${r.refunded_buys ? '<div class="sub down">refunded</div>' : ''}</td><td>${next(r)}</td></tr>`).join('') : '<tr><td colspan="4">Nobody has paid yet</td></tr>';
-  $('pynote').textContent = 'Real App Store customers only (our own test purchases and the Apple reviewers are left out). "Paid so far" is the gross amount RevenueCat has seen from that customer, before the Apple cut; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
+  $('pyt').tBodies[0].innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(String(r.purchased_at || r.started_at || '').replace(/ *\(counted.*$/, ''))}</td><td>#${esc(r.user)}<div class="sub">${esc(lo(r.source))}${r.state ? ' · ' + esc(r.state) : ''}${r.purchase_app_version ? ' · ' + esc(r.purchase_app_version) : ''}</div></td><td>${plan(r)} ${state(r)}<div class="sub">${esc((r.product || '').replace(/^premium_/, ''))} · since ${esc(r.started_at || r.purchased_at || '')}</div></td><td class="n">${money(r.paid_usd)}${r.refunded_buys ? '<div class="sub down">refunded</div>' : ''}</td><td>${next(r)}</td></tr>`).join('') : '<tr><td colspan="5">Nobody has paid yet</td></tr>';
+  $('pynote').textContent = 'Newest purchase first. Real App Store customers only (our own test purchases and the Apple reviewers are left out). "Renewal off" = the person turned off renewal: they keep access to the end date and are not charged again. "Ended" = the plan ran out and was not renewed. "Paid so far" is the gross amount RevenueCat has seen from that customer, before the Apple cut; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
 }
 
 function convertedCard() {
@@ -1140,12 +1140,13 @@ function billsCard() {
   if (!b) { $('bsum').textContent = 'Not connected yet.'; return; }
   const up = (b.upcoming || []).concat(b.waiting || []);
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
-  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge ? 'up' : 'down'}">${esc(r.state)}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
+  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   $('btally').textContent = h.length ? `${t.charged || 0} charged · ${t.failed || 0} failed · ${t['billing issue'] || 0} billing issue · ${t.ended || 0} ended with no charge` : 'Nothing has come due yet.';
+  const rw = (x) => String(x || '').replace('Cancelled earlier, ended as planned, no charge', 'Renewal was turned off earlier; ended without a charge').replace('cancelled: no charge, access ends', 'renewal turned off: will not be charged').replace('ended as planned (cancelled)', 'ended without a charge (renewal was off)');
   const chip = (r) => `<span class="chip ${r === 'charged' ? 'charged' : r === 'ended' ? 'ended' : r === 'failed' ? 'failed' : 'issue'}">${r === 'charged' ? 'charged' : r === 'ended' ? 'no charge' : r === 'failed' ? 'FAILED' : 'billing issue'}</span>`;
-  $('bhist').tBodies[0].innerHTML = h.length ? h.map((o) => `<tr><td>${esc(o.when)}</td><td>${esc(o.kind)}<div class="sub">#${esc(o.user)}</div></td><td>${chip(o.result)}</td><td class="n">${o.result === 'charged' ? money(o.amount) : o.amount ? '<span class="sub">' + money(o.amount) + ' due</span>' : '–'}</td></tr><tr><td colspan="4" class="sub" style="border-top:0;padding-top:0">${esc(o.note)}</td></tr>`).join('') : '';
-  $('bnote').textContent = 'Real App Store subscriptions only (our own test purchases are left out). Times are Nashville time. "Will charge" = set to renew; "cancelled" = access ends then, nothing is charged. After the date passes the outcome comes from RevenueCat: charged (the period moved on and money came in), FAILED (it was set to renew but ended with no charge), billing issue (Apple could not take the payment), or no charge (cancelled earlier, ended as planned). For entries from before this was tracked, the reason a trial ended without a charge is unknown (cancelled or failed). Expected amounts use the plan\'s current price; "you keep" assumes Apple takes 15%. Checked ' + (b.updated ? ago(b.updated) : '') + '.';
+  $('bhist').tBodies[0].innerHTML = h.length ? h.map((o) => `<tr><td>${esc(o.when)}</td><td>${esc(o.kind)}<div class="sub">#${esc(o.user)}</div></td><td>${chip(o.result)}</td><td class="n">${o.result === 'charged' ? money(o.amount) : o.amount ? '<span class="sub">' + money(o.amount) + ' due</span>' : '–'}</td></tr><tr><td colspan="4" class="sub" style="border-top:0;padding-top:0">${esc(rw(o.note))}</td></tr>`).join('') : '';
+  $('bnote').textContent = 'Real App Store subscriptions only (our own test purchases are left out). Times are Nashville time. "Will charge" = set to renew; "renewal turned off" = access ends then, nothing is charged. After the date passes the outcome comes from RevenueCat: charged (the period moved on and money came in), FAILED (it was set to renew but ended with no charge), billing issue (Apple could not take the payment), or no charge (renewal was turned off earlier). For entries from before this was tracked, the reason a trial ended without a charge is unknown (cancelled or failed). Expected amounts use the plan\'s current price; "you keep" assumes Apple takes 15%. Checked ' + (b.updated ? ago(b.updated) : '') + '.';
 }
 
 // ---- trends
@@ -1232,10 +1233,10 @@ function tagsFor(p) {
   const tap = p.tapped_buy ? t('tap', '⚠ tapped buy, backed out') + (p.tapped_saw ? ` <span class="tapsaw">${esc(p.tapped_saw)}</span>` : '') : '';
   const pay = (p.pay || []).some((x) => x[0] === 'Billing issue') ? t('cx', 'billing issue') : '';
   const ref = (p.pay || []).some((x) => x[0] === 'Refunded') ? t('cx', 'refunded') : '';
-  if (!p.plan_state) return (p.status === 'no trial' ? t('install', 'install') : t(p.status, p.status)) + (p.cancelled ? t('cx', 'cancelled') : '') + tap + pay + ref;
+  if (!p.plan_state) return (p.status === 'no trial' ? t('install', 'install') : t(p.status, p.status)) + (p.cancelled ? t('cx', 'renewal off') : '') + tap + pay + ref;
   if (p.plan_kind === 'pass') return t('pass', 'pass') + ref;
   if (p.plan_state === 'expired') return t('expired', 'expired') + tap + pay + ref;
-  return (p.trialing ? t('trial', 'trial') : t(p.plan_kind, p.plan_kind)) + (p.plan_state === 'cancelled' ? t('cx', 'cancelled') : '') + pay + ref;
+  return (p.trialing ? t('trial', 'trial') : t(p.plan_kind, p.plan_kind)) + (p.plan_state === 'cancelled' ? t('cx', 'renewal off') : '') + pay + ref;
 }
 function planLine(p) {
   if (!p.plan_state) return '';
