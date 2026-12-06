@@ -1136,6 +1136,7 @@ function termsDollars() {
 
 // ---- upcoming bills
 function billsCard() {
+  const rw = (x) => String(x || '').replace('Cancelled earlier, ended as planned, no charge', 'Renewal was turned off earlier; ended without a charge').replace('cancelled: no charge, access ends', 'renewal turned off: will not be charged').replace('ended as planned (cancelled)', 'ended without a charge (renewal was off)');
   const b = last.bills;
   if (!b) { $('bsum').textContent = 'Not connected yet.'; return; }
   const up = (b.upcoming || []).concat(b.waiting || []);
@@ -1143,7 +1144,6 @@ function billsCard() {
   $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   $('btally').textContent = h.length ? `${t.charged || 0} charged · ${t.failed || 0} failed · ${t['billing issue'] || 0} billing issue · ${t.ended || 0} ended with no charge` : 'Nothing has come due yet.';
-  const rw = (x) => String(x || '').replace('Cancelled earlier, ended as planned, no charge', 'Renewal was turned off earlier; ended without a charge').replace('cancelled: no charge, access ends', 'renewal turned off: will not be charged').replace('ended as planned (cancelled)', 'ended without a charge (renewal was off)');
   const chip = (r) => `<span class="chip ${r === 'charged' ? 'charged' : r === 'ended' ? 'ended' : r === 'failed' ? 'failed' : 'issue'}">${r === 'charged' ? 'charged' : r === 'ended' ? 'no charge' : r === 'failed' ? 'FAILED' : 'billing issue'}</span>`;
   $('bhist').tBodies[0].innerHTML = h.length ? h.map((o) => `<tr><td>${esc(o.when)}</td><td>${esc(o.kind)}<div class="sub">#${esc(o.user)}</div></td><td>${chip(o.result)}</td><td class="n">${o.result === 'charged' ? money(o.amount) : o.amount ? '<span class="sub">' + money(o.amount) + ' due</span>' : '–'}</td></tr><tr><td colspan="4" class="sub" style="border-top:0;padding-top:0">${esc(rw(o.note))}</td></tr>`).join('') : '';
   $('bnote').textContent = 'Real App Store subscriptions only (our own test purchases are left out). Times are Nashville time. "Will charge" = set to renew; "renewal turned off" = access ends then, nothing is charged. After the date passes the outcome comes from RevenueCat: charged (the period moved on and money came in), FAILED (it was set to renew but ended with no charge), billing issue (Apple could not take the payment), or no charge (renewal was turned off earlier). For entries from before this was tracked, the reason a trial ended without a charge is unknown (cancelled or failed). Expected amounts use the plan\'s current price; "you keep" assumes Apple takes 15%. Checked ' + (b.updated ? ago(b.updated) : '') + '.';
