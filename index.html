@@ -194,6 +194,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple"></div></div></div>
 <div><div class="k" id="trials">–</div><div class="l">Trials started</div></div>
 <div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
+<div><div class="k" id="t_asub">–</div><div class="l">Active subs<div class="sub">paying weekly now</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
@@ -1008,6 +1009,7 @@ function payersCard() {
   const P = last.rc_payers || {};
   const rows = P.rows || [];
   $('py_active').textContent = P.weekly_active ?? '–';
+  if ($('t_asub')) $('t_asub').textContent = P.weekly_active ?? '–';  // 2026-12-11 David: active subs on the Today card
   $('py_cancel').textContent = P.weekly_cancelled ?? '–';
   $('py_total').textContent = money(P.total_paid);
   $('py_sub').textContent = rows.length ? `${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
