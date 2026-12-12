@@ -186,20 +186,19 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
 <h2 id="rlabel">Today</h2>
-<p class="cap">Impressions, taps, installs, trials, purchases and ad cost for the period picked above.</p>
+<p class="cap">Meta ad views, installs, trials, subs, one-time purchases and Meta ad cost for the period picked above.</p>
 <div class="grid strip">
 <div><div class="k" id="t_lang">–</div><div class="l">Spanish / English<div class="sub" id="t_lang_sub">new users by app language</div></div></div>
-<div><div class="k" id="t_imp">–</div><div class="l">Ad views<div class="sub" id="fc_imp_sub">Apple + Meta</div></div></div>
-<div><div class="k" id="t_taps">–</div><div class="l">Taps<div class="sub">Apple Ads</div></div></div>
-<div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple"></div></div></div>
+<div><div class="k" id="t_imp">–</div><div class="l">Ad views<div class="sub" id="t_imp_sub">Meta ads</div></div></div>
+<div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple" style="display:none"></div><div class="sub">new users</div></div></div>
 <div><div class="k" id="trials">–</div><div class="l">Trials started</div></div>
 <div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
 <div><div class="k" id="t_asub">–</div><div class="l">Active subs<div class="sub">paying weekly now</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
-<div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Apple Ads</div></div></div>
-<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus Apple and Meta ad cost</div></div></div>
+<div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
+<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus Meta ad cost</div></div></div>
 </div>
 <p class="sline">App Store ratings (US): <b id="sum_rcount">–</b> · average <b id="sum_ravg">–</b> · <a href="#g-ratings">ratings</a></p>
 <p class="sline" id="t_arv">Apple review: –</p>
@@ -735,7 +734,7 @@ function summary() {
   const a = range === 'day' ? (d.ads_today || {}) : days.reduce((t, r) => ({ impressions: t.impressions + r.impressions, taps: t.taps + r.taps, installs: t.installs + r.installs, spend: t.spend + r.spend }), { impressions: 0, taps: 0, installs: 0, spend: 0 });
   const rc = (d.rc_totals || {})[range] || {};
   $('rlabel').textContent = range === 'day' ? 'Today' + (a.day ? ' (' + a.day + ')' : '') : 'Last 7 days' + (days.length ? ' (' + days[days.length - 1].day.slice(5) + ' to ' + days[0].day.slice(5) + ')' : '');
-  $('imp').textContent = a.impressions ?? '–'; $('taps').textContent = a.taps ?? '–'; $('t_imp').textContent = a.impressions ?? '–'; $('t_taps').textContent = a.taps ?? '–'; $('inst').textContent = rc.new_users ?? a.installs ?? '–'; const IS = instSplit();  // 2026-11-20 owner "Fix the organic numbers": install split from Apple's counts, not RevenueCat's ad link
+  $('imp').textContent = a.impressions ?? '–'; $('taps').textContent = a.taps ?? '–';  $('inst').textContent = rc.new_users ?? a.installs ?? '–'; const IS = instSplit();  // 2026-11-20 owner "Fix the organic numbers": install split from Apple's counts, not RevenueCat's ad link
   $('inst_apple').textContent = IS ? IS.ads + ' from ads · ' + IS.org + ' likely organic (ads: Apple Ads count, ~3 h behind)' : 'Apple ads: ' + (a.installs ?? '–') + ' (~3 h behind)';  // owner 11-19: impressions back in the Today strip
   $('trials').textContent = rc.trials ?? '–'; $('buys').textContent = rc.one_time ?? '–'; $('t_atr').textContent = rc.active_trials ?? '–'; $('buys_sub').textContent = 'one-time buys only' + (rc.one_time ? ' · $' + rc.one_time_usd.toFixed(2) : '');  // 2026-12-11 David: Purchases = one-time buyers only; Active trials its own tile
   $('spend').textContent = money(a.spend); $('cpt').textContent = a.taps ? money(a.spend / a.taps) : '–';
@@ -846,7 +845,10 @@ function moneyCard() {
     const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
     $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
     $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss';
-    const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Apple Ads · Meta ' + sgn(metaSp).replace('+', '') + ' on top'; }
+    const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Meta ads';
+    // 2026-12-11 David: "we are not using apple ads anymore": Today card shows Meta only (hand-read meta.days)
+    $('spend').textContent = money(metaSp); const mImp = mdays.filter((x) => wdays.has(x.day)).reduce((a, x) => a + (x.impressions || 0), 0);
+    $('t_imp').textContent = mImp; const lastM = mdays.length ? mdays[mdays.length - 1].day : ''; $('t_imp_sub').textContent = 'Meta ads' + (lastM ? ' · read to ' + dd(lastM) : ''); }
   try {  // 2026-12-03 owner "Spanish / English on the main top tile": new users by app language for the period picked
     const lg = ((last.rc_meta_lane || {}).lang || {})[range === 'day' ? 'day' : 'week'];
     if (lg) { $('t_lang').textContent = lg.es + ' / ' + lg.en;
