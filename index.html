@@ -1012,7 +1012,7 @@ function payersCard() {
   const rows = P.rows || [];
   $('py_active').textContent = P.weekly_active ?? '–';
   if ($('t_asub')) $('t_asub').textContent = P.weekly_active ?? '–';
-  { const W = P.weekly_by_week; if (W && $('t_asub_sub')) $('t_asub_sub').textContent = '1st week ' + W['1'] + ' · 2nd week ' + W['2'] + ' · 3rd week+ ' + W['3+']; }  // 2026-12-11 David: active subs on the Today card
+  { const W = P.weekly_by_week; if (W && $('t_asub_sub')) { $('t_asub').textContent = (P.weekly_active ?? '–') + '/' + W['2'] + '/' + W['3+']; $('t_asub_sub').textContent = 'total / 2nd week / 3rd week+'; } }  // 2026-12-11 David: X/X/X  // 2026-12-11 David: active subs on the Today card
   $('py_cancel').textContent = P.weekly_cancelled ?? '–';
   $('py_total').textContent = money(P.total_paid);
   $('py_sub').textContent = rows.length ? `${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
