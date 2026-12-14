@@ -1562,7 +1562,7 @@ async function load() {
     try { // 2026-12-13 David: "I think $1 ads vs earned" for the title line: what each Meta ad dollar earned us (kept after Apple's cut), since the Meta ads started
       const D = ((d.key_funnel || {}).days || []).filter(x => x.spend > 0).slice(-7), el = $('roas');
       // per day: that day's Meta spend against what the people who installed that day have paid so far
-      el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500">$1 of ads earned: </span>' + D.map(x => {
+      el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Days are on the Meta ad account clock (Central), so installs and ad spend cover the same day">$1 of ads earned: </span>' + D.map(x => {
         const r = x.kept / x.spend;
         return '<span title="' + x.day + ': kept ' + money(x.kept) + ' on ' + money(x.spend) + ' of ads; ' + x.installs + ' installs, ' + x.trials + ' trials, ' + x.paid + ' paid" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r >= 1 ? 'up' : 'down') + '">' + money(r) + '</span></span>';
       }).join(' ') : '';
