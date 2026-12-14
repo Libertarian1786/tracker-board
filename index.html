@@ -172,7 +172,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <body>
 <main>
 <div class="arvban" id="arvban" role="status"></div>
-<header><h1>Tracker</h1><span class="upd" id="upd">Loading…</span></header>
+<header><h1>Tracker</h1><span id="roas" style="font-weight:650;font-size:15px;margin:0 12px;white-space:nowrap"></span><span class="upd" id="upd">Loading…</span></header>
 <p class="upd" style="margin:-4px 0 8px">Nashville time · days are Apple Ads days (Alaska) · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
 <div class="appsw" role="tablist" aria-label="Pick an app"><button data-app="dd" class="on">DriveDrill</button><button data-app="fc">FlipCue</button></div>
 <!-- 2026-12-05 owner: Meta ad link at the very top of both tabs. Campaign ids are the ones running on 12-05; update when campaigns change. -->
@@ -1558,6 +1558,15 @@ async function load() {
     const d = await (await fetch(DATA + '?t=' + Date.now(), { cache: 'no-store' })).json();
     DZ = d.display_tz || DZ;
     $('upd').textContent = 'Updated ' + ago(d.updated) + ' (' + clock(Date.parse(d.updated)) + ')';
+    try { // 2026-12-13 David: "I think $1 ads vs earned" for the title line: what each Meta ad dollar earned us (kept after Apple's cut), since the Meta ads started
+      const A = (d.key_funnel || {}).all;
+      if (A && A.spend) {
+        const r = A.kept / A.spend, el = $('roas');
+        el.textContent = '$1 of ads → ' + money(r) + ' earned';
+        el.className = r >= 1 ? 'up' : 'down';
+        el.title = 'Kept ' + money(A.kept) + ' (after Apple\'s cut) on ' + money(A.spend) + ' of Meta ads since ' + ((d.key_funnel.since || '').slice(5)) + '. Meta spend read ' + (d.key_funnel.meta_read || '');
+      }
+    } catch (e) {}
     last = d; try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
