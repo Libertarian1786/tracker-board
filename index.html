@@ -183,20 +183,6 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 
 <!-- 2026-11-19 reorg (owner approved): one compact Today strip, then Money & customers, Funnel, Ads & store, Ratings, Apple review -->
 <div class="grp" id="g-summary">
-<section class="card" id="keyfunnel" data-title="The numbers that matter">
-<h2>The numbers that matter</h2>
-<p class="cap" id="kf_cap">From an ad dollar to money kept, for people who came from the Meta ads.</p>
-<div class="grid strip">
-<div><div class="k" id="kf_back">–</div><div class="l">Back per $1 of ads<div class="sub" id="kf_back_sub"></div></div></div>
-<div><div class="k" id="kf_cpi">–</div><div class="l">Cost per install<div class="sub" id="kf_cpi_sub"></div></div></div>
-<div><div class="k" id="kf_price">–</div><div class="l">Reached the price screen<div class="sub" id="kf_price_sub"></div></div></div>
-<div><div class="k" id="kf_tap">–</div><div class="l">Tapped buy<div class="sub" id="kf_tap_sub"></div></div></div>
-<div><div class="k" id="kf_trial">–</div><div class="l">Started a trial<div class="sub" id="kf_trial_sub"></div></div></div>
-<div><div class="k" id="kf_paid">–</div><div class="l">Trials that paid<div class="sub" id="kf_paid_sub"></div></div></div>
-<div><div class="k" id="kf_ltv">–</div><div class="l">Kept per paying customer<div class="sub" id="kf_ltv_sub"></div></div></div>
-<div><div class="k" id="kf_cpp">–</div><div class="l">Ad cost per paying customer<div class="sub" id="kf_cpp_sub"></div></div></div>
-</div>
-</section>
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
 <h2 id="rlabel">Today</h2>
@@ -861,30 +847,6 @@ function moneyCard() {
     $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
     $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss';
     const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Meta ads';
-    try { // 2026-12-13 David: "on the main title on the tracker keep track of our funnel numbers that matter the most overall"
-      const kf = last.key_funnel;
-      if (kf && kf.all) {
-        const A = kf.all, W = kf.week || {}, of = (a, b) => a + ' of ' + b, pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
-        const wk = (a, b) => ' · last 7 days ' + (b ? of(a, b) + ' (' + pc(a, b) + ')' : '–');
-        $('kf_cap').textContent = 'From an ad dollar to money kept, for people who came from the Meta ads, since ' + (kf.since || '').slice(5) + '. Meta spend read ' + (kf.meta_read || '–') + '.';
-        const back = A.spend ? A.kept / A.spend : null;
-        $('kf_back').textContent = back == null ? '–' : money(back); $('kf_back').className = 'k ' + (back == null ? '' : back >= 1 ? 'up' : 'down');
-        $('kf_back_sub').textContent = 'kept ' + money(A.kept) + ' on ' + money(A.spend) + ' of ads · above $1.00 is profit · last 7 days ' + (W.spend ? money(W.kept / W.spend) : '–') + ' (recent trials have not paid yet)';
-        $('kf_cpi').textContent = A.installs ? money(A.spend / A.installs) : '–';
-        $('kf_cpi_sub').textContent = A.installs + ' installs · last 7 days ' + (W.installs ? money(W.spend / W.installs) : '–');
-        $('kf_price').textContent = pc(A.saw_price, A.installs); $('kf_price_sub').textContent = of(A.saw_price, A.installs) + ' installs' + wk(W.saw_price, W.installs);
-        $('kf_tap').textContent = pc(A.tapped, A.saw_price); $('kf_tap_sub').textContent = of(A.tapped, A.saw_price) + ' who saw the price' + wk(W.tapped, W.saw_price);
-        $('kf_trial').textContent = pc(A.trials, A.installs); $('kf_trial_sub').textContent = of(A.trials, A.installs) + ' installs' + wk(W.trials, W.installs);
-        $('kf_paid').textContent = pc(kf.trials_paid, kf.trials_finished);
-        $('kf_paid_sub').textContent = of(kf.trials_paid, kf.trials_finished) + ' finished trials · ' + kf.trials_retrying + ' with a payment retrying · ' + kf.trials_running + ' still in free days';
-        const lv = last.ltv || {};
-        $('kf_ltv').textContent = lv.per_payer_kept != null ? money(lv.per_payer_kept) : '–';
-        $('kf_ltv_sub').textContent = lv.payers ? lv.payers + ' payers, all time · ' + lv.weekly_payments_each + ' weekly payments each' : '';
-        $('kf_cpp').textContent = A.paid ? money(A.spend / A.paid) : '–';
-        $('kf_cpp').className = 'k ' + (A.paid && lv.per_payer_kept != null ? (A.spend / A.paid <= lv.per_payer_kept ? 'up' : 'down') : '');
-        $('kf_cpp_sub').textContent = A.paid + ' paying customers from the ads (' + A.bought_direct + ' bought with no trial) · profit needs this below kept per paying customer';
-      }
-    } catch (e) { /* the card stays blank rather than stopping the page */ }
     { // 2026-12-13 David: "show LTV on the top panel": money kept per paying customer, all time (not tied to Today / This week)
       const lv = last.ltv;
       if (lv && lv.per_payer_kept != null) {
