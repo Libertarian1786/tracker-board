@@ -26,7 +26,7 @@ nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
 section{scroll-margin-top:64px}
 @media (min-width:900px){main{max-width:1080px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}nav{justify-content:flex-start}nav a{flex:0 0 auto;padding:8px 22px}}
 header{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 12px}
-@media (max-width:760px){header{flex-wrap:wrap}#roas{order:3;flex:1 1 100%!important;margin:6px 0 0!important;line-height:1.7}}
+@media (max-width:760px){header{flex-wrap:wrap}#roas{order:3;flex:1 1 100%!important;min-width:0;max-width:100%;margin:6px 0 0!important;line-height:1.7}}
 h1{font-size:22px;margin:0}
 .upd{color:var(--mute);font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -1564,8 +1564,8 @@ async function load() {
       // per day: that day's Meta spend against what the people who installed that day have paid so far
       el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500">$1 of ads earned: </span>' + D.map(x => {
         const r = x.kept / x.spend;
-        return '<span title="' + x.day + ': kept ' + money(x.kept) + ' on ' + money(x.spend) + ' of ads; ' + x.installs + ' installs, ' + x.trials + ' trials, ' + x.paid + ' paid" style="margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r >= 1 ? 'up' : 'down') + '">' + money(r) + '</span></span>';
-      }).join('') : '';
+        return '<span title="' + x.day + ': kept ' + money(x.kept) + ' on ' + money(x.spend) + ' of ads; ' + x.installs + ' installs, ' + x.trials + ' trials, ' + x.paid + ' paid" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r >= 1 ? 'up' : 'down') + '">' + money(r) + '</span></span>';
+      }).join(' ') : '';
     } catch (e) {}
     last = d; try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
