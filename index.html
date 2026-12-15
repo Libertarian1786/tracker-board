@@ -197,6 +197,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="t_asub">–</div><div class="l">Active subs<div class="sub" id="t_asub_sub">paying weekly now</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
+<div><div class="k" id="t_web">–</div><div class="l">Web buys<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
@@ -864,6 +865,17 @@ function moneyCard() {
     const lg = ((last.rc_meta_lane || {}).lang || {})[range === 'day' ? 'day' : 'week'];
     if (lg) { $('t_lang').textContent = lg.es + ' / ' + lg.en;
       $('t_lang_sub').textContent = 'new users by app language' + (lg.other ? ' · ' + lg.other + ' other or not set' : ''); }
+  } catch (e) {}
+  try {  // 2026-12-14 Web buys: sales on drivedrill.app/plan (RevenueCat Web Billing), beside the web campaign's spend
+    const wb = last.web;
+    if (wb) {
+      const wa = wb.all || {}, wc = wb.campaign || {}, today = ((last.ads_today || {}).day) || '';
+      const spd = wc.spend_today_day === today ? (wc.spend_today_usd || 0) : 0;
+      $('t_web').textContent = wb.day.buys;
+      $('t_web_sub').textContent = 'web page buys today · ' + sgn(wb.day.usd || 0).replace('+', '') + ' collected · web ads spent ' + sgn(spd).replace('+', '') + ' today, '
+        + sgn(wc.spend_usd || 0).replace('+', '') + ' in all · all time ' + (wa.buys || 0) + ' buys, ' + sgn(wa.usd || 0).replace('+', '') + ' · ' + (wa.unlocked || 0) + ' unlocked the app, '
+        + (wa.not_unlocked || 0) + ' not yet · ' + (wa.will_not_renew || 0) + ' turned renewal off' + (wc.read_label ? ' · ads read ' + wc.read_label : '');
+    } else if (last.web_error) { $('t_web_sub').textContent = 'web buys not loaded'; }
   } catch (e) {}
   try {  // 2026-12-02 Meta lane: new Spanish-language users not from an Apple ad (rc_meta_lane), beside Meta's own numbers
     const mt = last.meta, ln = last.rc_meta_lane;
