@@ -881,6 +881,7 @@ function moneyCard() {
       $('t_web').textContent = wb.day.buys;
       const lines = [sgn(wb.day.usd || 0).replace('+', '') + ' gross today' +
         (wb.day.renewals ? ' incl. ' + wb.day.renewals + (wb.day.renewals === 1 ? ' renewal' : ' renewals') : '')];
+      if (wc.state === 'paused') lines.unshift('Web ads paused' + (wc.paused_at ? ' ' + wc.paused_at.slice(5,10) : ''));
       if (wb.plan) lines.push((wb.plan.buys || 0) + ' on /plan all time');
       if (wb.awaiting_receipts) lines.push(wb.awaiting_receipts + ' awaiting receipt verification');
       if (spd != null) lines.push('web ads ' + sgn(spd).replace('+', '') + ' on ' + (wc.spend_today_day || '').slice(5));
