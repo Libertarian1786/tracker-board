@@ -870,9 +870,9 @@ function moneyCard() {
     const wb = last.web;
     if (wb) {
       const wa = wb.all || {}, wc = wb.campaign || {}, today = ((last.ads_today || {}).day) || '';
-      const spd = wc.spend_today_day === today ? (wc.spend_today_usd || 0) : 0;
+      const spd = wc.spend_today_usd;
       $('t_web').textContent = wb.day.buys;
-      $('t_web_sub').textContent = 'web page buys today · ' + sgn(wb.day.usd || 0).replace('+', '') + ' collected · web ads spent ' + sgn(spd).replace('+', '') + ' today, '
+      $('t_web_sub').textContent = 'web page buys today · ' + sgn(wb.day.usd || 0).replace('+', '') + ' collected · web ads spent ' + sgn(spd).replace('+', '') + ' on ' + (wc.spend_today_day || '').slice(5) + ' CT, '
         + sgn(wc.spend_usd || 0).replace('+', '') + ' in all · all time ' + (wa.buys || 0) + ' buys, ' + sgn(wa.usd || 0).replace('+', '') + ' · ' + (wa.unlocked || 0) + ' unlocked the app, '
         + (wa.not_unlocked || 0) + ' not yet · ' + (wa.will_not_renew || 0) + ' turned renewal off' + (wc.read_label ? ' · ads read ' + wc.read_label : '');
     } else if (last.web_error) { $('t_web_sub').textContent = 'web buys not loaded'; }
@@ -880,13 +880,15 @@ function moneyCard() {
   try {  // 2026-12-02 Meta lane: new Spanish-language users not from an Apple ad (rc_meta_lane), beside Meta's own numbers
     const mt = last.meta, ln = last.rc_meta_lane;
     if (mt && ln && ln.day) {
-      const today = ((last.ads_today || {}).day) || '';
-      const sp = (((mt.days || []).find((x) => x.day === today)) || {}).spend_usd || 0, n = ln.day.installs || 0;
+      const days = (last.key_funnel || {}).days || [];
+      const r = days[days.length - 1] || {};
+      const n = r.installs ?? ln.day.installs ?? 0;
+      const sp = r.app_spend;
       $('t_meta').textContent = n;
-      $('t_meta_sub').textContent = 'new Spanish-language users today' + (n ? ' · ' + sgn(sp / n).replace('+', '') + ' each' : '') + ' · Meta spent ' + sgn(sp).replace('+', '') + ' today, '
-        + sgn(mt.spend_usd).replace('+', '') + ' since ' + (mt.all_since || '').slice(5) + ' · ' + (ln.since_start.installs || 0) + ' such users since then, ' + (ln.since_start.tapped || 0)
-        + ' pressed buy, ' + (ln.since_start.trial_any || 0) + ' trial, ' + (ln.since_start.paid || 0) + ' paid (' + sgn(ln.since_start.usd || 0).replace('+', '') + ') · Meta counted '
-        + (mt.installs != null ? mt.installs : '–') + ' installs · read ' + (mt.read_label || '');
+      $('t_meta_sub').textContent = 'Spanish first opens · ' + (r.day || '').slice(5) + ' CT · excludes Apple Ads'
+        + (sp == null ? ' · spend split pending' : ' · app ads ' + sgn(sp) + (n ? ' · ' + sgn(sp / n) + ' per first open' : ''))
+        + (r.spend != null ? ' · Meta total ' + sgn(r.spend) + ' incl. web' : '')
+        + ' · ' + (r.trials || 0) + ' trials · ' + (r.paid || 0) + ' paid from these installs · read ' + (mt.read_label || '');
     } else if (mt) {
       const ic = mt.installs_campaign || {};
       $('t_meta').textContent = ic.installs != null ? ic.installs : '–';
@@ -1573,10 +1575,10 @@ async function load() {
     $('upd').textContent = 'Updated ' + ago(d.updated) + ' (' + clock(Date.parse(d.updated)) + ')';
     try { // 2026-12-13 David: "I think $1 ads vs earned" for the title line: what each Meta ad dollar earned us (kept after Apple's cut), since the Meta ads started
       const D = ((d.key_funnel || {}).days || []).filter(x => x.spend > 0).slice(-7), el = $('roas');
-      // per day: that day's Meta spend against what the people who installed that day have paid so far
-      el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Days are on the Meta ad account clock (Central), so installs and ad spend cover the same day">$1 of ads earned: </span>' + D.map(x => {
-        const r = x.kept / x.spend;
-        return '<span title="' + x.day + ': kept ' + money(x.kept) + ' on ' + money(x.spend) + ' of ads; ' + x.installs + ' installs, ' + x.trials + ' trials, ' + x.paid + ' paid" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r >= 1 ? 'up' : 'down') + '">' + money(r) + '</span></span>';
+      el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Spanish first opens excluding Apple Ads. Estimated proceeds so far by install day, including untagged users. No web spend.">App · estimated return per $1 </span>' + D.map(x => {
+        const r = x.app_spend > 0 ? x.kept / x.app_spend : null;
+        const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials · ' + x.paid + ' paid';
+        return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : money(r)) + '</span></span>';
       }).join(' ') : '';
     } catch (e) {}
     last = d; try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
