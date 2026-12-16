@@ -199,11 +199,17 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_web">–</div><div class="l">Web buys today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
 <div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less ads<div class="sub" id="t_dd_details">Latest 7 reported days</div></div></div>
-<div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
+<div><div class="k" id="t_meta">–</div><div class="l">Spanish first opens<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
 <div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">After ads</span><div class="sub" id="t_net_note">Before overhead</div></div></div>
 </div>
+<div id="creative-panel" style="margin:16px 0;padding:12px 0;border-block:1px solid var(--line)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>Meta · App trial ads</strong>
+<select id="creative-date" aria-label="Ad reporting date" style="font:inherit;color:inherit;background:var(--card);padding:4px;border:1px solid var(--line);border-radius:6px"></select></div>
+<div id="creative-results" aria-live="polite">Waiting for the ad report</div>
+</div>
+
 <details id="dd-trial-versions" hidden style="margin:12px 0">
 <summary style="cursor:pointer;font-weight:600" id="dd-trial-summary">Weekly trial conversions</summary>
 <div id="dd-trial-lines" style="line-height:1.6;font-size:14px"></div>
@@ -340,10 +346,10 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <details class="nt"><summary><span>Each Apple Ads search term, by the age people picked.</span> <span class="mo"></span></summary><p class="note" id="abanote"></p></details>
 </section>
 
-<section class="card" id="splitcard" data-title="Ads vs likely organic">
-<h2>Ads vs likely organic</h2>
-<p class="cap">Where people came from: paid ads, or finding the app on their own.</p>
-<table id="split"><thead><tr><th></th><th class="n">Ads</th><th class="n">Likely organic</th><th class="n">Total</th></tr></thead><tbody>
+<section class="card" id="splitcard" data-title="Apple Ads and other sources">
+<h2>Apple Ads and other sources</h2>
+<p class="cap">Unknown includes Meta, search and referrals without an Apple Ads tag.</p>
+<table id="split"><thead><tr><th></th><th class="n">Apple Ads</th><th class="n">Source unknown</th><th class="n">Total</th></tr></thead><tbody>
 <tr><td>New installs<div class="sub" id="s_i_src">ads: Apple Ads count</div></td><td class="n" id="s_i_a">–</td><td class="n" id="s_i_o">–</td><td class="n" id="s_i_t">–</td></tr>
 <tr><th></th><th class="n">Tied to an ad<div class="sub">RevenueCat</div></th><th class="n">Not tied to an ad<div class="sub">RevenueCat — undercounts ads</div></th><th class="n">Total</th></tr>
 <tr><td>Trials</td><td class="n" id="s_t_a">–</td><td class="n" id="s_t_o">–</td><td class="n" id="s_t_t">–</td></tr>
@@ -352,7 +358,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <tr><td>Revenue<div class="sub">total only, not split</div></td><td class="n" colspan="2"></td><td class="n" id="s_r_t">–</td></tr>
 </tbody></table>
 <p class="note" id="rcnote"></p>
-<details class="nt"><summary><span>Installs: Apple's counts. Trials, purchases, taps: RevenueCat's ad link.</span> <span class="mo"></span></summary><p class="note" id="splitnote">New installs: Ads = Apple Ads' own install count. Likely organic = Apple's "not from ads" downloads (App Store analytics) on days Apple has published; otherwise Apple's new downloads (or, before Apple publishes the day, RevenueCat's new users) minus Apple Ads installs, never below 0. Total = the two added. Trials, purchases and taps can only be tied to an ad per person by RevenueCat, which misses many ad installs (it linked none from Nov 1 to Nov 16, while the ads ran with a 19+ age limit), so "not tied to an ad" includes many people who came from ads. Revenue is shown as one total, never split.</p><p class="note">"Tapped buy, didn't finish" = pressed a buy button (RevenueCat paywall since 1.8.5, one-tap cards since 1.8.6) but has no trial and no purchase. One definition, used by every section. On one-tap cards the result is recorded (cancelled / pending / failed); on RevenueCat paywalls the app does not yet record what happened after the tap (needs an app build), so those rows show the order of what the phone sent. Price shown is inferred from the screen they reached.</p></details>
+<details class="nt"><summary><span>Installs: Apple's counts. Trials, purchases, taps: RevenueCat's ad link.</span> <span class="mo"></span></summary><p class="note" id="splitnote">Apple Ads supplies the install count. Other installs use Apple analytics or the remaining downloads and first opens. For trials and purchases, RevenueCat only identifies Apple Ads referrals here. Unknown can include paid traffic.</p><p class="note">"Tapped buy, didn't finish" = pressed a buy button (RevenueCat paywall since 1.8.5, one-tap cards since 1.8.6) but has no trial and no purchase. One definition, used by every section. On one-tap cards the result is recorded (cancelled / pending / failed); on RevenueCat paywalls the app does not yet record what happened after the tap (needs an app build), so those rows show the order of what the phone sent. Price shown is inferred from the screen they reached.</p></details>
 </section>
 
 <section class="card" id="users">
@@ -438,8 +444,8 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <section class="card" id="trends">
 <h2>Trends, with what we changed</h2>
 <p class="cap">Daily lines, with markers for the changes we made.</p>
-<div class="ctitle" style="margin-top:0">Installs per day: ads vs likely organic</div>
-<div class="cbox"><canvas id="tr_inst" role="img" aria-label="Installs per day, ads and likely organic"></canvas></div>
+<div class="ctitle" style="margin-top:0">Installs per day: ads vs other sources</div>
+<div class="cbox"><canvas id="tr_inst" role="img" aria-label="Installs per day, ads and other sources"></canvas></div>
 <div class="grades" id="gr_inst"></div>
 <div class="ctitle">Cost per ad install</div>
 <div class="cbox"><canvas id="tr_cpi" role="img" aria-label="Cost per ad install per day"></canvas></div>
@@ -455,7 +461,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <!-- 2026-11-20 (owner "Sure"): Apple's own App Store analytics, search funnel -->
 <section class="card" id="asccard" data-title="App Store search">
 <h2>App Store search (Apple, 2–3 days behind)</h2>
-<p class="cap">Seen in App Store search → installed, from Apple's analytics. Ads = Apple Ads' own counts; Likely organic = the rest.</p>
+<p class="cap">Seen in App Store search → installed, from Apple's analytics. Ads = Apple Ads' own counts; Other sources = the rest.</p>
 <div style="overflow-x:auto"><table id="ascsum"><thead></thead><tbody></tbody></table></div>
 <div class="ctitle">Not from ads (Apple's count, 2–3 days behind)</div>
 <div style="overflow-x:auto"><table id="ascsrc"><thead></thead><tbody></tbody></table></div>
@@ -469,7 +475,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div style="overflow-x:auto"><table id="ascpages"><thead></thead><tbody></tbody></table></div>
 <p class="sub" id="ascpagesnote"></p>
 <details class="lst"><summary>Each day, newest first</summary><div style="overflow-x:auto"><table id="ascdays"><thead></thead><tbody></tbody></table></div></details>
-<details class="nt"><summary><span>Apple's files run 2–3 days behind; Likely organic = search minus ads.</span> <span class="mo"></span></summary><p class="note" id="ascnote"></p></details>
+<details class="nt"><summary><span>Apple's files run 2–3 days behind; Other sources = search minus ads.</span> <span class="mo"></span></summary><p class="note" id="ascnote"></p></details>
 </section>
 </div>
 </div>
@@ -721,8 +727,8 @@ function chart(points) {
 }
 let last = {}, range = 'day';
 try { range = localStorage.getItem('range') || 'day'; } catch (e) {}
-// 2026-11-20 (owner "Fix the organic numbers on the tracker"): installs from ads vs Likely organic come from Apple, per day:
-// ads = Apple Ads installs; Likely organic = Apple's "not from ads" downloads (App Store analytics) where published, else
+// 2026-11-20 (owner "Fix the organic numbers on the tracker"): installs from ads vs Other sources come from Apple, per day:
+// ads = Apple Ads installs; Other sources = Apple's "not from ads" downloads (App Store analytics) where published, else
 // Apple's new downloads minus ad installs, else (day not published yet) RevenueCat new users minus ad installs; never below 0.
 // RevenueCat's own ad link misses most ad installs (none from Nov 1 to Nov 16), so it is no longer used for install counts.
 function instSplit() {
@@ -741,7 +747,7 @@ function instSplit() {
   if (t.nA) parts.push("Apple's not-from-ads count" + (many ? ' (' + n(t.nA) + ')' : ''));
   if (t.nD) parts.push("Apple's new downloads minus ad installs" + (many ? ' (' + n(t.nD) + ')' : ''));
   if (t.nR) parts.push('RevenueCat new users minus ad installs, Apple not out yet' + (many ? ' (' + n(t.nR) + ')' : ''));
-  t.src = 'ads: Apple Ads count · likely organic: ' + parts.join(', ');
+  t.src = 'ads: Apple Ads count · other sources: ' + parts.join(', ');
   return t;
 }
 function summary() {
@@ -750,7 +756,7 @@ function summary() {
   const rc = (d.rc_totals || {})[range] || {};
   $('rlabel').textContent = range === 'day' ? 'Today' + (a.day ? ' (' + a.day + ')' : '') : 'Last 7 days' + (days.length ? ' (' + days[days.length - 1].day.slice(5) + ' to ' + days[0].day.slice(5) + ')' : '');
   $('imp').textContent = a.impressions ?? '–'; $('taps').textContent = a.taps ?? '–';  $('inst').textContent = rc.new_users ?? a.installs ?? '–'; const IS = instSplit();  // 2026-11-20 owner "Fix the organic numbers": install split from Apple's counts, not RevenueCat's ad link
-  $('inst_apple').textContent = IS ? IS.ads + ' from ads · ' + IS.org + ' likely organic (ads: Apple Ads count, ~3 h behind)' : 'Apple ads: ' + (a.installs ?? '–') + ' (~3 h behind)';  // owner 11-19: impressions back in the Today strip
+  $('inst_apple').textContent = IS ? IS.ads + ' from Apple Ads · ' + IS.org + ' other sources (ads: Apple Ads count, ~3 h behind)' : 'Apple ads: ' + (a.installs ?? '–') + ' (~3 h behind)';  // owner 11-19: impressions back in the Today strip
   $('trials').textContent = rc.trials ?? '–'; $('buys').textContent = rc.one_time ?? '–'; $('t_atr').textContent = rc.active_trials ?? '–'; $('buys_sub').textContent = 'one-time buys only' + (rc.one_time ? ' · $' + rc.one_time_usd.toFixed(2) : '');  // 2026-12-11 David: Purchases = one-time buyers only; Active trials its own tile
   $('spend').textContent = money(a.spend); $('cpt').textContent = a.taps ? money(a.spend / a.taps) : '–';
   $('cpi').textContent = a.installs ? money(a.spend / a.installs) : '–'; $('cpb').textContent = rc.purchases ? money(a.spend / rc.purchases) : '–';
@@ -759,7 +765,7 @@ function summary() {
   sp('i', IS ? IS.ads : null, IS ? IS.org : null); $('s_i_src').textContent = IS ? IS.src : 'ads: Apple Ads count'; sp('t', has ? rc.ad_trials : null, has ? rc.organic_trials : null);
   sp('p', has ? rc.ad_purchases : null, has ? rc.organic_purchases : null);
   sp('b', rc.tapped_buy != null ? rc.ad_tapped_buy : null, rc.tapped_buy != null ? rc.organic_tapped_buy : null);
-  $('s_r_t').textContent = rc.revenue != null ? money(rc.revenue) : '–';  // money is never split by ads vs likely organic (owner rule)
+  $('s_r_t').textContent = rc.revenue != null ? money(rc.revenue) : '–';  // money is never split by ads vs other sources (owner rule)
   $('rcnote').textContent = d.rc_totals ? '' : 'Trials and purchases appear once RevenueCat is connected.';
   document.querySelectorAll('#ads .seg button').forEach((b) => b.classList.toggle('on', b.dataset.r === range));
   const cr = ((d.ads_campaigns || {}).rows || []).map((c) => Object.assign({}, c, { p: c[range] || { spend: 0, impressions: 0, taps: 0, installs: 0 } }))
@@ -787,7 +793,7 @@ function agesTable() {
   const tp = { w: sum('paid_weekly'), m: sum('paid_monthly'), p: sum('paid_pass'), o: sum('paid_other') };
   const tsub = [tp.w && tp.w + ' wk', tp.m && tp.m + ' mo', tp.p && tp.p + ' pass', tp.o && tp.o + ' other'].filter(Boolean).join(' · ');
   $('ages').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${all}</td><td class="n">${sum('ads')}</td><td class="n">${sum('organic')}</td><td class="n">${sum('trials')}</td><td class="n">${sum('paid')}${tsub ? `<div class="sub" style="font-weight:400">${esc(tsub)}</div>` : ''}</td><td class="n">${all ? '100%' : '–'}</td></tr>`;
-  $('agenote').textContent = 'Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (Alaska days, same as Apple Ads), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Likely organic install count is in the Ads vs likely organic card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
+  $('agenote').textContent = 'Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (Alaska days, same as Apple Ads), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Other sources install count is in the Apple Ads and other sources card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
 }
 function versionsTable() {
   try {
@@ -818,7 +824,7 @@ function adsByAge() {
   T.tHead.innerHTML = '<tr><th>Search term</th><th class="n">Installs</th>' + cols.map((g) => `<th class="n">${esc(g.label)}</th>`).join('') + '<th class="n">Under-18 %</th><th class="n">Trials</th><th class="n">Paid</th></tr>';
   T.tBodies[0].innerHTML = d.rows.map((r) => `<tr><td>${esc(lo(r.term))}</td><td class="n">${r.installs}</td>` + cols.map((g) => `<td class="n">${cell(r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(r.under18, r.installs)}</td><td class="n">${r.trials}</td><td class="n">${r.paid}</td></tr>`).join('');
   T.tFoot.innerHTML = '<tr><td>Total</td><td class="n">' + inst + '</td>' + cols.map((g) => `<td class="n">${sum((r) => r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(u18, inst)}</td><td class="n">${sum((r) => r.trials)}</td><td class="n">${sum((r) => r.paid)}</td></tr>`;
-  $('abanote').textContent = 'Follows the Today / This week switch. Rolling 7-day window (Alaska days, same as Apple Ads), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Not tied to an ad = RevenueCat found no ad link (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
+  $('abanote').textContent = 'Follows the Today / This week switch. Rolling 7-day window (Alaska days, same as Apple Ads), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
 }
 // ------------------------------------------------------------------ 2026-10-16 additions
 const sgn = (v) => v == null || !isFinite(v) ? '–' : (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2);
@@ -1052,7 +1058,7 @@ function ascCard() {
     row('Seen in search', (w) => w.search_impressions),
     row('Installed from search', (w) => cell(w.search_downloads, w.search_impressions)),
     row('↳ Ads: seen → installed', (w) => `${w.ad_impressions} → ${cell(w.ad_installs, w.ad_impressions)}`),
-    row('↳ Likely organic: seen → installed', (w) => `${w.free_impressions} → ${cell(w.free_downloads, w.free_impressions)}`),
+    row('↳ Other sources: seen → installed', (w) => `${w.free_impressions} → ${cell(w.free_downloads, w.free_impressions)}`),
     row('Product page views', (w) => w.page_views),
     `<tr><td colspan="4" class="sub">Baseline ${base}% (${esc(A.baseline_src)}) seen → installed; ▲ above / ▼ below it.</td></tr>`,
   ].join('');
@@ -1075,7 +1081,7 @@ function ascCard() {
       rs('Compare: RevenueCat "not tied to an ad"', (w) => w.cmp_days ? `${w.cmp_rc}<span class="sub" style="display:block">vs ${w.cmp_apple} not from ads (Apple), ${w.cmp_days} same day${w.cmp_days === 1 ? '' : 's'}</span>` : '–'),
     ].join('');
   } else { X.tBodies[0].innerHTML = '<tr><td>No download sources yet</td></tr>'; }
-  $('ascnote').textContent = "Not from ads = Apple's own downloads (first-time + redownloads) by source type, with Apple Ads' installs taken off App Store search because Apple counts an ad install as a search download; a day shows only once Apple Ads' count for it is in. RevenueCat's \"not tied to an ad\" = people who opened the app with no Apple Ads link, by the tracker's day (RevenueCat undercounts ads); the two count different things (Apple: downloads; RevenueCat: first opens), so they will not match exactly. From Apple's App Store analytics files (pulled every 12 hours), App Store search only. Seen = search impressions; installed = downloads from search. Ads = Apple Ads' own impressions and installs; Likely organic = Apple's search total minus ads (not tied to an ad; most installs may still come from ads). When ads counted more than Apple's total, Likely organic shows 0 that day. Every day is kept.";
+  $('ascnote').textContent = "Not from ads = Apple's own downloads (first-time + redownloads) by source type, with Apple Ads' installs taken off App Store search because Apple counts an ad install as a search download; a day shows only once Apple Ads' count for it is in. RevenueCat's \"not tied to an ad\" = people who opened the app with no Apple Ads link, by the tracker's day (RevenueCat undercounts ads); the two count different things (Apple: downloads; RevenueCat: first opens), so they will not match exactly. From Apple's App Store analytics files (pulled every 12 hours), App Store search only. Seen = search impressions; installed = downloads from search. Ads = Apple Ads' own impressions and installs; Other sources = Apple's search total minus ads (not tied to an ad; most installs may still come from ads). When ads counted more than Apple's total, Other sources shows 0 that day. Every day is kept.";
 }
 
 function funnelCard() {
@@ -1265,7 +1271,7 @@ function termsDollars() {
   T.tBodies[0].innerHTML = live.map(row).join('');
   const ad = live.filter((x) => x.term !== 'Organic'), sum = (f, a) => a.reduce((t, x) => t + f(x), 0);
   T.tFoot.innerHTML = `<tr><td>All ads</td><td class="n"></td><td class="n">${money(sum((x) => x.spend, ad))}</td><td class="n">${sum((x) => x.taps, ad)}</td><td class="n">${sum((x) => x.ai, ad)}</td><td class="n">${sum((x) => x.ri, ad)}</td><td class="n">${sum((x) => x.tr, ad)}</td><td class="n">${sum((x) => x.sa, ad)}</td><td class="n">–</td><td class="n">${sum((x) => x.ai, ad) ? money(sum((x) => x.spend, ad) / sum((x) => x.ai, ad)) : '–'}</td><td class="n">${sum((x) => x.sa, ad) ? money(sum((x) => x.spend, ad) / sum((x) => x.sa, ad)) : '–'}</td></tr>`;
-  $('tsdnote').textContent = 'Follows the Today / This week switch. Spent, taps, bid and "Apple inst." are Apple Ads\' own numbers. "RC inst.", trials, sales and revenue are RevenueCat people attributed to that search term (App Store installs only; trials and sales counted in the period, as in the Ages table). Apple counts an install when it is downloaded, RevenueCat when the app is opened, so the two install columns do not match exactly. Per inst. = spent divided by Apple installs; Per sale = spent divided by sales, "–" when there are none. Not tied to an ad = RevenueCat found no ad link (it undercounts ads), no spend; its revenue is not shown, and neither is an all-ads revenue total, because money is never split by ads vs likely organic. "Search tab (no keywords)" = all Search tab campaigns together: they have no keywords, so only Apple\'s spent, taps and installs are shown for them (their installs show in RevenueCat under "Ad (no keyword)" if attributed).' + (quiet ? ' ' + quiet + ' more term' + (quiet > 1 ? 's' : '') + ' with no activity are hidden.' : '');
+  $('tsdnote').textContent = 'Follows the Today / This week switch. Spent, taps, bid and "Apple inst." are Apple Ads\' own numbers. "RC inst.", trials, sales and revenue are RevenueCat people attributed to that search term (App Store installs only; trials and sales counted in the period, as in the Ages table). Apple counts an install when it is downloaded, RevenueCat when the app is opened, so the two install columns do not match exactly. Per inst. = spent divided by Apple installs; Per sale = spent divided by sales, "–" when there are none. Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads), no spend; its revenue is not shown, and neither is an all-ads revenue total, because money is never split by ads vs other sources. "Search tab (no keywords)" = all Search tab campaigns together: they have no keywords, so only Apple\'s spent, taps and installs are shown for them (their installs show in RevenueCat under "Ad (no keyword)" if attributed).' + (quiet ? ' ' + quiet + ' more term' + (quiet > 1 ? 's' : '') + ' with no activity are hidden.' : '');
 }
 
 // ---- upcoming bills
@@ -1325,7 +1331,7 @@ function trendsCard() {
   const gr = (lines) => lines.map((l) => `<div><span class="chip ${l.grade === 'too early' ? 'early' : l.grade}">${esc(l.grade)}</span>${esc(lo(l.name))}: ${esc(l.why)}</div>`).join('');
   $('gr_inst').innerHTML = gr(t.installs); $('gr_cpi').innerHTML = gr(t.cpi); $('gr_conv').innerHTML = gr(t.conv);
   $('mklist').innerHTML = inRange.map((m) => `<div class="mk"><b>${m.n}</b>${dd(m.date)}${m.time ? ' ' + esc(m.time) : m.time_ak ? ' ' + esc(m.time_ak) : ''} · ${esc(m.label)}<span class="sub"> ${esc(m.detail || '')}</span></div>`).join('') || '<p class="note">No changes logged in this period.</p>';
-  $('trnote').textContent = 'One chart per measure, finished days only (today is still in progress). Thin line = each day; thick dashed line = 7-day average (fewer days at the start). Numbers on the dashed vertical lines match the list above; a change shows up in the numbers a day or more later. Ads installs and cost are Apple Ads; likely organic = Apple\'s new downloads minus ad installs (Apple publishes a day the next morning, so the newest day has no likely-organic count yet); trials and charges are real App Store ones. Grades: ' + (t.rule || '');
+  $('trnote').textContent = 'One chart per measure, finished days only (today is still in progress). Thin line = each day; thick dashed line = 7-day average (fewer days at the start). Numbers on the dashed vertical lines match the list above; a change shows up in the numbers a day or more later. Ads installs and cost are Apple Ads; other sources = Apple\'s new downloads minus ad installs (Apple publishes a day the next morning, so the newest day has no other-source count yet); trials and charges are real App Store ones. Grades: ' + (t.rule || '');
 }
 
 // ---- ratings and reviews
@@ -1386,7 +1392,7 @@ function planLine(p) {
   else { c = 'off'; txt = (p.purchased_at ? `${bought} · ` : `Trial started ${esc(p.started_at)} · `) + `Ended ${esc(p.ends_at)}${p.purchased_at ? '' : ', never paid'} · ${kind}${paid}`; }
   return `<div class="plan ${c}">${txt}</div>`;
 }
-const lo = (v) => v === 'Organic' ? 'Not tied to an ad (RevenueCat — undercounts ads)' : v === 'organic' ? 'not tied to an ad (RevenueCat — undercounts ads)' : v === 'ad' ? 'tied to an ad (RevenueCat)' : typeof v === 'string' ? v.replace(/^Organic /, 'Likely organic ') : v;  // 2026-11-19 owner rule
+const lo = (v) => /^organic$/i.test(v) ? 'Source unknown' : v === 'ad' ? 'Apple Ads tag' : typeof v === 'string' ? v.replace(/^Organic /, 'Source unknown ') : v;
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function versionLine(p) {
   // The app sends app_version only during setup, so it is the version they SET UP on. RevenueCat's own last-seen version (free in its
@@ -1430,7 +1436,7 @@ function people() {
   if (!t) { $('rc').textContent = 'Not connected yet.'; return; }
   $('ulabel').textContent = 'Users (' + (range === 'day' ? 'today' : 'last 7 days') + ')';
   const IS = instSplit();  // 2026-11-20: Apple's counts, not RevenueCat's ad link
-  const cells = [['New users', t.new_users], ['From ads<div class="sub">Apple Ads count</div>', IS ? IS.ads : '–'], ['Likely organic<div class="sub">Apple\'s counts</div>', IS ? IS.org : '–'], ['Active', t.active_users], ['Trials started', t.trials], ['Purchases', t.purchases], ['Questions answered', t.questions_answered], ['Users answering', t.users_answering], ['Revenue', money(t.revenue)]];
+  const cells = [['New users', t.new_users], ['Apple Ads<div class="sub">Apple Ads count</div>', IS ? IS.ads : '–'], ['Other sources<div class="sub">Apple\'s counts</div>', IS ? IS.org : '–'], ['Active', t.active_users], ['Trials started', t.trials], ['Purchases', t.purchases], ['Questions answered', t.questions_answered], ['Users answering', t.users_answering], ['Revenue', money(t.revenue)]];
   $('ugrid').innerHTML = cells.map(([l, v]) => `<div><div class="k">${esc(v)}</div><div class="l">${l}</div></div>`).join('');
   $('left').tBodies[0].innerHTML = (t.where_non_trial_users_left || []).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td></tr>`).join('') || '<tr><td>None</td></tr>';
   const list = (d.rc_people || []).filter((p) => filt === 'all' || (filt === 'trial' ? p.status !== 'no trial' : p.source === filt));
@@ -1671,6 +1677,34 @@ async function seoCard() {  // 2026-12-05 owner: daily guide pages on the Mac mi
   $('seolist').innerHTML = (rows || '<p class="note">No guide pages yet.</p>') + rej + (tq ? '<p class="sline"><b>Top Google searches</b></p>' + tq : '');
   $('seonote').textContent = 'Runs every morning at 9:15 on the Mac mini: a writer drafts up to 2 pages (English + Spanish) from official state sources, a separate checker verifies every fact on its source, and only pages that pass go live. Status updated ' + (s.updated ? ago(s.updated) : '') + '.';
 }
+function creativeReport(data) {
+  const menu=$('creative-date'), box=$('creative-results');
+  if(!data?.days?.length){menu.hidden=true; box.textContent='Ad report unavailable'; return}
+  menu.hidden=false;
+  const prior=menu.selectedIndex>0?menu.value:'';
+  menu.replaceChildren(...data.days.map((d,i)=>new Option(i===0?'Today · '+d.day.slice(5):d.day,d.day)));
+  if(data.days.some(x=>x.day===prior))menu.value=prior;
+  const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  menu.onchange=()=>{
+    const d=data.days[menu.selectedIndex], a=d.app, usd=v=>'$'+v.toFixed(2);
+    let html='<p class="sline">No verified Meta report for this day.</p>';
+    if(d.ads){
+      const stale=Date.now()-Date.parse(d.read)>5400000 && menu.selectedIndex===0;
+      html='<p class="sline">'+(stale?'Refresh overdue · ':'')+'Meta read '+stamp(d.read)+' CT · '+usd(d.total.spend)+' spent · '+d.total.trials+' attributed trials</p>';
+      html+=Object.entries(d.ads).sort((a,b)=>b[1].spend-a[1].spend).map(([name,x])=>{
+        const ratio=n=>x.spend&&n?usd(x.spend/n):'—';
+        return '<div style="padding:9px 0;border-top:1px solid var(--line);font-size:14px"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>Ad '+esc(name)+' · '+usd(x.spend)+'</b><b>'+x.trials+' trial'+(x.trials===1?'':'s')+' · '+ratio(x.trials)+' per trial</b></div>'+
+          x.impressions.toLocaleString('en-US')+' impressions · '+x.clicks+' clicks · '+x.installs+' installs'+
+          '<div class="sub">'+(x.impressions?(100*x.clicks/x.impressions).toFixed(2)+'% CTR · ':'')+ratio(x.installs)+' per install · '+x.purchases+' in-app purchases</div>'+
+          (!x.spend && (x.trials||x.installs||x.purchases)?'<div class="sub">Credit recorded without spend that day</div>':'')+'</div>';
+      }).join('');
+    }
+    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+a.trials+' trials · '+a.sales+' new sales · '+a.renewals+' renewals<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
+      '<p class="sline">RevenueCat through '+stamp(data.pulled)+' CT. Calendar days start at midnight CT here. The main tracker resets at 3 AM. Meta credits can arrive later. Counts overlap and cannot identify which people paid or canceled.</p>';
+  };
+  menu.onchange();
+}
+
 async function load() {
   try {
     const d = await (await fetch(DATA + '?t=' + Date.now(), { cache: 'no-store' })).json();
@@ -1684,7 +1718,7 @@ async function load() {
         return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : money(r)) + '</span></span>';
       }).join(' ') : '';
     } catch (e) {}
-    last = d; try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
+    last = d; try { creativeReport(d.creatives); } catch(e) { console.error(e); } try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingsCard(); } catch (e) { console.error(e); }
