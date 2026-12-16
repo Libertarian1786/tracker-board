@@ -302,10 +302,14 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div class="gbody">
 <section class="card" id="funnel">
 <h2 id="funlabel">Funnel</h2>
-<p class="cap">How far people get: setup, offer screens, paywall, trial.</p>
+<p class="cap">New App Store users only. The tracker day begins at 3 AM Central.</p>
+<p id="funtrials" style="font-weight:600"></p>
 <p class="note" id="funextra" style="font-weight:600"></p>
 <div style="overflow-x:auto"><table id="fun"><thead></thead><tbody></tbody></table></div>
-<details class="nt"><summary><span>People who installed in the period, step by step; ↳ rows are the two ways to buy.</span> <span class="mo"></span></summary><p class="note" id="funnote"></p></details>
+<details style="margin:12px 0"><summary style="cursor:pointer">Checkout activity · all users</summary>
+<p class="sline">The app logs checkout attempts, including free trials. Some completions can be missing. RevenueCat supplies the trial and payment totals above.</p>
+<table><tbody id="funoutcomes"></tbody></table></details>
+<details class="nt"><summary><span>People who first opened in the period, step by step; ↳ rows are the two ways to buy.</span> <span class="mo"></span></summary><p class="note" id="funnote"></p></details>
 </section>
 
 <section class="card" id="insightcard" data-title="What people did">
@@ -1007,9 +1011,9 @@ function buyOutRow(cols) {
   const when = range === 'day' ? 'today' : 'in the last 7 days';
   if (!b) return `<tr><td colspan="${cols}" style="padding-left:18px;font-size:13px">After tapping buy: not recorded yet</td></tr>`;
   const errs = (b.top_errors || []).map(([c, n]) => esc(c) + (n > 1 ? ' ×' + n : '')).join(', ');
-  return `<tr><td colspan="${cols}" style="padding-left:18px;font-size:13px">After tapping buy: <b>${b.bought}</b> bought · <b>${b.backed_out}</b> backed out · <b>${b.waiting_parent}</b> waiting on a parent · <b>${b.failed}</b> payment failed`
-    + `<span class="pc" style="white-space:normal">${b.taps} buy tap${b.taps === 1 ? '' : 's'} by ${b.people} ${b.people === 1 ? 'person' : 'people'} ${when}, any install date${errs ? '; error codes: ' + errs : ''}. Only phones on app 1.8.8 or later record this (2.0+ also counts every bought and waiting tap exactly; older phones count those once per screen). Bought = Apple's sheet finished, free-trial starts included. Taps read before 11-20 are dated by their last update.</span>`
-    + (B.all && B.since ? `<span class="pc" style="white-space:normal">Since ${esc(B.since)} (all recorded): ${B.all.bought} bought · ${B.all.backed_out} backed out · ${B.all.waiting_parent} waiting on a parent · ${B.all.failed} payment failed${(B.all.top_errors || []).length ? ' (' + B.all.top_errors.map(([c, n]) => esc(c) + (n > 1 ? ' ×' + n : '')).join(', ') + ')' : ''}</span>` : '') + '</td></tr>';
+  return `<tr><td colspan="${cols}" style="padding-left:18px;font-size:13px"><b>${b.bought}</b> completed checkout · <b>${b.backed_out}</b> backed out · <b>${b.waiting_parent}</b> waiting on a parent · <b>${b.failed}</b> payment failed`
+    + `<span class="pc" style="white-space:normal">${b.taps} buy tap${b.taps === 1 ? '' : 's'} by ${b.people} ${b.people === 1 ? 'person' : 'people'} ${when}, any install date${errs ? '; error codes: ' + errs : ''}. Only phones on app 1.8.8 or later record this (2.0+ also counts completed and pending attempts; older phones count those once per screen). Completed includes trials. Taps read before 11-20 are dated by their last update.</span>`
+    + (B.all && B.since ? `<span class="pc" style="white-space:normal">Since ${esc(B.since)} (all recorded): ${B.all.bought} completed · ${B.all.backed_out} backed out · ${B.all.waiting_parent} waiting on a parent · ${B.all.failed} payment failed${(B.all.top_errors || []).length ? ' (' + B.all.top_errors.map(([c, n]) => esc(c) + (n > 1 ? ' ×' + n : '')).join(', ') + ')' : ''}</span>` : '') + '</td></tr>';
 }
 
 // 2026-12-05 (owner "yes"): page views -> downloads per store page (store_pages in data.json); Español always listed.
@@ -1087,30 +1091,33 @@ function ascCard() {
 function funnelCard() {
   const g0 = (((last.rc_funnel || {})[range]) || []);
   const label = range === 'day' ? 'today' : 'last 7 days';
-  $('funlabel').textContent = 'Funnel: people who installed ' + label;  // 2026-11-19 owner: funnel vs Summary purchases
+  $('funlabel').textContent = 'Funnel · first opens ' + label;  // 2026-11-19 owner: funnel vs Summary purchases
   { const cv = ((last.rc_converted || {})[range]) || []; const paidAll = cv.reduce((t, r) => t + (r.weekly || 0) + (r.pass || 0) + (r.other || 0), 0); const revAll = cv.reduce((t, r) => t + (r.revenue || 0), 0);
     const g1 = (((last.rc_funnel || {})[range]) || []).filter((x) => x.installs); const paidHere = g1.reduce((t, x) => t + (x.paid || 0), 0);
     const extra = paidAll - paidHere; const el = $('funextra'); if (el) el.textContent = extra > 0 ? '+' + extra + ' purchase' + (extra > 1 ? 's' : '') + ' ' + label + ' from people who installed earlier (' + money(revAll) + ' in all purchases ' + label + ')' : ''; }
   const T = $('fun');
-  if (!g0.length || !g0.some((x) => x.installs)) { T.tHead.innerHTML = ''; T.tBodies[0].innerHTML = '<tr><td>No new installs in this period yet</td></tr>' + buyOutRow(1); $('funnote').textContent = ''; return; }
+  const starts = last.rc_totals?.[range]?.trials_started;
+  const fresh = g0.reduce((n,x)=>n+(x.trial_any||0),0);
+  $('funtrials').textContent = starts == null ? '' : 'RevenueCat · '+starts+' trial starts in total'+
+    (g0.length && starts>=fresh ? ' · '+fresh+' from new users · '+(starts-fresh)+' from returning users' : '');
+  $('funoutcomes').innerHTML = buyOutRow(1);
+  if (!g0.length || !g0.some((x) => x.installs)) { T.tHead.innerHTML = ''; T.tBodies[0].innerHTML = '<tr><td>No new installs in this period yet</td></tr>'; $('funnote').textContent = ''; return; }
   // 2026-11-03 (owner: "fix the tracker funnel it's set up poorly"): the app's own order, each row a part of the row above,
   // ending in money actually charged; only app versions with installs in the period get a column.
   const g = g0.filter((x) => x.installs);
   const steps = [
-    { k: 'installs', l: 'Installed', prev: null, ok: () => true },
-    { k: 'reached_test', l: 'Reached the knowledge test', prev: 'installs', ok: (x) => x.tracks_test && x.reached_test != null },
-    { k: 'setup', l: 'Finished setup (offer pages)', prev: 'reached_test', ok: () => true },
+    { k: 'installs', l: 'First opened the app', prev: null, ok: () => true },
+    { k: 'setup', l: 'Finished setup', prev: 'installs', ok: () => true },
     { k: 'saw_price', l: 'Saw a price', prev: 'setup', ok: () => true },
     { k: 'tapped', l: 'Pressed a buy button', prev: 'saw_price', ok: (x) => x.tracks_tap },
     // 2026-11-03 (owner: "seperate a buy from a trial on the funnel"): the two ways in, side by side under "Pressed a buy button".
     { k: 'trial_any', l: 'Started a free trial', prev: 'tapped', ok: (x) => x.trial_any != null, sub: true },
     { k: 'trial_paid', l: 'Trial turned into a payment', prev: 'trial_any', ok: (x) => x.trial_paid != null, sub: true },
     { k: 'bought_direct', l: 'Bought without a trial', prev: 'tapped', ok: (x) => x.bought_direct != null, sub: true },
-    { k: 'paid', l: 'Paid in total (money charged)', prev: 'tapped', ok: () => true },
+    { k: 'paid', l: 'People charged', prev: 'tapped', ok: () => true },
   ];
   const pc = (n, d) => d ? Math.round(n / d * 100) + '%' : '–';
   const prevFor = (st, x) => {
-    if (st.k === 'setup' && !(x.tracks_test && x.reached_test != null)) return 'installs';
     if (st.k === 'converted' && !x.tracks_tap) return 'saw_price';
     return st.prev;
   };
@@ -1126,19 +1133,18 @@ function funnelCard() {
     const cells = g.map((x) => {
       if (!st.ok(x)) return '<td class="n na">n/a (older app)</td>';
       const num = x[st.k], d = st.k === 'installs' ? 0 : x[prevFor(st, x)];
-      const extra = (st.k === 'reached_test' ? `<span class="pc">${x.test_finished} finished · ${x.test_skipped} skipped · ${x.test_left || 0} left mid-test</span>` : '')
-        + (st.k === 'saw_price' && x.saw_test_card_only ? `<span class="pc">+${x.saw_test_card_only} saw only the test result card</span>` : '')
-        + (st.k === 'trial_any' && x.trial_any ? `<span class="pc">${x.trial_any - x.trial_paid} not charged yet or cancelled</span>` : '');
+      const extra = (st.k === 'saw_price' && x.saw_test_card_only ? `<span class="pc">+${x.saw_test_card_only} saw only the test result card</span>` : '')
+        + (st.k === 'trial_any' && x.trial_any ? `<span class="pc">${x.trial_any - x.trial_paid} without a payment so far</span>` : '');
       return `<td class="n c">${num}${d ? `<span class="pc">${pc(num, d)} kept</span>` : ''}${extra}</td>`;
     }).join('');
-    const after = st.k === 'tapped' ? buyOutRow(split ? g.length + 2 : 2) : '';
+    const after = '';
     if (!split) {
       if (!st.ok(g[0])) return after;
       return `<tr><td${st.sub ? ' style="padding-left:18px"' : ''}>${st.sub ? '↳ ' : ''}${esc(st.l)}</td>${cells}</tr>` + after;
     }
     return `<tr><td>${esc(st.l)}</td><td class="n c">${tot}</td>${cells}</tr>` + after;
   }).join('');
-  $('funnote').textContent = 'People who installed in the period (App Store installs only), in the order the app shows things. Each row is part of the row above, except the ↳ rows: a free trial and a purchase without one are the two ways in after pressing a buy button, and both are shares of that row ("Trial turned into a payment" is a share of the trials). "kept" is that share. Finished setup = got past the offer pages, or did anything later. Pressed a buy button counts everyone who pressed one, including people who then bought; the Summary\'s "tapped buy" counts only people who pressed and did not buy. Paid = money actually charged; a trial that has not charged yet is not paid. Counted by install date, so a purchase by someone who installed earlier appears in the Summary but not here. † = the Total counts only the app versions that record the step.';
+  $('funnote').textContent = 'People who first opened the app in the period (App Store installs only), in the order the app shows things. Each row is part of the row above, except the ↳ rows: a free trial and a purchase without one are the two ways in after pressing a buy button, and both are shares of that row ("Trial turned into a payment" is a share of the trials). "kept" is that share. Finished setup = got past the offer pages, or did anything later. Pressed a buy button counts everyone who pressed one, including people who then bought; the Summary\'s "tapped buy" counts only people who pressed and did not buy. Paid = money actually charged; a trial that has not charged yet is not paid. Counted by first open, so a purchase by someone who installed earlier appears in the Summary but not here. † = the Total counts only the app versions that record the step.';
 }
 
 function payersCard() {
