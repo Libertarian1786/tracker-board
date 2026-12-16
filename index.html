@@ -204,6 +204,11 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
 <div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus Meta ad cost</div></div></div>
 </div>
+<details id="dd-trial-versions" hidden style="margin:12px 0">
+<summary style="cursor:pointer;font-weight:600" id="dd-trial-summary">Weekly trial conversions</summary>
+<div id="dd-trial-lines" style="line-height:1.6;font-size:14px"></div>
+<p class="sline">All sources, grouped by app version at trial start. Only trials at least 96 hours old count toward conversion. Retries can overlap either age group.</p>
+</details>
 <p class="sline">App Store ratings (US): <b id="sum_rcount">–</b> · average <b id="sum_ravg">–</b> · <a href="#g-ratings">ratings</a></p>
 <p class="sline" id="t_arv">Apple review: –</p>
 </section>
@@ -895,6 +900,20 @@ function moneyCard() {
   try {
     const f = last.dd_returns, week = f?.prior_7;
     const ledger = f?.reported_week;
+    const groups = Object.entries(f?.trial_versions || {}).sort(([a],[b])=>b.localeCompare(a,'en',{numeric:true}));
+    const panel = $('dd-trial-versions');
+    panel.hidden = !groups.length;
+    $('dd-trial-lines').replaceChildren();
+    $('dd-trial-summary').textContent = '$9.99 weekly trials by version · ' + groups.map(([v,r]) =>
+      v + ' — ' + (r.eligible ? r.paid96 + '/' + r.eligible + ' paid within 96h' : 'awaiting 96h')).join(' · ');
+    for (const [version,row] of groups) {
+      const line = document.createElement('p');
+      line.textContent = [version + ' · ' + row.total + ' started',
+        row.eligible ? row.paid96 + '/' + row.eligible + ' paid within 96h' : 'None yet 96h old',
+        row.pending + ' under 96h (' + row.paid_pending + ' already paid)',
+        row.late + ' paid later', row.retrying + ' in billing retry'].join(' · ');
+      $('dd-trial-lines').appendChild(line);
+    }
     $('t_dd_gap').textContent = ledger?.app_less_ads == null ? '–' : sgn(ledger.app_less_ads);
     $('t_dd_details').textContent = week ? [
       ...(ledger?.app_less_ads == null ? [ledger?.issue || 'Waiting for matching reports'] : [
