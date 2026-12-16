@@ -828,21 +828,27 @@ const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n
 function moneyWin(days) {
   const t = { spend: 0, adInst: 0, inst: 0, gross: 0, proceeds: 0, cust: 0, charges: 0, apple: 0, rc: 0, instRc: 0, est: false };
   for (const r of days) {
+    if (r.gross == null) t.grossPending = true;
+    if (r.proceeds == null) t.netPending = true;
+    if (r.fx?.matched) t.fxEstimate = true;
     t.spend += r.spend; t.adInst += r.ad_installs; t.gross += r.gross; t.proceeds += r.proceeds; t.cust += r.new_customers; t.charges += r.charges;
     if (r.downloads != null) t.inst += r.downloads; else { t.inst += r.rc_new; t.instRc++; }
     if (r.rev_src === 'apple') t.apple++; else t.rc++;
     if (r.rev_est) t.est = true;
   }
+  if (t.grossPending) t.gross = null;
+  if (t.netPending) t.proceeds = null;
   return t;
 }
+function shownUSD(v) {return v == null ? 'FX pending' : sgn(v)}
 function moneyGrid(id, t) {
   const net = t.proceeds - t.spend;
   const c = (k, l, sub, cl) => `<div><div class="k ${cl || ''}">${k}</div><div class="l">${l}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
-  $(id).innerHTML = c(sgn(t.spend), 'Ad cost') + c(sgn(t.gross), 'Revenue', 'what customers paid') + c(sgn(t.proceeds), 'You keep', "after Apple's cut") +
-    c(sgn(net), net >= 0 ? 'Profit' : 'Loss', 'you keep minus ad cost', cls(net)) +
+  $(id).innerHTML = c(sgn(t.spend), 'Ad cost') + c(shownUSD(t.gross), 'Revenue', 'what customers paid') + c(shownUSD(t.proceeds), 'You keep', "after Apple's cut") +
+    c(t.netPending ? 'FX pending' : sgn(net), t.netPending ? 'Net' : net >= 0 ? 'Profit' : 'Loss', 'you keep minus ad cost', cls(net)) +
     c(t.adInst ? sgn(t.spend / t.adInst) : '–', 'Per ad install', t.adInst + ' ad installs') +
     c(t.cust ? sgn(t.spend / t.cust) : '–', 'Per paying customer', t.cust + ' new paying customer' + (t.cust === 1 ? '' : 's') + (t.charges !== t.cust ? ', ' + t.charges + ' charges' : '')) +
-    c(t.inst ? sgn(t.gross / t.inst) : '–', 'Revenue per install', t.inst ? 'keep ' + sgn(t.proceeds / t.inst) : '') +
+    c(t.inst && !t.grossPending ? sgn(t.gross / t.inst) : '–', 'Revenue per install', t.inst && !t.netPending ? 'keep ' + sgn(t.proceeds / t.inst) : '') +
     c(t.cust, 'Paying customers', 'first-time buyers') + c(t.inst, 'All installs', t.instRc ? t.instRc + ' day' + (t.instRc > 1 ? 's' : '') + ' from RevenueCat' : "Apple's count");
 }
 let cumChart = null;
@@ -861,14 +867,14 @@ function moneyCard() {
       matching.every(x=>Number.isFinite(x.spend_usd) && x.spend_usd >= 0);
     const age = Date.now() - Date.parse(last.meta?.read_at);
     const stale = !Number.isFinite(age) || age > 90*60000 || age < -5*60000;
-    const current = complete && !stale;
+    const current = complete && !stale && win.every(r=>r.proceeds != null);
     const metaSp = matching.reduce((a, x) => a + (x.spend_usd || 0), 0);
     const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
-    $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
+    $('t_in').textContent = tw.grossPending ? 'FX pending' : sgn(tw.gross); $('t_keep').textContent = tw.netPending ? 'Payout pending' : 'you keep ' + sgn(tw.proceeds) + (tw.fxEstimate ? ' · FX est.' : '');
     $('t_pl').textContent = current ? sgn(net) : '–';
     $('t_pl').className = current ? 'k ' + cls(net) : 'k';
-    $('t_pll').textContent = current ? 'After ads (est.)' : 'Awaiting ad costs';
-    $('t_net_note').textContent = !complete ? 'Missing or duplicate Meta day' : stale ? 'Meta read overdue' :
+    $('t_pll').textContent = current ? 'After ads (est.)' : tw.netPending ? 'Awaiting USD payout' : 'Awaiting ad costs';
+    $('t_net_note').textContent = tw.netPending ? 'Currency conversion pending' : !complete ? 'Missing or duplicate Meta day' : stale ? 'Meta read overdue' :
       'Before overhead · revenue and ad days may differ';
     const ss = $('t_spend_sub');
     if (ss) ss.textContent = 'Meta · ' + (last.meta?.read_label || 'read time unknown') +
@@ -963,10 +969,11 @@ function moneyCard() {
     } else if (last.meta_error) { $('t_meta_sub').textContent = 'Meta numbers not loaded'; }
   } catch (e) {}
   const rows = days.slice().reverse();
-  $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${sgn(r.gross)}</td><td class="n">${sgn(r.proceeds)}</td><td class="n ${cls(r.proceeds - r.spend)}">${sgn(r.proceeds - r.spend)}</td><td class="n ${cls(r.cum_net)}">${sgn(r.cum_net)}</td></tr>`).join('');
+  $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${shownUSD(r.gross)}</td><td class="n">${shownUSD(r.proceeds)}</td><td class="n ${cls(r.proceeds - r.spend)}">${r.proceeds == null ? "–" : sgn(r.proceeds - r.spend)}</td><td class="n ${cls(r.cum_net)}">${shownUSD(r.cum_net)}</td></tr>`).join('');
   const all = moneyWin(days);
-  $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${sgn(all.gross)}</td><td class="n">${sgn(all.proceeds)}</td><td class="n ${cls(all.proceeds - all.spend)}">${sgn(all.proceeds - all.spend)}</td><td class="n"></td></tr>`;
+  $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${shownUSD(all.gross)}</td><td class="n">${shownUSD(all.proceeds)}</td><td class="n ${cls(all.proceeds - all.spend)}">${all.proceeds == null ? "–" : sgn(all.proceeds - all.spend)}</td><td class="n"></td></tr>`;
   $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, one hour off Alaska\'s; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost and ad installs are from Apple Ads.';
+  if (days.some(r=>r.fx)) $('mnote').textContent += ' Foreign amounts use estimated RevenueCat USD when the date, products and counts match. FX pending means a USD total is unavailable.';
   if (typeof Chart === 'undefined') return;
   if (cumChart) cumChart.destroy();
   cumChart = new Chart($('cumchart'), { type: 'line', data: { labels: days.map((r) => dd(r.day)), datasets: [{ data: days.map((r) => r.cum_net), borderColor: css('--accent'), backgroundColor: css('--accent'), borderWidth: 2.5, pointRadius: 2, tension: 0.2 }] },
@@ -1693,7 +1700,8 @@ async function load() {
     const ap = (d.apple_sales || {}).days || [];
     $('asales').tBodies[0].innerHTML = ap.map((r) => {
       if (!r.report) return `<tr class="paused"><td>${r.day.slice(5)}</td><td class="n">–</td><td>no report from Apple yet</td></tr>`;
-      const paid = (r.paid || []).map((p) => `${p.units > 1 ? p.units + ' × ' : ''}${p.sku.replace(/^premium_/, '')}${p.kind === 'Renewal' ? ' (renewal)' : ''} ${money(p.price)} (keep ${money(p.proceeds / (p.units || 1))})`).join('<br>') || '–';
+      const nativeMoney = (n,code) => code === 'USD' ? money(n) : Number(n).toLocaleString('en-US') + ' ' + (/^[A-Z]{3}$/.test(code) ? code : 'currency unknown');
+      const paid = (r.paid || []).map((p) => `${p.units > 1 ? p.units + ' × ' : ''}${p.sku.replace(/^premium_/, '')}${p.kind === 'Renewal' ? ' (renewal)' : ''} ${nativeMoney(p.price,p.price_currency ?? (p.country === 'US' ? 'USD' : ''))} (keep ${nativeMoney(p.proceeds / (p.units || 1),p.proceeds_currency)})`).join('<br>') || '–';
       const flag = r.differs ? `<div class="sub down">Differs: Apple ${r.paid_units} paid, RevenueCat ${r.rc_paid}</div>` : '';
       return `<tr><td>${r.day.slice(5)}</td><td class="n">${r.downloads}</td><td>${paid}${flag}</td></tr>`;
     }).join('') || '<tr><td colspan="3">No data yet</td></tr>';
