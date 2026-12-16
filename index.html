@@ -197,7 +197,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="t_asub">–</div><div class="l">Active subs<div class="sub" id="t_asub_sub">paying weekly now</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
-<div><div class="k" id="t_web">–</div><div class="l">Web buys<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
+<div><div class="k" id="t_web">–</div><div class="l">Web buys today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
 <div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less ads<div class="sub" id="t_dd_details">Latest 7 reported days</div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
@@ -879,9 +879,16 @@ function moneyCard() {
       const wa = wb.all || {}, wc = wb.campaign || {}, today = ((last.ads_today || {}).day) || '';
       const spd = wc.spend_today_usd;
       $('t_web').textContent = wb.day.buys;
-      $('t_web_sub').textContent = 'web page buys today · ' + sgn(wb.day.usd || 0).replace('+', '') + ' collected · web ads spent ' + sgn(spd).replace('+', '') + ' on ' + (wc.spend_today_day || '').slice(5) + ' CT, '
-        + sgn(wc.spend_usd || 0).replace('+', '') + ' in all · all time ' + (wa.buys || 0) + ' buys, ' + sgn(wa.usd || 0).replace('+', '') + ' · ' + (wa.unlocked || 0) + ' unlocked the app, '
-        + (wa.not_unlocked || 0) + ' not yet · ' + (wa.will_not_renew || 0) + ' turned renewal off' + (wc.read_label ? ' · ads read ' + wc.read_label : '');
+      const lines = [sgn(wb.day.usd || 0).replace('+', '') + ' gross today' +
+        (wb.day.renewals ? ' incl. ' + wb.day.renewals + (wb.day.renewals === 1 ? ' renewal' : ' renewals') : '')];
+      if (wb.plan) lines.push((wb.plan.buys || 0) + ' on /plan all time');
+      if (wb.awaiting_receipts) lines.push(wb.awaiting_receipts + ' awaiting receipt verification');
+      if (spd != null) lines.push('web ads ' + sgn(spd).replace('+', '') + ' on ' + (wc.spend_today_day || '').slice(5));
+      lines.push('all web products ' + (wa.buys || 0) + (wa.buys === 1 ? ' buy, ' : ' buys, ') + sgn(wa.usd || 0).replace('+', '') + ' gross');
+      if (wa.buys) lines.push((wa.unlocked || 0) + ' linked to app, ' + (wa.will_not_renew || 0) + ' renewal off');
+      if (wc.spend_usd != null) lines.push(sgn(wc.spend_usd).replace('+', '') + ' total web ad spend');
+      if (wc.read_label) lines.push('ads read ' + wc.read_label);
+      $('t_web_sub').textContent = lines.join(' · ');
     } else if (last.web_error) { $('t_web_sub').textContent = 'web buys not loaded'; }
   } catch (e) {}
   try {
