@@ -202,7 +202,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
-<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">Profit / loss</span><div class="sub">you keep minus Meta ad cost</div></div></div>
+<div><div class="k" id="t_pl">–</div><div class="l"><span id="t_pll">After ads</span><div class="sub" id="t_net_note">Before overhead</div></div></div>
 </div>
 <details id="dd-trial-versions" hidden style="margin:12px 0">
 <summary style="cursor:pointer;font-weight:600" id="dd-trial-summary">Weekly trial conversions</summary>
@@ -856,11 +856,23 @@ function moneyCard() {
   { // 2026-11-19 Today strip. 2026-12-02 (owner: geared toward the Meta workflow): profit / loss also takes off Meta's ad spend
     // for the same days (meta.days, read by hand from Ads Manager).
     const mdays = ((last.meta || {}).days || []), wdays = new Set(win.map((r) => r.day));
-    const metaSp = mdays.filter((x) => wdays.has(x.day)).reduce((a, x) => a + (x.spend_usd || 0), 0);
+    const matching = mdays.filter(x => wdays.has(x.day));
+    const complete = matching.length === wdays.size && new Set(matching.map(x=>x.day)).size === wdays.size &&
+      matching.every(x=>Number.isFinite(x.spend_usd) && x.spend_usd >= 0);
+    const age = Date.now() - Date.parse(last.meta?.read_at);
+    const stale = !Number.isFinite(age) || age > 90*60000 || age < -5*60000;
+    const current = complete && !stale;
+    const metaSp = matching.reduce((a, x) => a + (x.spend_usd || 0), 0);
     const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
     $('t_in').textContent = sgn(tw.gross); $('t_keep').textContent = 'you keep ' + sgn(tw.proceeds);
-    $('t_pl').textContent = sgn(net); $('t_pl').className = 'k ' + cls(net); $('t_pll').textContent = net >= 0 ? 'Profit' : 'Loss';
-    const ss = $('t_spend_sub'); if (ss) ss.textContent = 'Meta ads';
+    $('t_pl').textContent = current ? sgn(net) : '–';
+    $('t_pl').className = current ? 'k ' + cls(net) : 'k';
+    $('t_pll').textContent = current ? 'After ads (est.)' : 'Awaiting ad costs';
+    $('t_net_note').textContent = !complete ? 'Missing or duplicate Meta day' : stale ? 'Meta read overdue' :
+      'Before overhead · revenue and ad days may differ';
+    const ss = $('t_spend_sub');
+    if (ss) ss.textContent = 'Meta · ' + (last.meta?.read_label || 'read time unknown') +
+      (stale ? ' · overdue' : '') + (matching.some(x=>x.clicks_partial || x.link_clicks == null) ? ' · clicks incomplete' : '');
     { // 2026-12-13 David: "show LTV on the top panel": money kept per paying customer, all time (not tied to Today / This week)
       const lv = last.ltv;
       if (lv && lv.per_payer_kept != null) {
@@ -871,7 +883,7 @@ function moneyCard() {
       }
     }
     // 2026-12-11 David: "we are not using apple ads anymore": Today card shows Meta only (hand-read meta.days)
-    $('spend').textContent = money(metaSp); const mImp = mdays.filter((x) => wdays.has(x.day)).reduce((a, x) => a + (x.impressions || 0), 0);
+    $('spend').textContent = complete ? money(metaSp) : '–'; const mImp = mdays.filter((x) => wdays.has(x.day)).reduce((a, x) => a + (x.impressions || 0), 0);
     $('t_imp').textContent = mImp; const lastM = mdays.length ? mdays[mdays.length - 1].day : ''; $('t_imp_sub').textContent = 'Meta ads' + (lastM ? ' · read to ' + dd(lastM) : ''); }
   try {  // 2026-12-03 owner "Spanish / English on the main top tile": new users by app language for the period picked
     const lg = ((last.rc_meta_lane || {}).lang || {})[range === 'day' ? 'day' : 'week'];
