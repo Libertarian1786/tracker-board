@@ -886,7 +886,11 @@ function moneyCard() {
       week.meta == null ? 'Meta spend incomplete' : sgn(week.meta) + ' all Meta spend',
       'excludes web revenue and overhead', week.trials + ' trials, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
       'All eligible cohorts to date (est.)', f.paid_by_96h.join('/') + ' trials paid within 96h',
-      f.weekly_renewed_by_day8_estimate.join('/') + ' weekly buyers renewed by day 8',
+      f.weekly_renewed_by_day8_estimate.join('/') + ' weekly subscriptions paid again by day 8',
+      ...(f.retrying_app_store ? [
+        'Later payments: ' + f.paid_after_96h + ' after trial, ' + f.weekly_second_charge_later + ' after first payment',
+        'Apple retrying ' + f.retrying_app_store.first + ' initial and ' + f.retrying_app_store.subsequent + ' repeat payments'
+      ] : []),
       'Meta read ' + f.meta_read
     ].join(' · ') : 'Waiting for the latest totals';
   } catch (e) {}
