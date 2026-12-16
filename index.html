@@ -198,7 +198,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_web">–</div><div class="l">Web buys<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
-<div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less Meta<div class="sub" id="t_dd_details">Last 7 complete days · CT</div></div></div>
+<div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less ads<div class="sub" id="t_dd_details">Latest 7 reported days</div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Meta lane<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
@@ -880,11 +880,16 @@ function moneyCard() {
   } catch (e) {}
   try {
     const f = last.dd_returns, week = f?.prior_7;
-    $('t_dd_gap').textContent = sgn(week?.before_overhead);
+    const ledger = f?.reported_week;
+    $('t_dd_gap').textContent = ledger?.app_less_ads == null ? '–' : sgn(ledger.app_less_ads);
     $('t_dd_details').textContent = week ? [
-      f.range.join('–') + ' CT', sgn(week.proceeds) + ' app proceeds, all sources',
-      week.meta == null ? 'Meta spend incomplete' : sgn(week.meta) + ' all Meta spend',
-      'excludes web revenue and overhead', week.trials + ' trials, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
+      ...(ledger?.app_less_ads == null ? [ledger?.issue || 'Waiting for matching reports'] : [
+        ledger.first.slice(5) + '–' + ledger.last.slice(5) + ' by report date',
+        sgn(ledger.app_proceeds) + ' Apple proceeds, all sources',
+        sgn(ledger.meta) + ' Meta plus ' + sgn(ledger.apple_ads) + ' Apple Ads',
+        'excludes web proceeds and overhead'
+      ]),
+      'RevenueCat ' + f.range.join('–') + ' CT', week.trials + ' trials, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
       'All eligible cohorts to date (est.)', f.paid_by_96h.join('/') + ' trials paid within 96h',
       f.weekly_renewed_by_day8_estimate.join('/') + ' weekly subscriptions paid again by day 8',
       ...(f.retrying_app_store ? [
