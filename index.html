@@ -924,6 +924,20 @@ function moneyCard() {
     $('dd-trial-lines').replaceChildren();
     $('dd-trial-summary').textContent = '$9.99 weekly trials by version · ' + groups.map(([v,r]) =>
       v + ' — ' + (r.eligible ? r.paid96 + '/' + r.eligible + ' paid within 96h' : 'awaiting 96h')).join(' · ');
+    const repeat = f?.weekly_second;
+    if (repeat?.paid) {
+      const row = document.createElement('p');
+      const status = repeat.due ? repeat.renewed + '/' + repeat.due + ' due subscriptions paid again' : 'No second payments due yet';
+      row.textContent = [
+        '$9.99 weekly after trial · ' + repeat.paid + ' first payments', status,
+        repeat.retrying && repeat.retrying + ' second payments in retry',
+        repeat.early && repeat.early + ' paid early',
+        'Upcoming renewals · ' + repeat.upcoming_on + ' on, ' + repeat.upcoming_off + ' off',
+        repeat.unknown && repeat.unknown + ' unknown',
+        repeat.next_ct && 'Next scheduled ' + repeat.next_ct
+      ].filter(Boolean).join(' · ');
+      $('dd-trial-lines').appendChild(row);
+    }
     for (const [version,row] of groups) {
       const line = document.createElement('p');
       line.textContent = [version + ' · ' + row.total + ' started',
@@ -942,7 +956,7 @@ function moneyCard() {
       ]),
       'RevenueCat ' + f.range.join('–') + ' CT', week.trials + ' trials, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
       'All eligible cohorts to date (est.)', f.paid_by_96h.join('/') + ' trials paid within 96h',
-      f.weekly_renewed_by_day8_estimate.join('/') + ' weekly subscriptions paid again by day 8',
+      f.weekly_renewed_by_day8_estimate.join('/') + ' weekly subscriptions across all offers paid again by day 8',
       ...(f.retrying_app_store ? [
         'Later payments: ' + f.paid_after_96h + ' after trial, ' + f.weekly_second_charge_later + ' after first payment',
         'Apple retrying ' + f.retrying_app_store.first + ' initial and ' + f.retrying_app_store.subsequent + ' repeat payments'
