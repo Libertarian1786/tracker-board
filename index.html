@@ -1686,20 +1686,20 @@ function creativeReport(data) {
   if(data.days.some(x=>x.day===prior))menu.value=prior;
   const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   menu.onchange=()=>{
-    const d=data.days[menu.selectedIndex], a=d.app, usd=v=>'$'+v.toFixed(2);
+    const d=data.days[menu.selectedIndex], a=d.app, usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'}), count=(n,label)=>n+' '+label+(n===1?'':'s');
     let html='<p class="sline">No verified Meta report for this day.</p>';
     if(d.ads){
       const stale=Date.now()-Date.parse(d.read)>5400000 && menu.selectedIndex===0;
-      html='<p class="sline">'+(stale?'Refresh overdue · ':'')+'Meta read '+stamp(d.read)+' CT · '+usd(d.total.spend)+' spent · '+d.total.trials+' attributed trials</p>';
+      html='<p class="sline">'+(stale?'Refresh overdue · ':'')+'Meta read '+stamp(d.read)+' CT · '+usd(d.total.spend)+' spent · '+count(d.total.trials,'attributed trial')+'</p>';
       html+=Object.entries(d.ads).sort((a,b)=>b[1].spend-a[1].spend).map(([name,x])=>{
         const ratio=n=>x.spend&&n?usd(x.spend/n):'—';
         return '<div style="padding:9px 0;border-top:1px solid var(--line);font-size:14px"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>Ad '+esc(name)+' · '+usd(x.spend)+'</b><b>'+x.trials+' trial'+(x.trials===1?'':'s')+' · '+ratio(x.trials)+' per trial</b></div>'+
-          x.impressions.toLocaleString('en-US')+' impressions · '+x.clicks+' clicks · '+x.installs+' installs'+
-          '<div class="sub">'+(x.impressions?(100*x.clicks/x.impressions).toFixed(2)+'% CTR · ':'')+ratio(x.installs)+' per install · '+x.purchases+' in-app purchases</div>'+
+          x.impressions.toLocaleString('en-US')+' impression'+(x.impressions===1?'':'s')+' · '+count(x.clicks,'click')+' · '+count(x.installs,'install')+''+
+          '<div class="sub">'+(x.impressions?(100*x.clicks/x.impressions).toFixed(2)+'% CTR · ':'')+ratio(x.installs)+' per install · '+count(x.purchases,'in-app purchase')+'</div>'+
           (!x.spend && (x.trials||x.installs||x.purchases)?'<div class="sub">Credit recorded without spend that day</div>':'')+'</div>';
       }).join('');
     }
-    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+a.trials+' trials · '+a.sales+' new sales · '+a.renewals+' renewals<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
+    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+count(a.trials,'trial')+' · '+count(a.sales,'new sale')+' · '+count(a.renewals,'renewal')+'<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
       '<p class="sline">RevenueCat through '+stamp(data.pulled)+' CT. Calendar days start at midnight CT here. The main tracker resets at 3 AM. Meta credits can arrive later. Counts overlap and cannot identify which people paid or canceled.</p>';
   };
   menu.onchange();
