@@ -454,6 +454,12 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div style="overflow-x:auto"><table id="ascsum"><thead></thead><tbody></tbody></table></div>
 <div class="ctitle">Not from ads (Apple's count, 2–3 days behind)</div>
 <div style="overflow-x:auto"><table id="ascsrc"><thead></thead><tbody></tbody></table></div>
+<div id="apple-source-panel" hidden>
+<div class="ctitle">Apple proceeds by download source</div>
+<p class="sub" id="apple-source-range"></p>
+<div style="overflow-x:auto"><table id="apple-source-table"><thead><tr><th>Source</th><th class="n">All proceeds</th><th class="n">First downloads</th><th class="n">First 5 days</th><th class="n">Per download</th></tr></thead><tbody></tbody></table></div>
+<p class="sub" id="apple-source-note"></p>
+</div>
 <div class="ctitle">By store page (Apple, 2–3 days behind)</div>
 <div style="overflow-x:auto"><table id="ascpages"><thead></thead><tbody></tbody></table></div>
 <p class="sub" id="ascpagesnote"></p>
@@ -955,7 +961,22 @@ function storePagesCard() {
 }
 
 // 2026-11-20 (owner "Sure"): Apple's App Store search funnel (asc_funnel in data.json), last day / 7 / 30 days, baseline 8.6%.
+function appleSourceCard() {
+  const data = last.apple_sources, panel = $('apple-source-panel');
+  panel.hidden = true;
+  if (!data || !data.rows || !data.rows.length) return;
+  const shortDate = x => x.slice(5).replace('-', '/');
+  $('apple-source-range').textContent = shortDate(data.first) + ' – ' + shortDate(data.last) + ' · ' + money(data.proceeds) + ' across all sources, including renewals.';
+  $('apple-source-table').tBodies[0].innerHTML = data.rows.map(x =>
+    '<tr><td>' + esc(x.source) + '</td><td class="n">' + money(x.usd) + '</td><td class="n">' +
+    (data.days ? x.downloads : '–') + '</td><td class="n">' + money(data.days ? x.early : null) +
+    '</td><td class="n">' + money(x.downloads ? x.early / x.downloads : null) + '</td></tr>').join('');
+  const dates = data.days ? 'The last three columns cover ' + data.days + ' download dates from ' + shortDate(data.from_dl) + ' to ' + shortDate(data.to_dl) + '. They count proceeds dated on the download day and the next four days. ' : 'Waiting for five days of data. ';
+  $('apple-source-note').textContent = dates + 'App referrer includes all referring apps. Apple does not identify individual ads here. These amounts are already included in Apple proceeds.';
+  panel.hidden = false;
+}
 function ascCard() {
+  try { appleSourceCard(); } catch (e) { console.error(e); }
   try { storePagesCard(); } catch (e) {}
   const A = last.asc_funnel;
   const S = $('ascsum'), D = $('ascdays');
