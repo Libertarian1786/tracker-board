@@ -194,7 +194,7 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple" style="display:none"></div><div class="sub">new users</div></div></div>
 <div><div class="k" id="trials">–</div><div class="l">Trials started</div></div>
 <div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
-<div><div class="k" id="t_asub">–</div><div class="l">Active subs<div class="sub" id="t_asub_sub">paying weekly now</div></div></div>
+<div><div class="k" id="t_asub">–</div><div class="l">Weekly subs continuing<div class="sub" id="t_asub_sub">renewing or already renewed</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_web">–</div><div class="l">Web buys today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
@@ -228,9 +228,15 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <h2>Paying customers</h2>
 <p class="cap">Everyone who has paid real money, what each has paid so far, and whether their weekly plan is still running.</p>
 <div class="grid">
-<div><div class="k" id="py_active">–</div><div class="l">Paying weekly now</div></div>
-<div><div class="k" id="py_cancel">–</div><div class="l">Weekly, renewal turned off<div class="sub" style="font-size:11px;opacity:.75">paid; will not be charged again</div></div></div>
+<div><div class="k" id="py_active">–</div><div class="l">Weekly plans continuing</div></div>
+<div><div class="k" id="py_cancel">–</div><div class="l">Weekly, renewal turned off<div class="sub" style="font-size:11px;opacity:.75">paid through the end of this period</div></div></div>
 <div><div class="k" id="py_total">–</div><div class="l">Paid in total<div class="sub" id="py_sub" style="font-size:11px;opacity:.75"></div></div></div>
+</div>
+<div id="weekly-flow" hidden style="margin-top:12px;line-height:1.55">
+<strong id="weekly-flow-title"></strong>
+<div class="sline" id="weekly-flow-day"></div>
+<div class="sline" id="weekly-flow-week"></div>
+<div class="sline" id="weekly-flow-retry"></div>
 </div>
 <div style="overflow-x:auto;margin-top:10px"><table id="pyt"><thead><tr><th>Bought</th><th>Customer</th><th>Plan</th><th class="n">Paid so far</th><th>Next</th></tr></thead><tbody></tbody></table></div>
 <details class="nt"><summary><span>Real App Store customers only; amounts are before Apple's cut.</span> <span class="mo"></span></summary><p class="note" id="pynote"></p></details>
@@ -1149,6 +1155,24 @@ function funnelCard() {
 
 function payersCard() {
   const P = last.rc_payers || {};
+  const flow = last.dd_returns?.weekly_movement;
+  const box = $('weekly-flow');
+  box.hidden = true;
+  if (flow?.day && flow.week && flow.paid_now === P.weekly_active + P.weekly_cancelled &&
+      last.dd_returns.rc_read === last.rc_pulled) {
+    const detail = (period, x) => {
+      const delta = flow.paid_now - x.previous;
+      return period + ' · ' + x.previous + ' at start · ' + x.new + ' first paid' +
+        (x.returning ? ' · ' + x.returning + ' returned' : '') +
+        ' · ' + x.ended + ' ended · net ' + (delta > 0 ? '+' : '') + delta;
+    };
+    $('weekly-flow-title').textContent = flow.paid_now + ' weekly subscribers in a paid period';
+    $('weekly-flow-day').textContent = detail('Last 24 hours', flow.day);
+    $('weekly-flow-week').textContent = detail('Last 7 days', flow.week);
+    $('weekly-flow-retry').textContent = 'App Store payment issues · ' + flow.first_retry +
+      ' first payments · ' + flow.repeat_retry + ' renewals';
+    box.hidden = false;
+  }
   const rows = P.rows || [];
   $('py_active').textContent = P.weekly_active ?? '–';
   if ($('t_asub')) $('t_asub').textContent = P.weekly_active ?? '–';
@@ -1158,12 +1182,13 @@ function payersCard() {
   $('py_sub').textContent = rows.length ? `${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
   const plan = (r) => r.plan_kind === 'pass' ? 'One-time pass' : r.plan_kind === 'weekly' ? 'Weekly' : esc(r.plan_kind || '?');
   const state = (r) => r.plan_kind === 'pass' ? '<span class="chip charged">owned</span>'
+    : r.renewed_for ? '<span class="chip charged">already renewed</span>'
     : r.plan_state === 'active' ? '<span class="chip charged">renewing</span>'
     : r.plan_state === 'cancelled' ? '<span class="chip ended">renewal off</span>'
     : `<span class="chip ended">${esc(r.plan_state === 'expired' ? 'ended' : r.plan_state || 'ended')}</span>`;
-  const next = (r) => r.plan_kind === 'pass' ? '–' : r.plan_state === 'active' && r.renews_at ? `bills ${esc(r.renews_at)}` : r.ends_at ? `access ends ${esc(r.ends_at)}` : '–';
+  const next = (r) => r.plan_kind === 'pass' ? '–' : r.renewed_for ? 'Next period starts ' + esc(r.renewed_for) : r.plan_state === 'active' && r.renews_at ? `bills ${esc(r.renews_at)}` : r.ends_at ? `access ends ${esc(r.ends_at)}` : '–';
   $('pyt').tBodies[0].innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(String(r.purchased_at || r.started_at || '').replace(/ *\(counted.*$/, ''))}</td><td>#${esc(r.user)}<div class="sub">${esc(lo(r.source))}${r.state ? ' · ' + esc(r.state) : ''}${r.purchase_app_version ? ' · ' + esc(r.purchase_app_version) : ''}</div></td><td>${plan(r)} ${state(r)}<div class="sub">${esc((r.product || '').replace(/^premium_/, ''))} · since ${esc(r.started_at || r.purchased_at || '')}</div></td><td class="n">${money(r.paid_usd)}${r.refunded_buys ? '<div class="sub down">refunded</div>' : ''}</td><td>${next(r)}</td></tr>`).join('') : '<tr><td colspan="5">Nobody has paid yet</td></tr>';
-  $('pynote').textContent = 'Newest purchase first. Real App Store customers only (our own test purchases and the Apple reviewers are left out). "Renewal off" = the person turned off renewal: they keep access to the end date and are not charged again. "Ended" = the plan ran out and was not renewed. "Paid so far" is the gross amount RevenueCat has seen from that customer, before the Apple cut; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
+  $('pynote').textContent = 'Newest purchase first. The weekly total includes everyone in a paid period, including people who turned renewal off. A renewal extends coverage without adding another person. An early renewal counts toward money when its new period starts. "Renewal off" = the person turned off renewal: they keep access to the end date and are not charged again. "Ended" = the plan ran out and was not renewed. "Paid so far" is the gross amount RevenueCat has seen from that customer, before the Apple cut; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
 }
 
 function convertedCard() {
@@ -1287,7 +1312,7 @@ function billsCard() {
   if (!b) { $('bsum').textContent = 'Not connected yet.'; return; }
   const up = (b.upcoming || []).concat(b.waiting || []);
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
-  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
+  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   $('btally').textContent = h.length ? `${t.charged || 0} charged · ${t.failed || 0} failed · ${t['billing issue'] || 0} billing issue · ${t.ended || 0} ended with no charge` : 'Nothing has come due yet.';
   const chip = (r) => `<span class="chip ${r === 'charged' ? 'charged' : r === 'ended' ? 'ended' : r === 'failed' ? 'failed' : 'issue'}">${r === 'charged' ? 'charged' : r === 'ended' ? 'no charge' : r === 'failed' ? 'FAILED' : 'billing issue'}</span>`;
@@ -1393,6 +1418,7 @@ function planLine(p) {
   if (p.plan_kind === 'pass') { c = 'pass'; txt = `${bought || 'Bought'} · one-time pass${paid}`; }
   else if (p.trialing && p.plan_state === 'trial') { c = 'trial'; txt = `Trial started ${esc(p.started_at)} · Trial bills ${esc(p.bills || p.renews_at)}${p.bill_rate ? ' at <b>' + esc(p.bill_rate) + '</b>' : ''}`; }
   else if (p.trialing) { c = 'trial'; txt = `Trial started ${esc(p.started_at)} · Ends ${esc(p.ends_at)}, won't renew (no charge)`; }
+  else if (p.renewed_for) txt = bought + ' · Already renewed for ' + esc(p.renewed_for) + ' · ' + kind + started + paid;
   else if (p.plan_state === 'active') txt = `${bought} · Renews ${esc(p.renews_at)} · ${kind}${started}${paid}`;
   else if (p.plan_state === 'cancelled') txt = `${bought} · Ends ${esc(p.ends_at)}, won't renew · ${kind}${started}${paid}`;
   else { c = 'off'; txt = (p.purchased_at ? `${bought} · ` : `Trial started ${esc(p.started_at)} · `) + `Ended ${esc(p.ends_at)}${p.purchased_at ? '' : ', never paid'} · ${kind}${paid}`; }
