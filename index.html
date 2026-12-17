@@ -266,9 +266,10 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 
 <section class="card" id="payfail">
 <h2>Refunds and failed charges</h2>
-<p class="cap">What Apple and RevenueCat say about money that came back or never arrived.</p>
+<p class="cap">Current billing issues and payments recovered after a failed charge.</p>
 <div class="grid" id="pfgrid"></div>
-<h3 class="subh">What happened to free trials (Apple's own report)</h3>
+<p class="note" id="pfmatch"></p>
+<h3 class="subh">Trial outcomes across all sources (RevenueCat)</h3>
 <table id="pftr"><tbody></tbody></table>
 <h3 class="subh">Billing problems open now (RevenueCat)</h3>
 <div style="overflow-x:auto"><table id="pfstuck"><tbody></tbody></table></div>
@@ -1209,19 +1210,39 @@ function convertedCard() {
 
 function paymentsCard() {
   const p = last.payments;
-  if (!p) { $('pfgrid').innerHTML = '<p class="note">No data yet</p>'; return; }
-  const t = p.totals || {}, c = (k, l, sub, cl) => `<div><div class="k ${cl || ''}">${k}</div><div class="l">${l}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
-  const stuck = p.stuck || [];
-  const failed = t.billing_fail_trial + t.billing_fail;
-  $('pfgrid').innerHTML = c(p.refunds.count, 'Refunds', p.refunds.count ? '' : '$0 refunded so far') + c(failed, 'Failed charges', t.recovered + ' recovered', failed ? 'down' : '') +
-    c(stuck.length, 'Open billing problems', 'RevenueCat, now') + c(t.cancel, 'Cancelled trials', 'Apple') + c(t.trial_start, 'Trials started', 'Apple, since ' + esc((p.apple_first || '').slice(5))) + c(p.family_shared, 'Family-shared copies', 'not separate buyers');
-  const att = t.cancel + t.billing_fail_trial + t.trial_paid;
-  $('pftr').tBodies[0].innerHTML = [['Trials started', t.trial_start], ['Cancelled before the first charge', t.cancel], ['Trial ended and the first charge FAILED', t.billing_fail_trial], ['Turned into a paid plan', t.trial_paid + ' (the person tapped Unlock now; no automatic charge has worked yet)'],
-    ['Still running or too new', Math.max(0, t.trial_start - att)]].map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join('');
-  $('pfstuck').tBodies[0].innerHTML = stuck.map((x) => `<tr><td>#${esc(x.user)}${x.counted_in_users ? '' : '<div class="sub">older app, not in Users</div>'}</td><td>${esc(x.product)}${x.price ? ' · $' + esc(x.price) : ''}<div class="sub">${esc(x.status)}</div></td><td class="n">since ${esc(x.since)}</td></tr>`).join('') || '<tr><td>None</td></tr>';
-  $('pfev').tBodies[0].innerHTML = (p.events || []).map((e) => `<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.word)}<div class="sub">${esc(e.plan)}${e.state ? ' · ' + esc(e.state) : ''}${e.days_before != null ? ' · ' + e.days_before + ' day(s) after start' : ''}${e.reason ? ' · ' + esc(e.reason) : ''}</div></td><td class="n">${e.qty}</td></tr>`).join('') || '<tr><td>None</td></tr>';
-  $('pfnote').textContent = 'Apple events: App Store Connect subscription report, ' + p.apple_days + ' days archived (' + (p.apple_first || '') + ' to ' + (p.apple_last || '') + ', Apple publishes about a day late); it has no customer id, so a person gets an "Apple says" line only when state and start day match exactly one person. Refunds = Apple refund events + negative units in Apple sales + RevenueCat purchases marked refunded. RevenueCat shows a failed charge as billing retry; billing grace period was off on 10-12 (not re-read). Not available from RevenueCat\'s API: when a cancel happened (see Trial cancellations for our own timing), the cancel survey answers from the Customer Center, a refund of a subscription, and why a charge failed. Apple review test devices are excluded from Users, but RevenueCat\'s own dashboard still counts them.';
+  const tbody = id => $(id).tBodies[0];
+  if (!p || p.basis !== 'dd_events_v2' || p.rc_read !== last.rc_pulled) {
+    $('pfgrid').textContent = 'Waiting for matching billing and receipt data.';
+    for (const id of ['pfmatch','pfnote']) $(id).textContent = '';
+    for (const id of ['pftr','pfstuck','pfev']) tbody(id).textContent = '';
+    return;
+  }
+  const t = p.totals, r = p.recovery, u = p.trial_counts;
+  const stuck = p.stuck, first = stuck.filter(x=>x.stage==='First payment').length;
+  const card = (k,l,sub,cl='') => '<div><div class="k '+cl+'">'+esc(k)+'</div><div class="l">'+esc(l)+'</div><div class="sub">'+esc(sub)+'</div></div>';
+  const issues = t.billing_fail_trial + t.billing_fail;
+  const day = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+  $('pfmatch').style.marginTop = '12px';
+  $('pfgrid').innerHTML =
+    card(stuck.length,'Open billing issues',first+' first payments · '+(stuck.length-first)+' renewals',stuck.length ? 'down' : '') +
+    card(issues,'Failed charges','Apple · '+day(p.apple_first)+' – '+day(p.apple_last)) +
+    card(t.recovered,'Recovered charges',r.first+' first payments · '+r.repeat+' renewals') +
+    card(t.cancel,'Trial cancellations','Apple · before payment') +
+    card(p.refunds.count,'Refunded units','Apple sales reports') +
+    card(p.family_shared,'Family sharing records','Excluded from buyer counts');
+  $('pfmatch').textContent = (r.matched ? 'Apple sales include '+money(r.proceeds)+' from '+r.matched+' recovered payments.' : 'No recovery amounts matched in Apple sales.') +
+    (r.unmatched ? ' Unmatched recoveries · '+r.unmatched+'.' : '') +
+    ' Open issues use the latest RevenueCat data. Apple reports arrive later.';
+  const stats = [['Trials started',u.total],['Converted to a paid plan',u.paid],['First payment in retry or grace',u.retrying],
+    ['Ended without payment',u.ended],['Trials still open',u.active]];
+  if (u.other) stats.push(['Other trial status',u.other]);
+  tbody('pftr').innerHTML = stats.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td class="n">'+esc(b||0)+'</td></tr>').join('') +
+    '<tr><td class="sub">Of those still open, renewal switched off</td><td class="n">'+esc(u.off||0)+'</td></tr>';
+  tbody('pfstuck').innerHTML = stuck.map(x=>'<tr><td>#'+esc(x.user)+'<div class="sub">'+esc(x.stage)+'</div></td><td style="overflow-wrap:anywhere">'+esc(x.product)+'<div class="sub">'+esc(x.status)+'</div></td><td class="n">'+(x.since?'Due '+esc(x.since):'')+'</td></tr>').join('') || '<tr><td>None</td></tr>';
+  tbody('pfev').innerHTML = p.events.map(e=>'<tr><td>'+esc(e.date.slice(5))+'</td><td>'+esc(e.word)+'<div class="sub">'+esc(e.plan)+(e.state?' · '+esc(e.state):'')+(e.reason?' · '+esc(e.reason):'')+'</div></td><td class="n">'+esc(e.qty)+'</td></tr>').join('');
+  $('pfnote').textContent = 'Trial outcomes count production trials once in RevenueCat. Apple reported '+t.trial_start+' free trials through '+p.apple_last+'. Apple counts a failed charge once when grace or retry starts. Moving from grace to retry adds no new failure. Recovery amounts use matching product, date and country with a single USD amount. Apple events stay separate from individual users. Refund signals can overlap. Apple refund events · '+p.refunds.apple_events+'. RevenueCat one-time refunds · '+p.refunds.revenuecat_refunded+'.';
 }
+
 function insightsCard() {
   const i = ((last.rc_insights || {})[range]);
   const B = $('insbody');
