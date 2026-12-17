@@ -1222,7 +1222,7 @@ function paymentsCard() {
   const card = (k,l,sub,cl='') => '<div><div class="k '+cl+'">'+esc(k)+'</div><div class="l">'+esc(l)+'</div><div class="sub">'+esc(sub)+'</div></div>';
   const issues = t.billing_fail_trial + t.billing_fail;
   const day = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
-  $('pfmatch').style.marginTop = '12px';
+  $('pfmatch').style.paddingTop = '10px';
   $('pfgrid').innerHTML =
     card(stuck.length,'Open billing issues',first+' first payments · '+(stuck.length-first)+' renewals',stuck.length ? 'down' : '') +
     card(issues,'Failed charges','Apple · '+day(p.apple_first)+' – '+day(p.apple_last)) +
@@ -1232,7 +1232,7 @@ function paymentsCard() {
     card(p.family_shared,'Family sharing records','Excluded from buyer counts');
   $('pfmatch').textContent = (r.matched ? 'Apple sales include '+money(r.proceeds)+' from '+r.matched+' recovered payments.' : 'No recovery amounts matched in Apple sales.') +
     (r.unmatched ? ' Unmatched recoveries · '+r.unmatched+'.' : '') +
-    ' Open issues use the latest RevenueCat data. Apple reports arrive later.';
+    ' RevenueCat tracks open issues. Apple reports arrive later.';
   const stats = [['Trials started',u.total],['Converted to a paid plan',u.paid],['First payment in retry or grace',u.retrying],
     ['Ended without payment',u.ended],['Trials still open',u.active]];
   if (u.other) stats.push(['Other trial status',u.other]);
