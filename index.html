@@ -1314,10 +1314,16 @@ function billsCard() {
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
   $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
-  $('btally').textContent = h.length ? `${t.charged || 0} charged · ${t.failed || 0} failed · ${t['billing issue'] || 0} billing issue · ${t.ended || 0} ended with no charge` : 'Nothing has come due yet.';
+  const verified = b.history_basis === 'receipts';
+  const repeat = h.filter(r => r.kind === 'renewal' && r.result === 'charged').length;
+  const first = (t.charged || 0) - repeat;
+  $('btally').textContent = !verified ? 'Receipt check pending. The rows below are preliminary.' :
+    h.length ? (t.charged || 0) + ' charges · ' + first + ' first payments · ' + repeat +
+      ' renewals · ' + (t['billing issue'] || 0) + ' in retry · ' + (t.ended || 0) + ' ended without payment'
+    : 'Nothing has come due yet.';
   const chip = (r) => `<span class="chip ${r === 'charged' ? 'charged' : r === 'ended' ? 'ended' : r === 'failed' ? 'failed' : 'issue'}">${r === 'charged' ? 'charged' : r === 'ended' ? 'no charge' : r === 'failed' ? 'FAILED' : 'billing issue'}</span>`;
   $('bhist').tBodies[0].innerHTML = h.length ? h.map((o) => `<tr><td>${esc(o.when)}</td><td>${esc(o.kind)}<div class="sub">#${esc(o.user)}</div></td><td>${chip(o.result)}</td><td class="n">${o.result === 'charged' ? money(o.amount) : o.amount ? '<span class="sub">' + money(o.amount) + ' due</span>' : '–'}</td></tr><tr><td colspan="4" class="sub" style="border-top:0;padding-top:0">${esc(rw(o.note))}</td></tr>`).join('') : '';
-  $('bnote').textContent = 'Real App Store subscriptions only (our own test purchases are left out). Times are Nashville time. "Will charge" = set to renew; "renewal turned off" = access ends then, nothing is charged. After the date passes the outcome comes from RevenueCat: charged (the period moved on and money came in), FAILED (it was set to renew but ended with no charge), billing issue (Apple could not take the payment), or no charge (renewal was turned off earlier). For entries from before this was tracked, the reason a trial ended without a charge is unknown (cancelled or failed). Expected amounts use the plan\'s current price; "you keep" assumes Apple takes 15%. Checked ' + (b.updated ? ago(b.updated) : '') + '.';
+  $('bnote').textContent = 'App Store subscriptions only, in Central time. Upcoming amounts are estimates using current prices and an assumed 15% fee. An early renewal stays out of the forecast. The 14-day history uses the effective dates of subscription receipts. A retry appears once on the original due date, even if grace ends later. No charge means coverage ended without another payment. The payment issue count above this table covers only these 14 days. The subscriber section includes older retries. Checked ' + (b.updated ? ago(b.updated) : '') + '.';
 }
 
 // ---- trends
