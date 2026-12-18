@@ -176,8 +176,8 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <header><h1>Tracker</h1><span id="roas" style="font-weight:650;font-size:13px;margin:0 12px;flex:1 1 auto"></span><span class="upd" id="upd">Loading…</span></header>
 <p class="upd" style="margin:-4px 0 8px">Nashville time · days are Apple Ads days (Alaska) · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
 <div class="appsw" role="tablist" aria-label="Pick an app"><button data-app="dd" class="on">DriveDrill</button><button data-app="fc">FlipCue</button></div>
-<!-- 2026-12-05 owner: Meta ad link at the very top of both tabs. Campaign ids are the ones running on 12-05; update when campaigns change. -->
-<a class="mlink mlink-dd" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861218583360797%2C23861193351480797" target="_blank" rel="noopener">Open DriveDrill ads in Meta Ads Manager &rarr;</a>
+<!-- 2026-12-17 owner: Meta ad link at the very top of both tabs. Campaign ids: DD ES NT 80 + DD ES Trials 80; update when campaigns change. -->
+<a class="mlink mlink-dd" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861357711750797%2C23861218583360797" target="_blank" rel="noopener">Open DriveDrill ads in Meta Ads Manager &rarr;</a>
 <a class="mlink mlink-fc" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861224415000797" target="_blank" rel="noopener">Open FlipCue ads in Meta Ads Manager &rarr;</a>
 <nav aria-label="Jump to a group"><a href="#g-summary" class="on">Today</a><a href="#g-money">Money</a><a href="#g-funnel">Funnel</a><a href="#g-ads">Ads &amp; store</a><a href="#g-ratings">Ratings</a><a href="#g-review">Apple review</a></nav>
 <div class="cols">
@@ -1759,7 +1759,7 @@ function creativeReport(data) {
     if(d.ads){
       const stale=Date.now()-Date.parse(d.read)>5400000 && (menu.selectedIndex===0||d.since);
       html='<p class="sline">'+(stale?'Refresh overdue · ':'')+'Meta read '+stamp(d.read)+' CT · '+usd(d.total.spend)+' spent · '+count(d.total.trials,'attributed trial')+'</p>';
-      html+=earnings(d.total)+'<p class="sline">DD ES Trials 80 · Meta 7-day click credit. Gross return before fees and refunds. Events can include repeat charges. Individual renewals cannot be matched here.</p>';
+      html+=earnings(d.total)+'<p class="sline">DD ES NT 80 &amp; DD ES Trials 80 · Meta 7-day click credit. Gross return before fees and refunds. Events can include repeat charges. Individual renewals cannot be matched here.</p>';
       html+=Object.entries(d.ads).sort((a,b)=>b[1].spend-a[1].spend).map(([name,x])=>{
         const ratio=n=>x.spend&&n?usd(x.spend/n):'—';
         return '<div style="padding:9px 0;border-top:1px solid var(--line);font-size:14px"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>Ad '+esc(name)+' · '+usd(x.spend)+'</b><b>'+x.trials+' trial'+(x.trials===1?'':'s')+' · '+ratio(x.trials)+' per trial</b></div>'+
