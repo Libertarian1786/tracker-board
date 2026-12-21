@@ -167,6 +167,24 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 .fcph{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}
 /* 2026-12-05 owner "Yes, hide them": nine sections hidden, data still collected; remove class trim to bring one back */
 .card.trim{display:none!important}
+
+body.fcmode #goals{display:none}
+#goals{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:0 0 10px}
+#goals summary{padding:13px 14px;cursor:pointer;font-weight:650}
+#goalNow{float:right;color:var(--accent);font-size:14px}
+#goalPanel{padding:0 14px 14px;clear:both}
+#goals p{margin:6px 0 12px;font-size:14px}
+#goals select{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%;padding:11px;font-size:16px;min-height:46px;margin:4px 0 10px}
+#goals fieldset{border:0;margin:0;padding:0;min-width:0}
+#goals legend,#goals label[for=goalSet]{font-size:14px;font-weight:650}
+#goals fieldset label{display:flex;align-items:center;gap:9px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+#goals input{width:19px;height:19px;accent-color:var(--accent);margin:0}
+#goals small{margin-left:auto;font-size:12px;color:var(--mute)}
+#goals .selected small{color:var(--good);font-weight:bold}
+#goalLast:not(:empty){border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg)}
+#goalLink{display:block;text-align:center;padding:12px;background:#2158c9;color:white;border-radius:10px;font-weight:650;text-decoration:none}
+#goalLink[hidden]{display:none}
+#goals #goalHelp,#goals #goalStats{font-size:13px;color:var(--mute)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -179,6 +197,21 @@ body.fcmode main>nav,body.fcmode main>.cols,body.fcmode #arvban{display:none!imp
 <!-- 2026-12-17 owner: Meta ad link at the very top of both tabs. Campaign ids: DD ES NT 80 + DD ES Trials 80; update when campaigns change. -->
 <a class="mlink mlink-dd" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861357711750797%2C23861218583360797" target="_blank" rel="noopener">Open DriveDrill ads in Meta Ads Manager &rarr;</a>
 <a class="mlink mlink-fc" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861224415000797" target="_blank" rel="noopener">Open FlipCue ads in Meta Ads Manager &rarr;</a>
+<details id="goals">
+<summary><span id="goalNow">Checking…</span>Optimize for</summary>
+<div id="goalPanel">
+<p id="goalStats" role="status">Waiting for Meta.</p>
+<p id="goalLast"></p>
+<div id="goalFields" hidden>
+<label for="goalSet">Ad set</label>
+<select id="goalSet"></select>
+<fieldset><legend>Choose a goal</legend><div id="goalChoices"></div></fieldset>
+<p id="goalWhy" aria-live="polite"></p>
+<a id="goalLink" hidden target="_blank" rel="noopener noreferrer"></a>
+<p id="goalHelp"></p>
+</div>
+</div>
+</details>
 <nav aria-label="Jump to a group"><a href="#g-summary" class="on">Today</a><a href="#g-money">Money</a><a href="#g-funnel">Funnel</a><a href="#g-ads">Ads &amp; store</a><a href="#g-ratings">Ratings</a><a href="#g-review">Apple review</a></nav>
 <div class="cols">
 
@@ -1775,9 +1808,86 @@ function creativeReport(data) {
   menu.onchange();
 }
 
+
+// The public page can only open a private draft. No API keys or local storage approvals.
+let goalData;
+function showGoals(data) {
+  const el = id => document.getElementById(id);
+  const labels = {installs:'Installs', trials:'Trial starts', qualified:'Qualified trials', first:'First payments', other:'Other'};
+  const stamp = at => new Date(at*1000).toLocaleString('en-US', {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT';
+  const fresh = at => Number.isFinite(at) && Date.now()/1000-at < 1800 && Date.now()/1000-at >= -60;
+  const sets = el('goalSet'), fields = el('goalFields'), link = el('goalLink');
+  const previous = sets.value, picked = document.querySelector('#goalChoices input:checked')?.value;
+  fields.hidden = link.hidden = true;
+  link.removeAttribute('href');
+  el('goalLast').textContent = '';
+  el('goalNow').textContent = 'Unavailable';
+  el('goalStats').textContent = 'Waiting for a fresh Meta read. Requests are off.';
+  if (!data || !fresh(data.checked)) return;
+  const counts = Object.entries(data.counts).filter(([,n]) => n>0);
+  el('goalNow').textContent = counts.length===1 ? labels[counts[0][0]]+' · '+counts[0][1] : counts.length ? 'Mixed goals' : 'No active sets';
+  el('goalStats').textContent = counts.map(([k,n]) => n+(n===1?' ad set':' ad sets')+' targeting '+labels[k].toLowerCase()).join(' · ')+
+    ' · '+data.running+' sets with active ads · '+stamp(data.checked)+'. Control 4.4 is excluded from changes.';
+  const last = data.last;
+  if (last.status) {
+    el('goalLast').textContent = [last.name, labels[last.desired], stamp(last.at), last.message].filter(Boolean).join(' · ');
+  }
+  if (!data.ready) el('goalStats').textContent += ' Private requests are offline.';
+  if (!data.rows.length) { el('goalStats').textContent += ' No ad set is available to change.'; return; }
+  fields.hidden = false;
+  sets.replaceChildren(...data.rows.map(r => new Option(r.name,r.name)));
+  if (data.rows.some(r=>r.name===previous)) sets.value=previous;
+  else if (data.rows.some(r=>r.name===last.name)) sets.value=last.name;
+  function render(keep) {
+    const row = data.rows.find(r=>r.name===sets.value);
+    const choices = el('goalChoices');
+    choices.replaceChildren();
+    const desired = keep || row.current;
+    function preview(key) {
+      const t = row.options[key], live = key===row.current, apply = t?.action==='Apply';
+      const prior = key==='trials' && row.trial_check;
+      link.hidden=true;
+      link.removeAttribute('href');
+      el('goalWhy').textContent = live ? labels[key]+' is live on this ad set.' :
+        data.blocked[key] || (apply ? 'Meta validated this change. Applying it can restart learning.' :
+        prior ? prior.reason+' Checked '+stamp(prior.at)+'.' : 'Check whether Meta accepts this change. Ads stay as they are.');
+      el('goalHelp').textContent = '';
+      if (!t) return;
+      const url = new URL('https://github.com/Libertarian1786/drivedrill-tracker-data/issues/new');
+      url.search = new URLSearchParams({title:t.title,body:t.body}).toString();
+      link.href=url.href;
+      link.textContent=apply ? 'Confirm change on GitHub →' : t.action==='Review' ? 'Request Astra review →' : 'Check with Meta →';
+      link.hidden=false;
+      el('goalHelp').textContent = 'Sign in as the owner and tap Create on the unchanged private issue. '+
+        (apply ? 'This authorizes the switch for this set only.' : t.action==='Review' ? 'Review only. This cannot change ads.' :
+         'A check never changes ads. If it passes, return here to confirm Apply.')+
+        ' Check back in about 5–10 minutes. Only the newest request counts.';
+      link.onclick=e=>{
+        if (!fresh(data.checked) || (apply && !fresh(last.at))) {
+          e.preventDefault(); link.hidden=true; el('goalHelp').textContent='Refresh and check again.';
+        }
+      };
+    }
+    for (const key of ['installs','trials','qualified','first']) {
+      const item=document.createElement('label'), input=document.createElement('input'), note=document.createElement('small');
+      input.type='radio'; input.name='optimization'; input.value=key; input.checked=key===desired;
+      input.onchange=()=>preview(key);
+      if (key===row.current) item.className='selected';
+      note.textContent=key===row.current ? 'Live' : data.blocked[key] ? 'Review only' :
+        row.options[key]?.action==='Apply' ? 'Validated' : key==='trials' && row.trial_check ? 'Blocked' : 'Check';
+      item.append(input,labels[key],note); choices.append(item);
+    }
+    preview(desired);
+  }
+  sets.onchange=()=>render();
+  render(previous===sets.value ? picked : last.status==='eligible' && last.name===sets.value ? last.desired : null);
+}
+setInterval(()=>{ if (goalData && Date.now()/1000-goalData.checked>=1800) showGoals(null); },30000);
+
 async function load() {
   try {
     const d = await (await fetch(DATA + '?t=' + Date.now(), { cache: 'no-store' })).json();
+    try { showGoals(goalData=d.meta_goals); } catch { showGoals(null); }
     DZ = d.display_tz || DZ;
     $('upd').textContent = 'Updated ' + ago(d.updated) + ' (' + clock(Date.parse(d.updated)) + ')';
     try { // 2026-12-13 David: "I think $1 ads vs earned" for the title line: what each Meta ad dollar earned us (kept after Apple's cut), since the Meta ads started
