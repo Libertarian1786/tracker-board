@@ -427,6 +427,25 @@ body.fcmode #goals{display:none}
 <h2 class="gh">Ads &amp; store</h2>
 <p class="gcap">Apple Ads spend and results, and where the app ranks.</p>
 <div class="gbody">
+<!-- 2026-12-23 (David: "can you track spend to dl?", "Add it"): Meta app-ad spend against Apple's download counts (spend_dl in data.json) -->
+<section class="card" id="spenddl" data-title="Ad spend to downloads">
+<h2>Ad spend to downloads</h2>
+<p class="cap" id="sd_cap">Facebook and Instagram ad spend next to Apple's own download count.</p>
+<div class="grid" style="margin-bottom:10px">
+<div><div class="k" id="sd_spend">–</div><div class="l">Spent, 7 days</div></div>
+<div><div class="k" id="sd_ads">–</div><div class="l">From ads</div></div>
+<div><div class="k" id="sd_per">–</div><div class="l">Per ad download</div></div>
+<div><div class="k" id="sd_free">–</div><div class="l">Free</div></div>
+</div>
+<p class="sub" id="sd_prev"></p>
+<div class="ctitle" style="margin-top:0">By week</div>
+<div style="overflow-x:auto"><table id="sd_weeks"><thead><tr><th>Week</th><th class="n">Spent</th><th class="n">From ads</th><th class="n">Free</th><th class="n">Per ad dl</th></tr></thead><tbody><tr><td colspan="5">No data yet</td></tr></tbody><tfoot></tfoot></table></div>
+<div class="ctitle">By campaign type</div>
+<div style="overflow-x:auto"><table id="sd_types"><thead><tr><th>Type</th><th class="n">Spent</th><th class="n">Dls per $100</th><th class="n">Per dl</th><th class="n">Per trial</th></tr></thead><tbody></tbody></table></div>
+<details class="lst"><summary>Each day, newest first</summary><div style="overflow-x:auto"><table id="sd_days"><thead><tr><th>Day</th><th class="n">Spent</th><th class="n">From ads</th><th class="n">Free</th><th class="n">Per ad dl</th></tr></thead><tbody></tbody></table></div></details>
+<details class="nt"><summary><span>Apple posts downloads 1–2 days late.</span> <span class="mo"></span></summary><p class="note">From ads = first-time downloads Apple says came from a link in another app, almost all Facebook and Instagram. Free = App Store search, browse and websites, minus Apple Ads installs. Days follow Apple's clock (UTC, so a day ends at 6 PM Nashville time in winter), and Meta's hourly spend is moved to match. Web-purchase ads and link tests are left out. Campaign type = what Meta was told to find. Apple does not say which campaign a download came from, so that table is an estimate from daily totals; per trial uses only days when one type was at least 80% of the spend. The percentages compare with install campaigns; a cost built on a handful of trials is only a rough guide. The newest day can still change.</p></details>
+</section>
+
 <section class="card" id="campcard" data-title="By campaign">
 <h2>By campaign</h2>
 <p class="cap">Each Apple Ads campaign and placement, for the period picked in Summary.</p>
@@ -1054,6 +1073,22 @@ function buyOutRow(cols) {
   return `<tr><td colspan="${cols}" style="padding-left:18px;font-size:13px"><b>${b.bought}</b> completed checkout · <b>${b.backed_out}</b> backed out · <b>${b.waiting_parent}</b> waiting on a parent · <b>${b.failed}</b> payment failed`
     + `<span class="pc" style="white-space:normal">${b.taps} buy tap${b.taps === 1 ? '' : 's'} by ${b.people} ${b.people === 1 ? 'person' : 'people'} ${when}, any install date${errs ? '; error codes: ' + errs : ''}. Only phones on app 1.8.8 or later record this (2.0+ also counts completed and pending attempts; older phones count those once per screen). Completed includes trials. Taps read before 11-20 are dated by their last update.</span>`
     + (B.all && B.since ? `<span class="pc" style="white-space:normal">Since ${esc(B.since)} (all recorded): ${B.all.bought} completed · ${B.all.backed_out} backed out · ${B.all.waiting_parent} waiting on a parent · ${B.all.failed} payment failed${(B.all.top_errors || []).length ? ' (' + B.all.top_errors.map(([c, n]) => esc(c) + (n > 1 ? ' ×' + n : '')).join(', ') + ')' : ''}</span>` : '') + '</td></tr>';
+}
+
+// 2026-12-23 (David: "Add it"): Meta app-ad spend against Apple's downloads (spend_dl in data.json).
+function spendDlCard() {
+  const S = last.spend_dl; if (!S || !S.last7) return;
+  const md = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8)), usd = (v) => '$' + Math.round(v).toLocaleString('en-US'), w = S.last7, p = S.prev7;
+  $('sd_spend').textContent = usd(w.spend); $('sd_ads').textContent = w.ads; $('sd_per').textContent = money(w.per); $('sd_free').textContent = w.free;
+  $('sd_prev').textContent = md(w.first) + ' – ' + md(w.last) + ', Facebook and Instagram ads.' + (p ? ' The 7 days before: ' + usd(p.spend) + ', ' + p.ads + ' from ads, ' + money(p.per) + ' each.' : '');
+  const cells = (x) => `<td class="n">${usd(x.spend)}</td><td class="n">${x.ads}</td><td class="n">${x.free}</td><td class="n">${money(x.per)}</td>`;
+  const row = (x) => `<tr><td>${md(x.first)}${x.first === x.last ? '' : ' – ' + md(x.last)}</td>${cells(x)}</tr>`;
+  $('sd_weeks').tBodies[0].innerHTML = (S.weeks || []).map(row).join('');
+  $('sd_weeks').tFoot.innerHTML = `<tr><td>Since ${md(S.all.first)}</td>${cells(S.all)}</tr>`;
+  const T = S.types || {}, I = T.installs || {}, vs = (a, b) => a && b && a !== b ? `<span class="sub" style="display:block">${a > b ? '+' : '−'}${Math.abs(Math.round((a / b - 1) * 100))}%</span>` : '';
+  $('sd_types').tBodies[0].innerHTML = [['installs', 'Installs'], ['trials', 'Trials'], ['pay', 'Pay']].filter(([k]) => T[k] && T[k].spend).map(([k, l]) => { const x = T[k];
+    return `<tr><td>${l}</td><td class="n">${usd(x.spend)}</td><td class="n">${x.per100}${vs(x.per100, I.per100)}</td><td class="n">${money(x.cost)}${vs(x.cost, I.cost)}</td><td class="n">${money(x.trial_cost)}<span class="sub" style="display:block">${x.trials ? x.trials + ' trials' : ''}</span></td></tr>`; }).join('');
+  $('sd_days').tBodies[0].innerHTML = (S.days || []).map(row).join('');
 }
 
 // 2026-12-05 (owner "yes"): page views -> downloads per store page (store_pages in data.json); Español always listed.
@@ -1902,6 +1937,7 @@ async function load() {
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingsCard(); } catch (e) { console.error(e); }
+    try { spendDlCard(); } catch (e) { console.error(e); }
     try { ascCard(); } catch (e) { console.error(e); }
     try { fcCard(); } catch (e) { console.error(e); }
     seoCard().catch((e) => console.error(e));
