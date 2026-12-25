@@ -1433,8 +1433,11 @@ function billsCard() {
   const b = last.bills;
   if (!b) { $('bsum').textContent = 'Not connected yet.'; return; }
   const up = (b.upcoming || []).concat(b.waiting || []);
+  // 2026-12-24 owner: "note on there when they started the sub"
+  const started = (r) => { const s = [r.trial_start && 'trial started ' + r.trial_start, r.first_paid && 'first paid ' + r.first_paid + (r.payments > 1 ? ' (' + r.payments + ' payments so far)' : '')].filter(Boolean).join(' · ');
+    return s ? '<div class="sub">' + esc(s) + '</div>' : ''; };
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
-  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
+  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div>${started(r)}</td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   const verified = b.history_basis === 'receipts';
   const repeat = h.filter(r => r.kind === 'renewal' && r.result === 'charged').length;
