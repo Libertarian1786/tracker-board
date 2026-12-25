@@ -217,6 +217,12 @@ body.fcmode #goals{display:none}
 
 <!-- 2026-11-19 reorg (owner approved): one compact Today strip, then Money & customers, Funnel, Ads & store, Ratings, Apple review -->
 <div class="grp" id="g-summary">
+<!-- 2026-12-24 owner "Please improve it if needed": net a month against $10,000 (data.json key "goal", tracker_goal.py) -->
+<section class="card" id="goalcard" data-title="Toward $10,000 a month">
+<h2>Toward $10,000 net a month</h2>
+<div class="grid" id="goalgrid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
+<p class="sline" id="goalnote"></p>
+</section>
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
 <h2 id="rlabel">Today</h2>
@@ -920,6 +926,32 @@ function moneyGrid(id, t) {
     c(t.inst && !t.grossPending ? sgn(t.gross / t.inst) : '–', 'Revenue per install', t.inst && !t.netPending ? 'keep ' + sgn(t.proceeds / t.inst) : '') +
     c(t.cust, 'Paying customers', 'first-time buyers') + c(t.inst, 'All installs', t.instRc ? t.instRc + ' day' + (t.instRc > 1 ? 's' : '') + ' from RevenueCat' : "Apple's count");
 }
+function goalCard() {
+  const g = last.goal, box = $('goalcard');
+  box.hidden = !g;
+  if (!g) return;
+  const whole = (v) => v == null ? '–' : (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US');
+  const md = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8));
+  const c = (k, l, sub, cl) => `<div><div class="k ${cl || ''}">${k}</div><div class="l">${l}<div class="sub">${sub}</div></div></div>`;
+  const m = g.d30, w = g.d7, p = g.prices, pace = w.net == null ? null : w.net / 7 * 30;
+  const parts = (x) => 'kept ' + whole(x.kept) + ', ads ' + whole(x.ads) + ' · ' + md(x.first) + ' – ' + md(x.last);
+  $('goalgrid').innerHTML = c(whole(m.net), 'Net, last 30 days', parts(m), cls(m.net)) +
+    c(m.net == null ? '–' : whole(Math.max(0, g.goal - m.net)), 'Still to go', 'to reach $10,000 a month') +
+    c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
+    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid');
+  $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
+}
+// 2026-12-24: every day's ad cost = Apple Ads + Meta (it was Apple Ads only, so days on Meta showed as profit). A Meta day not read yet stays unknown.
+function withMeta(days) {
+  const mt = last.meta || {}, by = Object.fromEntries((mt.days || []).map((x) => [x.day, x]));
+  let run = 0;
+  return days.map((r) => {
+    const x = by[r.day], due = mt.all_since && r.day >= mt.all_since;
+    const spend = r.spend + (x ? x.spend_usd - (x.other_app_usd || 0) : due ? NaN : 0);
+    run += r.proceeds == null ? NaN : r.proceeds - spend;
+    return { ...r, spend, ad_installs: r.ad_installs + (x ? x.installs || 0 : 0), cum_net: Number.isFinite(run) ? run : null };
+  });
+}
 let cumChart = null;
 function moneyCard() {
   const m = last.money;
@@ -927,7 +959,8 @@ function moneyCard() {
   const days = m.days, win = range === 'day' ? days.slice(-1) : days.slice(-7);
   $('mwin1').textContent = 'Since the ads started (' + dd(days[0].day) + ' to ' + dd(days[days.length - 1].day) + ')';
   $('mwin2').textContent = range === 'day' ? 'Today (' + dd(win[0].day) + ')' : 'Last 7 days (' + dd(win[0].day) + ' to ' + dd(win[win.length - 1].day) + ')';
-  moneyGrid('mgrid_all', moneyWin(days)); moneyGrid('mgrid_win', moneyWin(win));
+  const cost = withMeta(days);
+  moneyGrid('mgrid_all', moneyWin(cost)); moneyGrid('mgrid_win', moneyWin(cost.slice(-win.length)));
   { // 2026-11-19 Today strip. 2026-12-02 (owner: geared toward the Meta workflow): profit / loss also takes off Meta's ad spend
     // for the same days (meta.days, read by hand from Ads Manager).
     const mdays = ((last.meta || {}).days || []), wdays = new Set(win.map((r) => r.day));
@@ -937,7 +970,7 @@ function moneyCard() {
     const age = Date.now() - Date.parse(last.meta?.read_at);
     const stale = !Number.isFinite(age) || age > 90*60000 || age < -5*60000;
     const current = complete && !stale && win.every(r=>r.proceeds != null);
-    const metaSp = matching.reduce((a, x) => a + (x.spend_usd || 0), 0);
+    const metaSp = matching.reduce((a, x) => a + (x.spend_usd || 0) - (x.other_app_usd || 0), 0);
     const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
     $('t_in').textContent = tw.grossPending ? 'FX pending' : sgn(tw.gross); $('t_keep').textContent = tw.netPending ? 'Payout pending' : 'you keep ' + sgn(tw.proceeds) + (tw.fxEstimate ? ' · FX est.' : '');
     $('t_pl').textContent = current ? sgn(net) : '–';
@@ -1051,15 +1084,15 @@ function moneyCard() {
       $('t_meta_sub').textContent = 'installs Meta counted · spent ' + sgn(mt.spend_usd).replace('+', '') + ' since ' + (mt.all_since || '').slice(5) + ' · read ' + (mt.read_label || '');
     } else if (last.meta_error) { $('t_meta_sub').textContent = 'Meta numbers not loaded'; }
   } catch (e) {}
-  const rows = days.slice().reverse();
+  const rows = cost.slice().reverse();
   $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${shownUSD(r.gross)}</td><td class="n">${shownUSD(r.proceeds)}</td><td class="n ${cls(r.proceeds - r.spend)}">${r.proceeds == null ? "–" : sgn(r.proceeds - r.spend)}</td><td class="n ${cls(r.cum_net)}">${shownUSD(r.cum_net)}</td></tr>`).join('');
-  const all = moneyWin(days);
+  const all = moneyWin(cost);
   $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${shownUSD(all.gross)}</td><td class="n">${shownUSD(all.proceeds)}</td><td class="n ${cls(all.proceeds - all.spend)}">${all.proceeds == null ? "–" : sgn(all.proceeds - all.spend)}</td><td class="n"></td></tr>`;
-  $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, one hour off Alaska\'s; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost and ad installs are from Apple Ads.';
+  $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, one hour off Alaska\'s; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost = Apple Ads plus Meta. Ad installs = the installs each of them counted.';
   if (days.some(r=>r.fx)) $('mnote').textContent += ' Foreign amounts use estimated RevenueCat USD when the date, products and counts match. FX pending means a USD total is unavailable.';
   if (typeof Chart === 'undefined') return;
   if (cumChart) cumChart.destroy();
-  cumChart = new Chart($('cumchart'), { type: 'line', data: { labels: days.map((r) => dd(r.day)), datasets: [{ data: days.map((r) => r.cum_net), borderColor: css('--accent'), backgroundColor: css('--accent'), borderWidth: 2.5, pointRadius: 2, tension: 0.2 }] },
+  cumChart = new Chart($('cumchart'), { type: 'line', data: { labels: days.map((r) => dd(r.day)), datasets: [{ data: cost.map((r) => r.cum_net), borderColor: css('--accent'), backgroundColor: css('--accent'), borderWidth: 2.5, pointRadius: 2, tension: 0.2 }] },
     options: { animation: false, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => 'Running: ' + sgn(c.parsed.y) } } },
       scales: { x: { ticks: { color: css('--mute'), maxTicksLimit: 6 }, grid: { display: false } }, y: { ticks: { color: css('--mute'), callback: (v) => sgn(v) }, grid: { color: css('--line') } } } } });
 }
@@ -1929,12 +1962,14 @@ async function load() {
       const D = ((d.key_funnel || {}).days || []).filter(x => x.spend > 0).slice(-7), el = $('roas');
       el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Spanish first opens excluding Apple Ads. Estimated proceeds so far by install day, including untagged users. No web spend.">App · estimated return per $1 </span>' + D.map(x => {
         const r = x.app_spend > 0 ? x.kept / x.app_spend : null;
+        const early = !(x.kept > 0) && Date.now() - Date.parse(x.day + 'T12:00:00Z') < 4 * 864e5; // the 3-day trials from that day are not billed yet
         const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials · ' + x.paid + ' paid';
-        return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : money(r)) + '</span></span>';
+        return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null || early ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : early ? 'too early' : money(r)) + '</span></span>';
       }).join(' ') : '';
     } catch (e) {}
     last = d; try { creativeReport(d.creatives); } catch(e) { console.error(e); } try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
+    try { goalCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingsCard(); } catch (e) { console.error(e); }
     try { spendDlCard(); } catch (e) { console.error(e); }
