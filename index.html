@@ -1433,11 +1433,11 @@ function billsCard() {
   const b = last.bills;
   if (!b) { $('bsum').textContent = 'Not connected yet.'; return; }
   const up = (b.upcoming || []).concat(b.waiting || []);
-  // 2026-12-24 owner: "note on there when they started the sub"
-  const started = (r) => { const s = [r.trial_start && 'trial started ' + r.trial_start, r.first_paid && 'first paid ' + r.first_paid + (r.payments > 1 ? ' (' + r.payments + ' payments so far)' : '')].filter(Boolean).join(' · ');
-    return s ? '<div class="sub">' + esc(s) + '</div>' : ''; };
+  // 2026-12-24 owner: "just want to see how many weeks they have subed ie 1st 2nd 3rd": the paid week this charge is for
+  const week = (r) => { if (r.payments == null || r.period !== 'week') return ''; const n = r.payments + 1, t = n % 100;
+    return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') + ' week'; };
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
-  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div>${started(r)}</td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
+  $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}${week(r) ? ' · <b>' + week(r) + '</b>' : ''}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   const verified = b.history_basis === 'receipts';
   const repeat = h.filter(r => r.kind === 'renewal' && r.result === 'charged').length;
