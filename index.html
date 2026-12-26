@@ -944,7 +944,8 @@ function goalCard() {
   $('goalgrid').innerHTML = c(whole(m.net), 'Net, last 30 days', parts(m), cls(m.net)) +
     c(m.net == null ? '–' : whole(Math.max(0, g.goal - m.net)), 'Still to go', 'to reach $10,000 a month') +
     c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
-    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid');
+    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid' +
+      (p.returning && (p.returning.trials || p.returning.paid) ? '. People who had the app before: ' + p.returning.trials + (p.returning.trials === 1 ? ' trial' : ' trials') + ' · ' + p.returning.paid + ' paid' : ''));
   $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
 }
 // 2026-12-26: the price screen test side by side, and installs / trials per ad. Counts only; never names a winner.
