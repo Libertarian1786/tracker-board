@@ -63,6 +63,7 @@ td.n,th.n{text-align:right}
 #ages tfoot td{font-weight:650;border-top:2px solid var(--line)}
 .up{color:var(--good)}.down{color:var(--bad)}
 nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:0 0 auto;padding:9px 14px}
+#abadbody td,#abadbody th{font-size:13.5px;padding:7px 4px}#abadbody th{font-size:12px;vertical-align:bottom}#abadbody th .sub{font-weight:400}#abadbody h3.subh:first-child{margin-top:0}
 #mdays td,#mdays th,#fun td,#fun th,#tsd td,#tsd th,#bup td,#bup th,#bhist td,#bhist th{font-size:13px;padding:7px 4px}
 #mdays tfoot td,#tsd tfoot td{font-weight:650;border-top:2px solid var(--line)}
 #mdays td,#mdays th{white-space:nowrap;font-size:12px;padding:7px 3px}#mdays td:first-child{white-space:normal}
@@ -222,6 +223,11 @@ body.fcmode #goals{display:none}
 <h2>Toward $10,000 net a month</h2>
 <div class="grid" id="goalgrid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
 <p class="sline" id="goalnote"></p>
+</section>
+<!-- 2026-12-26 owner: "show the a/b test and also which ad people are coming from install and trial wise as a new tile" (data.json key "split_ads", tracker_split_ads.py) -->
+<section class="card" id="abadcard" data-title="Price screen test and ads" hidden>
+<h2>Price screen test and ads</h2>
+<div id="abadbody"></div>
 </section>
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
@@ -940,6 +946,47 @@ function goalCard() {
     c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
     c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid');
   $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
+}
+// 2026-12-26: the price screen test side by side, and installs / trials per ad. Counts only; never names a winner.
+function splitAdsCard() {
+  const x = last.split_ads, box = $('abadcard');
+  box.hidden = !x || !(x.split || x.ads);
+  if (box.hidden) return;
+  const at = (t) => { const ms = Date.parse(t); return clock(ms) + (Date.now() - ms > 60 * 60000 ? ' <span class="down">(old, newer read failed)</span>' : ''); };
+  const md = (d) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '–';
+  const row = (name, cells) => `<tr><td>${name}</td>${cells.map((c) => `<td class="n">${c}</td>`).join('')}</tr>`;
+  const table = (id, head, rows) => `<table id="${id}"><thead>${head}</thead><tbody>${rows.join('')}</tbody></table>`;
+  let h = '';
+  const s = x.split;
+  if (s) {
+    const two = (k, f) => [s.a, s.b].map((v) => f ? f(v[k]) : v[k]);
+    h += '<h3 class="subh">Price screen test' + (s.status === 'running' ? '' : ' (' + esc(s.status) + ')') + '</h3>' +
+      table('sp_ab', '<tr><th></th><th class="n">A: old headline<div class="sub">Pass on the first try</div></th><th class="n">B: new headline<div class="sub">Make this the time you pass</div></th></tr>', [
+        row('People in the test', two('people')), row('Saw the price screen', two('saw')), row('Trials started', two('trials')),
+        row('Paid', two('paid')), row('Money kept', two('kept', money))]) +
+      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People includes ${x.our_tests} test phone of ours on each side. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials.</p>`;
+  }
+  const head = (b) => `<tr><th></th><th class="n" colspan="2">Today</th><th class="n" colspan="${b[1]}">${b[0]}</th></tr>`;
+  const a = x.ads;
+  if (a) {
+    const it = (t) => [t.installs, t.trials], rows = a.on.map((r) => row(esc(r.name) + `<div class="sub">on since ${md(r.since)}</div>`, [...it(r.today), ...it(r.all), money(r.all.spend)]));
+    if (a.off.today.installs || a.off.today.trials) rows.push(row('Ads now off<div class="sub">late counts</div>', [...it(a.off.today), '', '', '']));
+    if (!rows.length) rows.push('<tr><td colspan="6">No ad is on</td></tr>');
+    h += '<h3 class="subh">Which ad they came from, as Meta counts it</h3>' +
+      table('sp_ads', head(['Since the ad went on', 3]) + '<tr><th>Ad</th><th class="n">Installs</th><th class="n">Trials</th><th class="n">Installs</th><th class="n">Trials</th><th class="n">Spent</th></tr>', rows) +
+      `<p class="nt1">Today is ${md(a.day)}, Central time · Meta, read ${at(a.read_at)}. These are the installs and trials Meta credits to each ad.</p>`;
+  }
+  const p = x.app;
+  if (p) {
+    const names = [...new Set([...p.today.tied, ...p.since_test.tied].map((r) => r.name))].sort();
+    const of = (w, n) => { const r = p[w].tied.find((q) => q.name === n); return r ? [r.people, r.trials] : [0, 0]; };
+    h += '<h3 class="subh">Which ad they came from, as the app sees it</h3>' +
+      table('sp_app', head(['Since ' + md(p.since), 2]) + '<tr><th>Ad</th><th class="n">New people</th><th class="n">Trials</th><th class="n">New people</th><th class="n">Trials</th></tr>', [
+        ...names.map((n) => row(esc(n), [...of('today', n), ...of('since_test', n)])),
+        row('Unknown', [p.today.unknown.people, p.today.unknown.trials, p.since_test.unknown.people, p.since_test.unknown.trials])]) +
+      `<p class="nt1">RevenueCat, read ${at(p.pulled)}. The app can only name the ad when the ad has its own App Store page (now: ${names.map(esc).join(', ') || 'none'}). Everyone else is Unknown, including people from ads on the shared page.</p>`;
+  }
+  $('abadbody').innerHTML = h;
 }
 // 2026-12-24: every day's ad cost = Apple Ads + Meta (it was Apple Ads only, so days on Meta showed as profit). A Meta day not read yet stays unknown.
 function withMeta(days) {
@@ -1973,6 +2020,7 @@ async function load() {
     last = d; try { creativeReport(d.creatives); } catch(e) { console.error(e); } try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { goalCard(); } catch (e) { console.error(e); }
+    try { splitAdsCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingsCard(); } catch (e) { console.error(e); }
     try { spendDlCard(); } catch (e) { console.error(e); }
