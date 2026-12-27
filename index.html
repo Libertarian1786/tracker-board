@@ -193,7 +193,7 @@ body.fcmode #goals{display:none}
 <main>
 <div class="arvban" id="arvban" role="status"></div>
 <header><h1>Tracker</h1><span id="roas" style="font-weight:650;font-size:13px;margin:0 12px;flex:1 1 auto"></span><span class="upd" id="upd">Loading…</span></header>
-<p class="upd" style="margin:-4px 0 8px">Nashville time · days are Apple Ads days (Alaska) · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
+<p class="upd" style="margin:-4px 0 8px">Nashville time · every day starts at midnight · <a href="#" id="showall">Show all</a><span id="hidcount"></span></p>
 <div class="appsw" role="tablist" aria-label="Pick an app"><button data-app="dd" class="on">DriveDrill</button><button data-app="fc">FlipCue</button></div>
 <!-- 2026-12-17 owner: Meta ad link at the very top of both tabs. Campaign ids: DD ES NT 80 + DD ES Trials 80; update when campaigns change. -->
 <a class="mlink mlink-dd" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=2113678832702680&amp;selected_campaign_ids=23861357711750797%2C23861218583360797" target="_blank" rel="noopener">Open DriveDrill ads in Meta Ads Manager &rarr;</a>
@@ -237,7 +237,7 @@ body.fcmode #goals{display:none}
 <div><div class="k" id="t_lang">–</div><div class="l">Spanish / English<div class="sub" id="t_lang_sub">new users by app language</div></div></div>
 <div><div class="k" id="t_imp">–</div><div class="l">Ad views<div class="sub" id="t_imp_sub">Meta ads</div></div></div>
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple" style="display:none"></div><div class="sub">new users</div></div></div>
-<div><div class="k" id="trials">–</div><div class="l">Trials started</div></div>
+<div><div class="k" id="trials">–</div><div class="l">Trials started<div class="sub">everyone, by the day the trial began · RevenueCat</div></div></div>
 <div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
 <div><div class="k" id="t_asub">–</div><div class="l">Weekly subs continuing<div class="sub" id="t_asub_sub">renewing or already renewed</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
@@ -314,7 +314,7 @@ body.fcmode #goals{display:none}
 <p class="cap">Current billing issues and payments recovered after a failed charge.</p>
 <div class="grid" id="pfgrid"></div>
 <p class="note" id="pfmatch"></p>
-<h3 class="subh">Trial outcomes across all sources (RevenueCat)</h3>
+<h3 class="subh">All trials so far and how they ended (RevenueCat)</h3>
 <table id="pftr"><tbody></tbody></table>
 <h3 class="subh">Billing problems open now (RevenueCat)</h3>
 <div style="overflow-x:auto"><table id="pfstuck"><tbody></tbody></table></div>
@@ -354,7 +354,7 @@ body.fcmode #goals{display:none}
 <div class="gbody">
 <section class="card" id="funnel">
 <h2 id="funlabel">Funnel</h2>
-<p class="cap">New App Store users only. The tracker day begins at 3 AM Central.</p>
+<p class="cap">New App Store users only, from midnight Central.</p>
 <p id="funtrials" style="font-weight:600"></p>
 <p class="note" id="funextra" style="font-weight:600"></p>
 <div style="overflow-x:auto"><table id="fun"><thead></thead><tbody></tbody></table></div>
@@ -525,7 +525,7 @@ body.fcmode #goals{display:none}
 <div class="ctitle">Cost per ad install</div>
 <div class="cbox"><canvas id="tr_cpi" role="img" aria-label="Cost per ad install per day"></canvas></div>
 <div class="grades" id="gr_cpi"></div>
-<div class="ctitle">Trials and paid charges per day</div>
+<div class="ctitle">Trials started and paid charges per day · RevenueCat</div>
 <div class="cbox"><canvas id="tr_conv" role="img" aria-label="Trials and paid charges per day"></canvas></div>
 <div class="grades" id="gr_conv"></div>
 <details class="lst"><summary>What the dashed vertical lines are (Nashville time)</summary>
@@ -774,7 +774,7 @@ body.fcmode #goals{display:none}
 const DATA = 'https://raw.githubusercontent.com/Libertarian1786/tracker-board/data/data.json';
 const $ = (id) => document.getElementById(id);
 const money = (v) => v == null || v === '' ? '–' : '$' + Number(v).toFixed(2);
-// Clock times are shown in the display zone named by the data (tracker_zone.DISPLAY_ZONE_NAME, America/Chicago); days stay on Apple Ads (Alaska) days.
+// Clock times are shown in the display zone named by the data (tracker_zone.DISPLAY_ZONE_NAME, America/Chicago); days start at midnight there (2026-12-27); only the Apple Ads tables stay on Apple Ads (Alaska) days.
 let DZ = 'America/Chicago';
 function clock(t) {
   try {
@@ -829,7 +829,7 @@ function summary() {
   const d = last, days = d.ads_days || [];
   const a = range === 'day' ? (d.ads_today || {}) : days.reduce((t, r) => ({ impressions: t.impressions + r.impressions, taps: t.taps + r.taps, installs: t.installs + r.installs, spend: t.spend + r.spend }), { impressions: 0, taps: 0, installs: 0, spend: 0 });
   const rc = (d.rc_totals || {})[range] || {};
-  $('rlabel').textContent = range === 'day' ? 'Today' + (a.day ? ' (' + a.day + ')' : '') : 'Last 7 days' + (days.length ? ' (' + days[days.length - 1].day.slice(5) + ' to ' + days[0].day.slice(5) + ')' : '');
+  $('rlabel').textContent = range === 'day' ? 'Today' + (rc.last ? ' (' + rc.last + ')' : '') : 'Last 7 days' + (rc.first ? ' (' + rc.first.slice(5) + ' to ' + rc.last.slice(5) + ', today included)' : '');  // 2026-12-27: the day the trials and installs are counted in
   $('imp').textContent = a.impressions ?? '–'; $('taps').textContent = a.taps ?? '–';  $('inst').textContent = rc.new_users ?? a.installs ?? '–'; const IS = instSplit();  // 2026-11-20 owner "Fix the organic numbers": install split from Apple's counts, not RevenueCat's ad link
   $('inst_apple').textContent = IS ? IS.ads + ' from Apple Ads · ' + IS.org + ' other sources (ads: Apple Ads count, ~3 h behind)' : 'Apple ads: ' + (a.installs ?? '–') + ' (~3 h behind)';  // owner 11-19: impressions back in the Today strip
   $('trials').textContent = rc.trials ?? '–'; $('buys').textContent = rc.one_time ?? '–'; $('t_atr').textContent = rc.active_trials ?? '–'; $('buys_sub').textContent = 'one-time buys only' + (rc.one_time ? ' · $' + rc.one_time_usd.toFixed(2) : '');  // 2026-12-11 David: Purchases = one-time buyers only; Active trials its own tile
@@ -868,7 +868,7 @@ function agesTable() {
   const tp = { w: sum('paid_weekly'), m: sum('paid_monthly'), p: sum('paid_pass'), o: sum('paid_other') };
   const tsub = [tp.w && tp.w + ' wk', tp.m && tp.m + ' mo', tp.p && tp.p + ' pass', tp.o && tp.o + ' other'].filter(Boolean).join(' · ');
   $('ages').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${all}</td><td class="n">${sum('ads')}</td><td class="n">${sum('organic')}</td><td class="n">${sum('trials')}</td><td class="n">${sum('paid')}${tsub ? `<div class="sub" style="font-weight:400">${esc(tsub)}</div>` : ''}</td><td class="n">${all ? '100%' : '–'}</td></tr>`;
-  $('agenote').textContent = 'Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (Alaska days, same as Apple Ads), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Other sources install count is in the Apple Ads and other sources card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
+  $('agenote').textContent = 'Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (from midnight Central), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Other sources install count is in the Apple Ads and other sources card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
 }
 function versionsTable() {
   try {
@@ -899,7 +899,7 @@ function adsByAge() {
   T.tHead.innerHTML = '<tr><th>Search term</th><th class="n">Installs</th>' + cols.map((g) => `<th class="n">${esc(g.label)}</th>`).join('') + '<th class="n">Under-18 %</th><th class="n">Trials</th><th class="n">Paid</th></tr>';
   T.tBodies[0].innerHTML = d.rows.map((r) => `<tr><td>${esc(lo(r.term))}</td><td class="n">${r.installs}</td>` + cols.map((g) => `<td class="n">${cell(r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(r.under18, r.installs)}</td><td class="n">${r.trials}</td><td class="n">${r.paid}</td></tr>`).join('');
   T.tFoot.innerHTML = '<tr><td>Total</td><td class="n">' + inst + '</td>' + cols.map((g) => `<td class="n">${sum((r) => r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(u18, inst)}</td><td class="n">${sum((r) => r.trials)}</td><td class="n">${sum((r) => r.paid)}</td></tr>`;
-  $('abanote').textContent = 'Follows the Today / This week switch. Rolling 7-day window (Alaska days, same as Apple Ads), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
+  $('abanote').textContent = 'Follows the Today / This week switch. Rolling 7-day window (from midnight Central), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
 }
 // ------------------------------------------------------------------ 2026-10-16 additions
 const sgn = (v) => v == null || !isFinite(v) ? '–' : (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2);
@@ -944,8 +944,8 @@ function goalCard() {
   $('goalgrid').innerHTML = c(whole(m.net), 'Net, last 30 days', parts(m), cls(m.net)) +
     c(m.net == null ? '–' : whole(Math.max(0, g.goal - m.net)), 'Still to go', 'to reach $10,000 a month') +
     c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
-    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid' +
-      (p.returning && (p.returning.trials || p.returning.paid) ? '. People who had the app before: ' + p.returning.trials + (p.returning.trials === 1 ? ' trial' : ' trials') + ' · ' + p.returning.paid + ' paid' : ''));
+    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid, by these new people only' +
+      (p.returning && (p.returning.trials || p.returning.paid) ? '. People who had the app before: ' + p.returning.trials + (p.returning.trials === 1 ? ' trial' : ' trials') + ' · ' + p.returning.paid + ' paid. All trials at these prices: ' + (p.trials + p.returning.trials) : ''));
   $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
 }
 // 2026-12-26: the price screen test side by side, and installs / trials per ad. Counts only; never names a winner.
@@ -963,9 +963,9 @@ function splitAdsCard() {
     const two = (k, f) => [s.a, s.b].map((v) => f ? f(v[k]) : v[k]);
     h += '<h3 class="subh">Price screen test' + (s.status === 'running' ? '' : ' (' + esc(s.status) + ')') + '</h3>' +
       table('sp_ab', '<tr><th></th><th class="n">A: old headline<div class="sub">Pass on the first try</div></th><th class="n">B: new headline<div class="sub">Make this the time you pass</div></th></tr>', [
-        row('People in the test', two('people')), row('Saw the price screen', two('saw')), row('Trials started', two('trials')),
+        row('People in the test', two('people')), row('Saw the price screen', two('saw')), row('Trials started<div class="sub">by people in the test</div>', two('trials')),
         row('Paid', two('paid')), row('Money kept', two('kept', money))]) +
-      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People includes ${x.our_tests} test phone of ours on each side. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials.</p>`;
+      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People includes ${x.our_tests} test phone of ours on each side. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials. Trials by people RevenueCat did not put in the test are not here; the last table has everyone.</p>`;
   }
   const head = (b) => `<tr><th></th><th class="n" colspan="2">Today</th><th class="n" colspan="${b[1]}">${b[0]}</th></tr>`;
   const a = x.ads;
@@ -974,8 +974,8 @@ function splitAdsCard() {
     if (a.off.today.installs || a.off.today.trials) rows.push(row('Ads now off<div class="sub">late counts</div>', [...it(a.off.today), '', '', '']));
     if (!rows.length) rows.push('<tr><td colspan="6">No ad is on</td></tr>');
     h += '<h3 class="subh">Which ad they came from, as Meta counts it</h3>' +
-      table('sp_ads', head(['Since the ad went on', 3]) + '<tr><th>Ad</th><th class="n">Installs</th><th class="n">Trials</th><th class="n">Installs</th><th class="n">Trials</th><th class="n">Spent</th></tr>', rows) +
-      `<p class="nt1">Today is ${md(a.day)}, Central time · Meta, read ${at(a.read_at)}. These are the installs and trials Meta credits to each ad.</p>`;
+      table('sp_ads', head(['Since the ad went on', 3]) + '<tr><th>Ad</th><th class="n">Installs</th><th class="n">Trials<div class="sub">by Meta</div></th><th class="n">Installs</th><th class="n">Trials<div class="sub">by Meta</div></th><th class="n">Spent</th></tr>', rows) +
+      `<p class="nt1">Today is ${md(a.day)}, Central time · Meta, read ${at(a.read_at)}. Meta counted these, not RevenueCat: only trials it can tie to an ad, so they can differ from Trials started.</p>`;
   }
   const p = x.app;
   if (p) {
@@ -984,8 +984,9 @@ function splitAdsCard() {
     h += '<h3 class="subh">Which ad they came from, as the app sees it</h3>' +
       table('sp_app', head(['Since ' + md(p.since), 2]) + '<tr><th>Ad</th><th class="n">New people</th><th class="n">Trials</th><th class="n">New people</th><th class="n">Trials</th></tr>', [
         ...names.map((n) => row(esc(n), [...of('today', n), ...of('since_test', n)])),
-        row('Unknown', [p.today.unknown.people, p.today.unknown.trials, p.since_test.unknown.people, p.since_test.unknown.trials])]) +
-      `<p class="nt1">RevenueCat, read ${at(p.pulled)}. The app can only name the ad when the ad has its own App Store page (now: ${names.map(esc).join(', ') || 'none'}). Everyone else is Unknown, including people from ads on the shared page.</p>`;
+        row('Unknown', [p.today.unknown.people, p.today.unknown.trials, p.since_test.unknown.people, p.since_test.unknown.trials]),
+        ...(p.today.all ? [row('<b>Everyone</b>', [p.today.all.people, p.today.all.trials, p.since_test.all.people, p.since_test.all.trials])] : [])]) +
+      `<p class="nt1">RevenueCat, read ${at(p.pulled)}. Everyone under Today is the same count as Trials started on the Today card. The app can only name the ad when the ad has its own App Store page (now: ${names.map(esc).join(', ') || 'none'}). Everyone else is Unknown, including people from ads on the shared page.</p>`;
   }
   $('abadbody').innerHTML = h;
 }
@@ -1104,7 +1105,7 @@ function moneyCard() {
         sgn(ledger.meta) + ' Meta plus ' + sgn(ledger.apple_ads) + ' Apple Ads',
         'excludes web proceeds and overhead'
       ]),
-      'RevenueCat ' + f.range.join('–') + ' CT', week.trials + ' trials, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
+      'RevenueCat, 7 finished days ' + f.range.join('–') + ' CT', week.trials + ' trials started, ' + week.new + ' new sales, ' + week.renewals + ' renewals',
       'All eligible cohorts to date (est.)', f.paid_by_96h.join('/') + ' trials paid within 96h',
       f.weekly_renewed_by_day8_estimate.join('/') + ' weekly subscriptions across all offers paid again by day 8',
       ...(f.retrying_app_store ? [
@@ -1125,7 +1126,7 @@ function moneyCard() {
       $('t_meta_sub').textContent = 'Spanish first opens · ' + (r.day || '').slice(5) + ' CT · excludes Apple Ads'
         + (sp == null ? ' · spend split pending' : ' · app ads ' + sgn(sp) + (n ? ' · ' + sgn(sp / n) + ' per first open' : ''))
         + (r.spend != null ? ' · Meta total ' + sgn(r.spend) + ' incl. web' : '')
-        + ' · ' + (r.trials || 0) + (r.trials === 1 ? ' trial · ' : ' trials · ') + (r.paid || 0) + ' paid from these installs · read ' + (mt.read_label || '');
+        + ' · ' + (r.trials || 0) + (r.trials === 1 ? ' trial · ' : ' trials · ') + (r.paid || 0) + ' paid, only by these new people · read ' + (mt.read_label || '');
     } else if (mt) {
       const ic = mt.installs_campaign || {};
       $('t_meta').textContent = ic.installs != null ? ic.installs : '–';
@@ -1136,7 +1137,7 @@ function moneyCard() {
   $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${shownUSD(r.gross)}</td><td class="n">${shownUSD(r.proceeds)}</td><td class="n ${cls(r.proceeds - r.spend)}">${r.proceeds == null ? "–" : sgn(r.proceeds - r.spend)}</td><td class="n ${cls(r.cum_net)}">${shownUSD(r.cum_net)}</td></tr>`).join('');
   const all = moneyWin(cost);
   $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${shownUSD(all.gross)}</td><td class="n">${shownUSD(all.proceeds)}</td><td class="n ${cls(all.proceeds - all.spend)}">${all.proceeds == null ? "–" : sgn(all.proceeds - all.spend)}</td><td class="n"></td></tr>`;
-  $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, one hour off Alaska\'s; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost = Apple Ads plus Meta. Ad installs = the installs each of them counted.';
+  $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, two hours behind Central; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost = Apple Ads plus Meta. Ad installs = the installs each of them counted.';
   if (days.some(r=>r.fx)) $('mnote').textContent += ' Foreign amounts use estimated RevenueCat USD when the date, products and counts match. FX pending means a USD total is unavailable.';
   if (typeof Chart === 'undefined') return;
   if (cumChart) cumChart.destroy();
@@ -1168,7 +1169,7 @@ function spendDlCard() {
   $('sd_weeks').tFoot.innerHTML = `<tr><td>Since ${md(S.all.first)}</td>${cells(S.all)}</tr>`;
   const T = S.types || {}, I = T.installs || {}, vs = (a, b) => a && b && a !== b ? `<span class="sub" style="display:block">${a > b ? '+' : '−'}${Math.abs(Math.round((a / b - 1) * 100))}%</span>` : '';
   $('sd_types').tBodies[0].innerHTML = [['installs', 'Installs'], ['trials', 'Trials'], ['pay', 'Pay']].filter(([k]) => T[k] && T[k].spend).map(([k, l]) => { const x = T[k];
-    return `<tr><td>${l}</td><td class="n">${usd(x.spend)}</td><td class="n">${x.per100}${vs(x.per100, I.per100)}</td><td class="n">${money(x.cost)}${vs(x.cost, I.cost)}</td><td class="n">${money(x.trial_cost)}<span class="sub" style="display:block">${x.trials ? x.trials + ' trials' : ''}</span></td></tr>`; }).join('');
+    return `<tr><td>${l}</td><td class="n">${usd(x.spend)}</td><td class="n">${x.per100}${vs(x.per100, I.per100)}</td><td class="n">${money(x.cost)}${vs(x.cost, I.cost)}</td><td class="n">${money(x.trial_cost)}<span class="sub" style="display:block">${x.trials ? x.trials + ' trials by new people (RevenueCat)' : ''}</span></td></tr>`; }).join('');
   $('sd_days').tBodies[0].innerHTML = (S.days || []).map(row).join('');
 }
 
@@ -1424,7 +1425,7 @@ function cancelsCard() {
   $('cxb').tBodies[0].innerHTML = (c.buckets || []).map((b) => `<tr${b.key === 'unknown' ? ' class="paused"' : ''}><td>${esc(b.label)}</td><td class="n">${b.n}</td></tr>`).join('');
   const m = c.median_q;
   $('cxmed').innerHTML = m == null ? 'Median questions answered before cancelling: –' : `Median questions answered before cancelling: <b>${m}</b> (${c.median_q_n} people` + (c.median_q_by_then_n ? `; ${c.median_q_by_then_n} counted at the moment we saw the cancel, the rest are current values` : '; all current values, none counted at the cancel time yet') + ')' + (c.median_q_by_then_n ? ` · from the cancel-time counts alone: <b>${c.median_q_by_then}</b>` : '');
-  $('cxnote').textContent = 'All real App Store free trials since tracking began, not just this week. RevenueCat does not tell us WHEN auto-renew was switched off, and our key is refused by the only RevenueCat call that does, so we record the first refresh (every 10 minutes) that shows it off after one that showed it on: "noticed by" that time, and what the person had done at that read. Trials already off when tracking began (before 10-16) show "time not recorded" and their current ("now") numbers. Lessons are not recorded by the app, so they are not shown. Usual reading of the buckets, a rule of thumb and not measured here: within 10 minutes = switched off on purpose so there is no surprise charge, not a reaction to the app; 10 to 60 minutes = a reaction to the first session or the price; 1 to 24 hours = after trying it; day 2 and day 3 = decided after some use, close to the billing date.';
+  $('cxnote').textContent = 'All real App Store free trials since tracking began, each counted once, not just this week. RevenueCat does not tell us WHEN auto-renew was switched off, and our key is refused by the only RevenueCat call that does, so we record the first refresh (every 10 minutes) that shows it off after one that showed it on: "noticed by" that time, and what the person had done at that read. Trials already off when tracking began (before 10-16) show "time not recorded" and their current ("now") numbers. Lessons are not recorded by the app, so they are not shown. Usual reading of the buckets, a rule of thumb and not measured here: within 10 minutes = switched off on purpose so there is no surprise charge, not a reaction to the app; 10 to 60 minutes = a reaction to the first session or the price; 1 to 24 hours = after trying it; day 2 and day 3 = decided after some use, close to the billing date.';
 }
 
 function discTerms(disc) {
@@ -1665,7 +1666,7 @@ ${cancelLines(p)}
 ${p.left_at ? `<div class="meta">Left at: ${esc(p.left_at)}</div>` : ''}
 ${detailBox(p)}</div>`).join('') || '<p class="note">Nobody yet.</p>';
   $('people_sum').textContent = 'Show the list (' + list.length + (list.length === 1 ? ' person' : ' people') + ')';
-  $('rc').textContent = 'Only App Store installs; our own test installs are left out. Times are Nashville time; days are Apple Ads days (Alaska). Updated ' + (d.rc_pulled ? ago(d.rc_pulled) : '');
+  $('rc').textContent = 'Only App Store installs; our own test installs are left out. Times are Nashville time; days start at midnight. Updated ' + (d.rc_pulled ? ago(d.rc_pulled) : '');
 }
 // 2026-10-24 (David: "Show every day", "Add more searches"): searches in groups (General / States / CDL,
 // from the rank tracker), every day since tracking began, the search column pinned while the days scroll.
@@ -1921,8 +1922,8 @@ function creativeReport(data) {
       }).join('');
     }
     if(!a){box.innerHTML=html+'<p class="sline">Campaign totals come directly from Meta. Late credits can change prior results.</p>';return}
-    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+count(a.trials,'trial')+' · '+count(a.sales,'new sale')+' · '+count(a.renewals,'renewal')+'<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
-      '<p class="sline">RevenueCat through '+stamp(data.pulled)+' CT. Calendar days start at midnight CT here. The main tracker resets at 3 AM. Meta credits can arrive later. Counts overlap and cannot identify which people paid or canceled.</p>';
+    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+count(a.trials,'trial')+' started · '+count(a.sales,'new sale')+' · '+count(a.renewals,'renewal')+'<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
+      '<p class="sline">RevenueCat through '+stamp(data.pulled)+' CT. Days start at midnight Central, like the rest of the tracker. Meta credits can arrive later. Counts overlap and cannot identify which people paid or canceled.</p>';
   };
   menu.onchange();
 }
@@ -2014,7 +2015,7 @@ async function load() {
       el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Spanish first opens excluding Apple Ads. Estimated proceeds so far by install day, including untagged users. No web spend.">App · estimated return per $1 </span>' + D.map(x => {
         const r = x.app_spend > 0 ? x.kept / x.app_spend : null;
         const early = !(x.kept > 0) && Date.now() - Date.parse(x.day + 'T12:00:00Z') < 4 * 864e5; // the 3-day trials from that day are not billed yet
-        const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials · ' + x.paid + ' paid';
+        const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials and ' + x.paid + ' paid by those new people';
         return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null || early ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : early ? 'too early' : money(r)) + '</span></span>';
       }).join(' ') : '';
     } catch (e) {}
