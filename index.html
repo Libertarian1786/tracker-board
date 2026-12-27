@@ -1290,7 +1290,7 @@ function funnelCard() {
   T.tBodies[0].innerHTML = steps.map((st) => `<tr><td${st.sub ? ` style="padding-left:${st.sub * 16}px"` : ''}>${st.sub ? '↳ ' : ''}${esc(st.l)}</td>` + cols.map(({ x }) => {
     if (x[st.k] == null) return '<td class="n na">no data yet</td>';
     const n = x[st.k], d = st.prev ? x[st.prev] : 0;
-    const share = st.k === 'trial_paid' && !x.trial_over ? '<span class="pc">none due yet</span>' : d ? `<span class="pc">${Math.round(n / d * 100)}%${st.k === 'trial_paid' ? ' of ' + d : ''}</span>` : '';
+    const share = st.k === 'trial_paid' && x.trial_over === 0 ? '<span class="pc">none due yet</span>' : d ? `<span class="pc">${Math.round(n / d * 100)}%${st.k === 'trial_paid' ? ' of ' + d : ''}</span>` : '';
     const retry = st.k === 'trial_over' && x.trial_retrying ? `<span class="pc">${x.trial_retrying} card being retried</span>` : '';
     return `<td class="n c">${st.k === 'installs' ? '<b>' + n + '</b>' : n}${share}${retry}</td>`;
   }).join('') + '</tr>').join('');
