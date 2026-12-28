@@ -966,7 +966,7 @@ function splitAdsCard() {
       table('sp_ab', '<tr><th></th><th class="n">A: old headline<div class="sub">Pass on the first try</div></th><th class="n">B: new headline<div class="sub">Make this the time you pass</div></th></tr>', [
         row('People in the test', two('people')), row('Saw the price screen', two('saw')), row('Trials started<div class="sub">by people in the test</div>', two('trials')),
         row('Paid', two('paid')), row('Money kept', two('kept', money))]) +
-      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People includes ${x.our_tests} test phone of ours on each side. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials. Trials by people RevenueCat did not put in the test are not here; the last table has everyone.</p>`;
+      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People leaves out our own test phones. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials. Trials by people RevenueCat did not put in the test are not here; the last table has everyone.</p>`;
   }
   const head = (b) => `<tr><th></th><th class="n" colspan="2">Today</th><th class="n" colspan="${b[1]}">${b[0]}</th></tr>`;
   const a = x.ads;
