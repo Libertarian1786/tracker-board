@@ -306,7 +306,7 @@ body.fcmode #goals{display:none}
 <p id="cxsum" style="margin:0 0 8px;font-size:15px"></p>
 <table id="cxb"><thead><tr><th>Turned auto-renew off</th><th class="n">Trials</th></tr></thead><tbody></tbody></table>
 <p id="cxmed" style="margin:10px 0 0;font-size:14px"></p>
-<details class="nt"><summary><span>All real free trials; the time is when we first noticed the cancel.</span> <span class="mo"></span></summary><p class="note" id="cxnote"></p></details>
+<details class="nt"><summary><span>All real free trials; the time is when auto-renew was switched off.</span> <span class="mo"></span></summary><p class="note" id="cxnote"></p></details>
 </section>
 
 <section class="card" id="payfail">
@@ -1420,7 +1420,7 @@ function cancelsCard() {
   $('cxb').tBodies[0].innerHTML = (c.buckets || []).map((b) => `<tr${b.key === 'unknown' ? ' class="paused"' : ''}><td>${esc(b.label)}</td><td class="n">${b.n}</td></tr>`).join('');
   const m = c.median_q;
   $('cxmed').innerHTML = m == null ? 'Median questions answered before cancelling: –' : `Median questions answered before cancelling: <b>${m}</b> (${c.median_q_n} people` + (c.median_q_by_then_n ? `; ${c.median_q_by_then_n} counted at the moment we saw the cancel, the rest are current values` : '; all current values, none counted at the cancel time yet') + ')' + (c.median_q_by_then_n ? ` · from the cancel-time counts alone: <b>${c.median_q_by_then}</b>` : '');
-  $('cxnote').textContent = 'All real App Store free trials since tracking began, each counted once, not just this week. RevenueCat does not tell us WHEN auto-renew was switched off, and our key is refused by the only RevenueCat call that does, so we record the first refresh (every 10 minutes) that shows it off after one that showed it on: "noticed by" that time, and what the person had done at that read. Trials already off when tracking began (before 10-16) show "time not recorded" and their current ("now") numbers. Lessons are not recorded by the app, so they are not shown. Usual reading of the buckets, a rule of thumb and not measured here: within 10 minutes = switched off on purpose so there is no surprise charge, not a reaction to the app; 10 to 60 minutes = a reaction to the first session or the price; 1 to 24 hours = after trying it; day 2 and day 3 = decided after some use, close to the billing date.';
+  $('cxnote').textContent = 'All real App Store free trials since tracking began, each counted once, not just this week. The time comes from RevenueCat\'s own list of purchase events, which records each cancel as it happens, along with what the person had done in the app by then. Trials that ended because the card failed are not counted as cancelled. Usual reading of the buckets, a rule of thumb and not measured here: within 10 minutes = switched off on purpose so there is no surprise charge, not a reaction to the app; 10 to 60 minutes = a reaction to the first session or the price; 1 to 24 hours = after trying it; day 2 and day 3 = decided after some use, close to the billing date.';
 }
 
 function discTerms(disc) {
@@ -1634,7 +1634,7 @@ function cancelLines(p) {
   return list.map((r) => {
     const by = r.last_opened ? ', last opened ' + esc(r.last_opened) : '';
     const done = `${esc(r.q)} questions, ${esc(r.mocks)} mock exams${by}`;
-    if (r.exact) return `<div class="meta cxl">Trial cancelled: started ${esc(r.start)} · auto-renew off, noticed by ${esc(r.noticed)} (within ${esc(r.window_min)} min before that) · cancelled by ${fmtDur(r.after_min)} after starting · by then: ${done}${r.reenabled ? ' · was turned back on once' : ''}</div>`;
+    if (r.exact) return `<div class="meta cxl">Trial cancelled: started ${esc(r.start)} · auto-renew off ${esc(r.noticed)} · ${fmtDur(r.after_min)} after starting · by then: ${done}${r.reenabled ? ' · was turned back on once' : ''}</div>`;
     return `<div class="meta cxl">Trial cancelled: started ${esc(r.start)} · auto-renew was already off when we first checked (${esc(r.noticed)}); the exact time is not recorded · now: ${done}</div>`;
   }).join('');
 }
