@@ -247,8 +247,8 @@ body.fcmode #goals{display:none}
 <div><div class="k" id="t_asub">–</div><div class="l">Paying weekly subs<div class="sub" id="t_asub_sub">renewing or already renewed</div><div class="sub" id="t_asub_price" hidden></div><div class="sub">all have paid · free trials not counted</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
-<div><div class="k" id="t_web">–</div><div class="l">Web buys today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
-<div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less ads<div class="sub" id="t_dd_details">Latest 7 reported days</div></div></div>
+<div><div class="k" id="t_web">–</div><div class="l">Buys on our page today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
+<div><div class="k" id="t_dd_gap">–</div><div class="l">App Store proceeds less ads (Apple only)<div class="sub" id="t_dd_details">Latest 7 reported days</div></div></div>
 <div><div class="k" id="t_meta">–</div><div class="l">Spanish first opens<div class="sub" id="t_meta_sub">new Spanish-language users</div></div></div>
 <div><div class="k" id="t_ltv">–</div><div class="l">LTV<div class="sub" id="t_ltv_sub">kept per paying customer, all time</div></div></div>
 <div><div class="k" id="spend">–</div><div class="l">Ad spend<div class="sub" id="t_spend_sub">Meta ads</div></div></div>
@@ -289,7 +289,7 @@ body.fcmode #goals{display:none}
 <div class="sline" id="weekly-flow-retry"></div>
 </div>
 <div style="overflow-x:auto;margin-top:10px"><table id="pyt"><thead><tr><th>Bought</th><th>Customer</th><th>Plan</th><th class="n">Paid so far</th><th>Next</th></tr></thead><tbody></tbody></table></div>
-<details class="nt"><summary><span>Real App Store customers only; amounts are before Apple's cut.</span> <span class="mo"></span></summary><p class="note" id="pynote"></p></details>
+<details class="nt"><summary><span>Real customers only; amounts are before Apple's cut or the card fee. Each one says Apple or our page.</span> <span class="mo"></span></summary><p class="note" id="pynote"></p></details>
 </section>
 
 <section class="card" id="bills">
@@ -315,7 +315,8 @@ body.fcmode #goals{display:none}
 </section>
 
 <section class="card" id="payfail">
-<h2>Refunds and failed charges</h2>
+<h2>Refunds and failed charges (Apple only)</h2>
+<p class="cap">Refunds and failed cards on our own page are on the test tile at the top.</p>
 <p class="cap">Current billing issues and payments recovered after a failed charge.</p>
 <div class="grid" id="pfgrid"></div>
 <p class="note" id="pfmatch"></p>
@@ -329,7 +330,7 @@ body.fcmode #goals{display:none}
 
 <section class="card" id="money">
 <h2 id="moneylabel">Money in vs money out</h2>
-<p class="cap">What the ads cost against what we keep after Apple's cut.</p>
+<p class="cap">What the ads cost against what we keep, from Apple and from our own page.</p>
 <div class="l" id="mwin1" style="margin-bottom:6px">Since the ads started</div>
 <div class="grid" id="mgrid_all"></div>
 <div class="l" id="mwin2" style="margin:14px 0 6px">Today</div>
@@ -337,7 +338,7 @@ body.fcmode #goals{display:none}
 <div class="ctitle">Running profit / loss since the ads started</div>
 <div class="cbox" style="height:150px"><canvas id="cumchart" role="img" aria-label="Running profit or loss since the ads started"></canvas></div>
 <details class="lst"><summary>Each day</summary>
-<div style="overflow-x:auto"><table id="mdays"><thead><tr><th>Day</th><th class="n">Cost</th><th class="n">Revenue</th><th class="n">Keep</th><th class="n">Net</th><th class="n">Running</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div style="overflow-x:auto"><table id="mdays"><thead><tr><th>Day</th><th class="n">Cost</th><th class="n">Apple revenue</th><th class="n">Apple keep</th><th class="n">Our page keep</th><th class="n">Net</th><th class="n">Running</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 </details>
 <details class="nt"><summary><span>Apple's figures where published, RevenueCat for the newest days.</span> <span class="mo"></span></summary><p class="note" id="mnote"></p></details>
 </section>
@@ -531,7 +532,7 @@ body.fcmode #goals{display:none}
 <div class="ctitle">Cost per ad install</div>
 <div class="cbox"><canvas id="tr_cpi" role="img" aria-label="Cost per ad install per day"></canvas></div>
 <div class="grades" id="gr_cpi"></div>
-<div class="ctitle">Trials started and paid charges per day · RevenueCat</div>
+<div class="ctitle">Trials started and paid charges per day · Apple and our page apart</div>
 <div class="cbox"><canvas id="tr_conv" role="img" aria-label="Trials and paid charges per day"></canvas></div>
 <div class="grades" id="gr_conv"></div>
 <div class="ctitle">App Store ratings: total and new each day</div>
@@ -841,7 +842,7 @@ function summary() {
   $('rlabel').textContent = range === 'day' ? 'Today' + (rc.last ? ' (' + rc.last + ')' : '') : 'Last 7 days' + (rc.first ? ' (' + rc.first.slice(5) + ' to ' + rc.last.slice(5) + ', today included)' : '');  // 2026-12-27: the day the trials and installs are counted in
   $('imp').textContent = a.impressions ?? '–'; $('taps').textContent = a.taps ?? '–';  $('inst').textContent = rc.new_users ?? a.installs ?? '–'; const IS = instSplit();  // 2026-11-20 owner "Fix the organic numbers": install split from Apple's counts, not RevenueCat's ad link
   $('inst_apple').textContent = IS ? IS.ads + ' from Apple Ads · ' + IS.org + ' other sources (ads: Apple Ads count, ~3 h behind)' : 'Apple ads: ' + (a.installs ?? '–') + ' (~3 h behind)';  // owner 11-19: impressions back in the Today strip
-  $('trials').textContent = rc.trials ?? '–'; $('buys').textContent = rc.one_time ?? '–'; $('t_atr').textContent = rc.active_trials ?? '–'; $('buys_sub').textContent = 'one-time buys only' + (rc.one_time ? ' · $' + rc.one_time_usd.toFixed(2) : '');  // 2026-12-11 David: Purchases = one-time buyers only; Active trials its own tile
+  $('trials').textContent = rc.trials ?? '–'; $('buys').textContent = rc.one_time ?? '–'; $('t_atr').textContent = rc.active_trials ?? '–'; { const S = (d.stores || {})[range]; $('buys_sub').textContent = 'one-time buys only' + (rc.one_time ? ' · $' + rc.one_time_usd.toFixed(2) : '') + (S ? ' · ' + two(S.apple.once, S.web.once) : ''); }  // 2026-12-11 David: Purchases = one-time buyers only; Active trials its own tile
   $('spend').textContent = money(a.spend); $('cpt').textContent = a.taps ? money(a.spend / a.taps) : '–';
   $('cpi').textContent = a.installs ? money(a.spend / a.installs) : '–'; $('cpb').textContent = rc.purchases ? money(a.spend / rc.purchases) : '–';
   const sp = (id, x, y) => { $('s_' + id + '_a').textContent = x ?? '–'; $('s_' + id + '_o').textContent = y ?? '–'; $('s_' + id + '_t').textContent = x == null || y == null ? '–' : (typeof x === 'string' ? '' : x + y); };
@@ -849,7 +850,7 @@ function summary() {
   sp('i', IS ? IS.ads : null, IS ? IS.org : null); $('s_i_src').textContent = IS ? IS.src : 'ads: Apple Ads count'; sp('t', has ? rc.ad_trials : null, has ? rc.organic_trials : null);
   sp('p', has ? rc.ad_purchases : null, has ? rc.organic_purchases : null);
   sp('b', rc.tapped_buy != null ? rc.ad_tapped_buy : null, rc.tapped_buy != null ? rc.organic_tapped_buy : null);
-  $('s_r_t').textContent = rc.revenue != null ? money(rc.revenue) : '–';  // money is never split by ads vs other sources (owner rule)
+  $('s_r_t').textContent = rc.revenue != null ? money(rc.revenue) + ((d.stores || {})[range] ? ' (' + two(money(d.stores[range].apple.usd), money(d.stores[range].web.usd)) + ')' : '') : '–';  // money is never split by ads vs other sources (owner rule)
   $('rcnote').textContent = d.rc_totals ? '' : 'Trials and purchases appear once RevenueCat is connected.';
   document.querySelectorAll('#ads .seg button').forEach((b) => b.classList.toggle('on', b.dataset.r === range));
   const cr = ((d.ads_campaigns || {}).rows || []).map((c) => Object.assign({}, c, { p: c[range] || { spend: 0, impressions: 0, taps: 0, installs: 0 } }))
@@ -877,7 +878,7 @@ function agesTable() {
   const tp = { w: sum('paid_weekly'), m: sum('paid_monthly'), p: sum('paid_pass'), o: sum('paid_other') };
   const tsub = [tp.w && tp.w + ' wk', tp.m && tp.m + ' mo', tp.p && tp.p + ' pass', tp.o && tp.o + ' other'].filter(Boolean).join(' · ');
   $('ages').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${all}</td><td class="n">${sum('ads')}</td><td class="n">${sum('organic')}</td><td class="n">${sum('trials')}</td><td class="n">${sum('paid')}${tsub ? `<div class="sub" style="font-weight:400">${esc(tsub)}</div>` : ''}</td><td class="n">${all ? '100%' : '–'}</td></tr>`;
-  $('agenote').textContent = 'Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (from midnight Central), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Other sources install count is in the Apple Ads and other sources card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
+  $('agenote').textContent = 'Paid counts people who paid through Apple or on our page, together. Follows the Today / This week switch. The data is a rolling 7-day window: people last seen in the past 7 days (from midnight Central), App Store installs only, same people as the Summary. Total, Tied to an ad and Not tied = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid = trials started and purchases made in it (they can be people who installed earlier, so a row can have more trials than installs). Tied to an ad = RevenueCat linked the person to Apple Ads; RevenueCat misses many ad installs (none linked Nov 1 to Nov 16), so Not tied includes many people from ads. Apple\'s own ads vs Other sources install count is in the Apple Ads and other sources card. "18–24 (older app)" appears only for app versions before 1.8.6, which did not split that group. Not given = skipped or no answer. % = share of Total.';
 }
 function versionsTable() {
   try {
@@ -893,7 +894,7 @@ function versionsTable() {
   const sum = (k) => rows.reduce((t, r) => t + (r[k] || 0), 0);
   $('vers').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${r.version === 'none' ? 'Not recorded' : 'v' + esc(r.version)}</td><td class="n">${r.installs}</td><td class="n">${r.ads}</td><td class="n">${r.organic}</td><td class="n">${r.trials}</td><td class="n">${r.paid}</td><td class="n">${r.tapped_buy}</td></tr>`).join('');
   $('vers').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sum('installs')}</td><td class="n">${sum('ads')}</td><td class="n">${sum('organic')}</td><td class="n">${sum('trials')}</td><td class="n">${sum('paid')}</td><td class="n">${sum('tapped_buy')}</td></tr>`;
-  $('vernote').textContent = 'Follows the Today / This week switch. Grouped by the first app version we saw for each person. The app only reports its version during setup, so this is the version they SET UP on, not necessarily the one they use now (a row shows RevenueCat\'s own "last seen" version beside it). People first seen before we started recording this have their oldest known version, which can be later than the one they set up on (marked with ≈ on their row). The 6 people with no setup version show only RevenueCat\'s version. Counted like the Ages table: Installs, Tied to an ad and Not tied = new installs (the ad link is RevenueCat\'s and undercounts ads); Trials, Paid and Tapped buy = those events in the period. Tapped buy = pressed a buy button (RevenueCat paywall since 1.8.5, one-tap cards since 1.8.6), no trial, no purchase. Apple review test devices stay left out, but RevenueCat\'s own dashboard still counts them.';
+  $('vernote').textContent = 'Paid counts people who paid through Apple or on our page, together. Follows the Today / This week switch. Grouped by the first app version we saw for each person. The app only reports its version during setup, so this is the version they SET UP on, not necessarily the one they use now (a row shows RevenueCat\'s own "last seen" version beside it). People first seen before we started recording this have their oldest known version, which can be later than the one they set up on (marked with ≈ on their row). The 6 people with no setup version show only RevenueCat\'s version. Counted like the Ages table: Installs, Tied to an ad and Not tied = new installs (the ad link is RevenueCat\'s and undercounts ads); Trials, Paid and Tapped buy = those events in the period. Tapped buy = pressed a buy button (RevenueCat paywall since 1.8.5, one-tap cards since 1.8.6), no trial, no purchase. Apple review test devices stay left out, but RevenueCat\'s own dashboard still counts them.';
 }
 function adsByAge() {
   const d = ((last.rc_ads_by_age || {})[range]) || null;
@@ -908,20 +909,22 @@ function adsByAge() {
   T.tHead.innerHTML = '<tr><th>Search term</th><th class="n">Installs</th>' + cols.map((g) => `<th class="n">${esc(g.label)}</th>`).join('') + '<th class="n">Under-18 %</th><th class="n">Trials</th><th class="n">Paid</th></tr>';
   T.tBodies[0].innerHTML = d.rows.map((r) => `<tr><td>${esc(lo(r.term))}</td><td class="n">${r.installs}</td>` + cols.map((g) => `<td class="n">${cell(r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(r.under18, r.installs)}</td><td class="n">${r.trials}</td><td class="n">${r.paid}</td></tr>`).join('');
   T.tFoot.innerHTML = '<tr><td>Total</td><td class="n">' + inst + '</td>' + cols.map((g) => `<td class="n">${sum((r) => r.by_age[g.key] || 0)}</td>`).join('') + `<td class="n">${pc(u18, inst)}</td><td class="n">${sum((r) => r.trials)}</td><td class="n">${sum((r) => r.paid)}</td></tr>`;
-  $('abanote').textContent = 'Follows the Today / This week switch. Rolling 7-day window (from midnight Central), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
+  $('abanote').textContent = 'Paid counts people who paid through Apple or on our page, together. Follows the Today / This week switch. Rolling 7-day window (from midnight Central), App Store installs only. Ages are what people chose in setup. Search term = Apple Ads keyword from RevenueCat attribution; Source unknown = RevenueCat found no Apple Ads tag (it undercounts ads, so many of these came from ads). Installs = new installs in the ' + (range === 'day' ? 'day' : 'week') + '; Trials and Paid are counted as in the Ages table above (they can include people who installed earlier, so a row can show trials with 0 installs). Age columns that are empty for every row are hidden.';
 }
 // ------------------------------------------------------------------ 2026-10-16 additions
+// 2027-01-01 Dave: "have it divorce if it comes from apple or us": every sale or sum of money says Apple or our page
+const two = (a, w) => 'Apple ' + a + ' · our page ' + w;
 const sgn = (v) => v == null || !isFinite(v) ? '–' : (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2);
 const cls = (v) => v > 0.004 ? 'up' : v < -0.004 ? 'down' : '';
 const dd = (d) => String(d).slice(5);
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function moneyWin(days) {
-  const t = { spend: 0, adInst: 0, inst: 0, gross: 0, proceeds: 0, cust: 0, charges: 0, apple: 0, rc: 0, instRc: 0, est: false };
+  const t = { spend: 0, adInst: 0, inst: 0, gross: 0, proceeds: 0, cust: 0, charges: 0, webGross: 0, webKept: 0, apple: 0, rc: 0, instRc: 0, est: false };
   for (const r of days) {
     if (r.gross == null) t.grossPending = true;
     if (r.proceeds == null) t.netPending = true;
     if (r.fx?.matched) t.fxEstimate = true;
-    t.spend += r.spend; t.adInst += r.ad_installs; t.gross += r.gross; t.proceeds += r.proceeds; t.cust += r.new_customers; t.charges += r.charges;
+    t.spend += r.spend; t.adInst += r.ad_installs; t.gross += r.gross; t.proceeds += r.proceeds; t.cust += r.new_customers + (r.web_new || 0); t.charges += r.charges + (r.web_charges || 0); t.webGross += r.web_gross || 0; t.webKept += r.web_kept || 0;
     if (r.downloads != null) t.inst += r.downloads; else { t.inst += r.rc_new; t.instRc++; }
     if (r.rev_src === 'apple') t.apple++; else t.rc++;
     if (r.rev_est) t.est = true;
@@ -932,13 +935,14 @@ function moneyWin(days) {
 }
 function shownUSD(v) {return v == null ? 'FX pending' : sgn(v)}
 function moneyGrid(id, t) {
-  const net = t.proceeds - t.spend;
+  const net = t.proceeds + t.webKept - t.spend;
   const c = (k, l, sub, cl) => `<div><div class="k ${cl || ''}">${k}</div><div class="l">${l}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
-  $(id).innerHTML = c(sgn(t.spend), 'Ad cost') + c(shownUSD(t.gross), 'Revenue', 'what customers paid') + c(shownUSD(t.proceeds), 'You keep', "after Apple's cut") +
-    c(t.netPending ? 'FX pending' : sgn(net), t.netPending ? 'Net' : net >= 0 ? 'Profit' : 'Loss', 'you keep minus ad cost', cls(net)) +
+  $(id).innerHTML = c(sgn(t.spend), 'Ad cost') + c(shownUSD(t.gross), 'Revenue through Apple', 'what customers paid') + c(shownUSD(t.proceeds), 'You keep from Apple', "after Apple's cut") +
+    c(sgn(t.webGross), 'Revenue on our page', 'what customers paid') + c(sgn(t.webKept), 'You keep from our page', 'after the card fee') +
+    c(t.netPending ? 'FX pending' : sgn(net), t.netPending ? 'Net' : net >= 0 ? 'Profit' : 'Loss', 'kept from Apple and our page, minus ad cost', cls(net)) +
     c(t.adInst ? sgn(t.spend / t.adInst) : '–', 'Per ad install', t.adInst + ' ad installs') +
     c(t.cust ? sgn(t.spend / t.cust) : '–', 'Per paying customer', t.cust + ' new paying customer' + (t.cust === 1 ? '' : 's') + (t.charges !== t.cust ? ', ' + t.charges + ' charges' : '')) +
-    c(t.inst && !t.grossPending ? sgn(t.gross / t.inst) : '–', 'Revenue per install', t.inst && !t.netPending ? 'keep ' + sgn(t.proceeds / t.inst) : '') +
+    c(t.inst && !t.grossPending ? sgn((t.gross + t.webGross) / t.inst) : '–', 'Revenue per install', t.inst && !t.netPending ? 'Apple and our page · keep ' + sgn((t.proceeds + t.webKept) / t.inst) : '') +
     c(t.cust, 'Paying customers', 'first-time buyers') + c(t.inst, 'All installs', t.instRc ? t.instRc + ' day' + (t.instRc > 1 ? 's' : '') + ' from RevenueCat' : "Apple's count");
 }
 function goalCard() {
@@ -949,13 +953,13 @@ function goalCard() {
   const md = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8));
   const c = (k, l, sub, cl) => `<div><div class="k ${cl || ''}">${k}</div><div class="l">${l}<div class="sub">${sub}</div></div></div>`;
   const m = g.d30, w = g.d7, p = g.prices, pace = w.net == null ? null : w.net / 7 * 30;
-  const parts = (x) => 'kept ' + whole(x.kept) + ', ads ' + whole(x.ads) + ' · ' + md(x.first) + ' – ' + md(x.last);
+  const parts = (x) => 'kept ' + whole(x.kept) + ' (' + two(whole(x.kept - (x.kept_web || 0)), whole(x.kept_web || 0)) + '), ads ' + whole(x.ads) + ' · ' + md(x.first) + ' – ' + md(x.last);
   $('goalgrid').innerHTML = c(whole(m.net), 'Net, last 30 days', parts(m), cls(m.net)) +
     c(m.net == null ? '–' : whole(Math.max(0, g.goal - m.net)), 'Still to go', 'to reach $10,000 a month') +
     c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
-    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid, by these new people only' +
+    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid (' + two(p.paid - (p.paid_web || 0), p.paid_web || 0) + '), by these new people only' +
       (p.returning && (p.returning.trials || p.returning.paid) ? '. People who had the app before: ' + p.returning.trials + (p.returning.trials === 1 ? ' trial' : ' trials') + ' · ' + p.returning.paid + ' paid. All trials at these prices: ' + (p.trials + p.returning.trials) : ''));
-  $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
+  $('goalnote').textContent = "Kept = after Apple's cut, or the card fee on our page (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
 }
 // 2026-12-26: the price screen test side by side, and installs / trials per ad. Counts only; never names a winner.
 // 2027-01-01 Dave: "I want this fully tracked". Side A pays through Apple, side B on our own page. Totals only.
@@ -1042,7 +1046,7 @@ function withMeta(days) {
   return days.map((r) => {
     const x = by[r.day], due = mt.all_since && r.day >= mt.all_since;
     const spend = r.spend + (x ? x.spend_usd - (x.other_app_usd || 0) : due ? NaN : 0);
-    run += r.proceeds == null ? NaN : r.proceeds - spend;
+    run += r.proceeds == null ? NaN : r.proceeds + (r.web_kept || 0) - spend;
     return { ...r, spend, ad_installs: r.ad_installs + (x ? x.installs || 0 : 0), cum_net: Number.isFinite(run) ? run : null };
   });
 }
@@ -1065,8 +1069,8 @@ function moneyCard() {
     const stale = !Number.isFinite(age) || age > 90*60000 || age < -5*60000;
     const current = complete && !stale && win.every(r=>r.proceeds != null);
     const metaSp = matching.reduce((a, x) => a + (x.spend_usd || 0) - (x.other_app_usd || 0), 0);
-    const tw = moneyWin(win), net = tw.proceeds - tw.spend - metaSp;
-    $('t_in').textContent = tw.grossPending ? 'FX pending' : sgn(tw.gross); $('t_keep').textContent = tw.netPending ? 'Payout pending' : 'you keep ' + sgn(tw.proceeds) + (tw.fxEstimate ? ' · FX est.' : '');
+    const tw = moneyWin(win), net = tw.proceeds + tw.webKept - tw.spend - metaSp;
+    $('t_in').textContent = tw.grossPending ? 'FX pending' : sgn(tw.gross + tw.webGross); $('t_keep').textContent = tw.netPending ? 'Payout pending' : two(shownUSD(tw.gross), sgn(tw.webGross)) + ' · you keep ' + two(sgn(tw.proceeds), sgn(tw.webKept)) + (tw.fxEstimate ? ' · FX est.' : '');
     $('t_pl').textContent = current ? sgn(net) : '–';
     $('t_pl').className = current ? 'k ' + cls(net) : 'k';
     $('t_pll').textContent = current ? 'After ads (est.)' : tw.netPending ? 'Awaiting USD payout' : 'Awaiting ad costs';
@@ -1079,7 +1083,8 @@ function moneyCard() {
       const lv = last.ltv;
       if (lv && lv.per_payer_kept != null) {
         $('t_ltv').textContent = money(lv.per_payer_kept);
-        $('t_ltv_sub').textContent = 'kept per paying customer, all time · ' + lv.payers + ' payers · ' + money(lv.per_payer_gross) + ' paid each'
+        const PS = (last.stores || {}).payers, per = (x) => x && x.people ? money(x.kept / x.people) : 'no payers yet';
+        $('t_ltv_sub').textContent = (PS ? two(per(PS.apple), per(PS.web)) + ' · ' : '') + 'kept per paying customer, all time · ' + lv.payers + ' payers · ' + money(lv.per_payer_gross) + ' paid each'
           + (lv.weekly_payments_each != null ? ' · ' + lv.weekly_payments_each + ' weekly payments each' : '')
           + (lv.old_payers ? ' · ' + lv.old_payers + ' who first paid 4+ weeks ago: ' + money(lv.old_per_payer_kept) : '');
       }
@@ -1179,10 +1184,10 @@ function moneyCard() {
     } else if (last.meta_error) { $('t_meta_sub').textContent = 'Meta numbers not loaded'; }
   } catch (e) {}
   const rows = cost.slice().reverse();
-  $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${shownUSD(r.gross)}</td><td class="n">${shownUSD(r.proceeds)}</td><td class="n ${cls(r.proceeds - r.spend)}">${r.proceeds == null ? "–" : sgn(r.proceeds - r.spend)}</td><td class="n ${cls(r.cum_net)}">${shownUSD(r.cum_net)}</td></tr>`).join('');
+  $('mdays').tBodies[0].innerHTML = rows.map((r) => `<tr><td>${dd(r.day)}${r.rev_src === 'apple' ? '' : '<div class="sub">RC</div>'}</td><td class="n">${sgn(r.spend)}</td><td class="n">${shownUSD(r.gross)}</td><td class="n">${shownUSD(r.proceeds)}</td><td class="n">${r.web_charges ? sgn(r.web_kept) + '<div class="sub">of ' + sgn(r.web_gross) + '</div>' : '$0.00'}</td><td class="n ${cls(r.proceeds + (r.web_kept || 0) - r.spend)}">${r.proceeds == null ? "–" : sgn(r.proceeds + (r.web_kept || 0) - r.spend)}</td><td class="n ${cls(r.cum_net)}">${shownUSD(r.cum_net)}</td></tr>`).join('');
   const all = moneyWin(cost);
-  $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${shownUSD(all.gross)}</td><td class="n">${shownUSD(all.proceeds)}</td><td class="n ${cls(all.proceeds - all.spend)}">${all.proceeds == null ? "–" : sgn(all.proceeds - all.spend)}</td><td class="n"></td></tr>`;
-  $('mnote').textContent = 'Revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, two hours behind Central; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost = Apple Ads plus Meta. Ad installs = the installs each of them counted.';
+  $('mdays').tFoot.innerHTML = `<tr><td>Total</td><td class="n">${sgn(all.spend)}</td><td class="n">${shownUSD(all.gross)}</td><td class="n">${shownUSD(all.proceeds)}</td><td class="n">${sgn(all.webKept)}</td><td class="n ${cls(all.proceeds + all.webKept - all.spend)}">${all.proceeds == null ? "–" : sgn(all.proceeds + all.webKept - all.spend)}</td><td class="n"></td></tr>`;
+  $('mnote').textContent = 'Apple and our own page are counted apart; Net and the running line add both. Our page\'s money comes from RevenueCat, after the card fee. Apple\'s revenue and "You keep" come from Apple\'s sales report for the days Apple has published (' + all.apple + ' of ' + days.length + ' days). Days marked RC are not published by Apple yet, so they come from RevenueCat (' + (all.est ? 'its figure for what you keep is partly estimated at 85%' : 'its own figure for what you keep') + '). Apple\'s days are Pacific time, two hours behind Central; the same date is used. Paying customers = first-time buyers (renewals are charges, not new customers). Revenue per install = revenue divided by all installs (Apple\'s new-download count where published, else people RevenueCat saw open the app). Ad cost = Apple Ads plus Meta. Ad installs = the installs each of them counted.';
   if (days.some(r=>r.fx)) $('mnote').textContent += ' Foreign amounts use estimated RevenueCat USD when the date, products and counts match. FX pending means a USD total is unavailable.';
   if (typeof Chart === 'undefined') return;
   if (cumChart) cumChart.destroy();
@@ -1340,7 +1345,7 @@ function funnelCard() {
   }).join('') + '</tr>').join('');
   const back = last.goal?.prices?.returning?.trials;
   $('funback').textContent = back ? back + ' more trial' + (back === 1 ? '' : 's') + ' at $29.99 / $99.99 since Dec 24 came from people who first opened the app at the old prices, so they are not in the $29.99 / $99.99 column.' : '';
-  $('funnote').textContent = 'Counted by when someone first opened the app: before or after Dec 24, 6:43 AM Central, when the prices changed. Someone who first came at the old prices and started at $29.99 later stays in the old column. Each % is the share of the step it comes from; ↳ rows split the row above them. Reached the last setup screen = got to "Your plan is ready", as recorded by the app. The next button opens the price screen, so anyone lost between the two left on that screen. Free days over = the trial has ended or been paid; a payment Apple has booked but not taken yet stays in "Still in free days". People charged = money actually taken.';
+  $('funnote').textContent = 'Counted by when someone first opened the app: before or after Dec 24, 6:43 AM Central, when the prices changed. Someone who first came at the old prices and started at $29.99 later stays in the old column. Each % is the share of the step it comes from; ↳ rows split the row above them. Reached the last setup screen = got to "Your plan is ready", as recorded by the app. The next button opens the price screen, so anyone lost between the two left on that screen. Free days over = the trial has ended or been paid; a payment Apple has booked but not taken yet stays in "Still in free days". People charged = money actually taken, through Apple or on our page.';
 }
 
 function payersCard() {
@@ -1366,7 +1371,7 @@ function payersCard() {
   const rows = P.rows || [];
   $('py_active').textContent = P.weekly_active ?? '–';
   if ($('t_asub')) $('t_asub').textContent = P.weekly_active ?? '–';
-  { const W = P.weekly_by_week; if (W && $('t_asub_sub')) { $('t_asub').textContent = (P.weekly_active ?? '–') + '/' + W['2'] + '/' + W['3+']; $('t_asub_sub').textContent = 'total / 2nd week / 3rd week+'; } }  // 2026-12-11 David: X/X/X  // 2026-12-11 David: active subs on the Today card
+  { const W = P.weekly_by_week; if (W && $('t_asub_sub')) { $('t_asub').textContent = (P.weekly_active ?? '–') + '/' + W['2'] + '/' + W['3+']; $('t_asub_sub').textContent = 'total / 2nd week / 3rd week+ · ' + two(P.weekly_active - (P.weekly_active_web || 0), P.weekly_active_web || 0); } }  // 2026-12-11 David: X/X/X  // 2026-12-11 David: active subs on the Today card
   { // 2027-01-01 (Dave: "sure"): the same people split by weekly price (rc_payers.weekly_by_price); hidden unless it adds up to the total
     const B = P.weekly_by_price || [], el = $('t_asub_price');
     el.hidden = !B.length || B.reduce((t, b) => t + b.people, 0) !== P.weekly_active;
@@ -1374,7 +1379,8 @@ function payersCard() {
   }
   $('py_cancel').textContent = P.weekly_cancelled ?? '–';
   $('py_total').textContent = money(P.total_paid);
-  $('py_sub').textContent = rows.length ? `${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
+  $('py_sub').textContent = rows.length ? `${two(money(P.total_paid - (P.total_paid_web || 0)), money(P.total_paid_web || 0))} · ${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
+  const paidBy = (r) => r.store === 'web' ? 'paid on our page' : r.store === 'both' ? 'paid Apple ' + money(r.paid_usd - r.paid_web) + ' and our page ' + money(r.paid_web) : r.store === 'apple' ? 'paid through Apple' : 'store not known';
   const plan = (r) => r.plan_kind === 'pass' ? 'One-time pass' : r.plan_kind === 'weekly' ? 'Weekly' : esc(r.plan_kind || '?');
   const state = (r) => r.plan_kind === 'pass' ? '<span class="chip charged">owned</span>'
     : r.renewed_for ? '<span class="chip charged">already renewed</span>'
@@ -1382,8 +1388,8 @@ function payersCard() {
     : r.plan_state === 'cancelled' ? '<span class="chip ended">renewal off</span>'
     : `<span class="chip ended">${esc(r.plan_state === 'expired' ? 'ended' : r.plan_state || 'ended')}</span>`;
   const next = (r) => r.plan_kind === 'pass' ? '–' : r.renewed_for ? 'Next period starts ' + esc(r.renewed_for) : r.plan_state === 'active' && r.renews_at ? `bills ${esc(r.renews_at)}` : r.ends_at ? `access ends ${esc(r.ends_at)}` : '–';
-  $('pyt').tBodies[0].innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(String(r.purchased_at || r.started_at || '').replace(/ *\(counted.*$/, ''))}</td><td>#${esc(r.user)}<div class="sub">${esc(lo(r.source))}${r.state ? ' · ' + esc(r.state) : ''}${r.purchase_app_version ? ' · ' + esc(r.purchase_app_version) : ''}</div></td><td>${plan(r)} ${state(r)}<div class="sub">${esc((r.product || '').replace(/^premium_/, ''))} · since ${esc(r.started_at || r.purchased_at || '')}</div></td><td class="n">${money(r.paid_usd)}${r.refunded_buys ? '<div class="sub down">refunded</div>' : ''}</td><td>${next(r)}</td></tr>`).join('') : '<tr><td colspan="5">Nobody has paid yet</td></tr>';
-  $('pynote').textContent = 'Newest purchase first. The weekly total includes everyone in a paid period, including people who turned renewal off. A renewal extends coverage without adding another person. An early renewal counts toward money when its new period starts. "Renewal off" = the person turned off renewal: they keep access to the end date and are not charged again. "Ended" = the plan ran out and was not renewed. "Paid so far" is the gross amount RevenueCat has seen from that customer, before the Apple cut; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
+  $('pyt').tBodies[0].innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(String(r.purchased_at || r.started_at || '').replace(/ *\(counted.*$/, ''))}</td><td>#${esc(r.user)}<div class="sub">${esc(lo(r.source))}${r.state ? ' · ' + esc(r.state) : ''}${r.purchase_app_version ? ' · ' + esc(r.purchase_app_version) : ''}</div></td><td>${plan(r)} ${state(r)}<div class="sub">${esc((r.product || '').replace(/^premium_/, ''))} · since ${esc(r.started_at || r.purchased_at || '')}</div><div class="sub"><b>${esc(paidBy(r))}</b></div></td><td class="n">${money(r.paid_usd)}${r.refunded_buys ? '<div class="sub down">refunded</div>' : ''}</td><td>${next(r)}</td></tr>`).join('') : '<tr><td colspan="5">Nobody has paid yet</td></tr>';
+  $('pynote').textContent = 'Newest purchase first. The weekly total includes everyone in a paid period, including people who turned renewal off. A renewal extends coverage without adding another person. An early renewal counts toward money when its new period starts. "Renewal off" = the person turned off renewal: they keep access to the end date and are not charged again. "Ended" = the plan ran out and was not renewed. "Paid so far" is the gross amount RevenueCat has seen from that customer, before Apple\'s cut or the card fee; it grows with each renewal. Free trials that never charged are not here. Times are Nashville time.';
 }
 
 function convertedCard() {
@@ -1530,6 +1536,7 @@ function billsCard() {
   const week = (r) => { if (r.payments == null || r.period !== 'week') return ''; const n = r.payments + 1, t = n % 100;
     return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') + ' week'; };
   $('bsum').innerHTML = b.expected_count ? `Expected: <b>${money(b.expected_gross)}</b> from ${b.expected_count} charge${b.expected_count > 1 ? 's' : ''} set to renew (you keep about ${money(b.expected_net)}).` : 'No charges are set to go through in the next 7 days.';
+  { const W = (last.stores || {}).web_due_7d; $('bsum').innerHTML += ' <span class="sub">This is Apple only. Our page: ' + (W && W.n ? 'about ' + money(W.usd) + ' from ' + W.n + ' renewal' + (W.n > 1 ? 's' : '') + ' due.' : 'no renewals due.') + '</span>'; }
   $('bup').tBodies[0].innerHTML = up.length ? up.map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.kind)}${week(r) ? ' · <b>' + week(r) + '</b>' : ''}<div class="sub">#${esc(r.user)} · ${esc(r.product)}</div></td><td class="n">${r.amount ? money(r.amount) : '–'}${r.period ? '<div class="sub">per ' + esc(r.period) + '</div>' : ''}</td><td class="${r.will_charge || r.renewed ? 'up' : 'down'}">${esc(rw(r.state))}</td></tr>`).join('') : '<tr><td>None in the next 7 days</td></tr>';
   const h = b.history || [], t = b.tally || {};
   const verified = b.history_basis === 'receipts';
@@ -1613,7 +1620,7 @@ function trendsCard() {
   const cA = css('--accent'), cG = css('--good'), cO = '#f59e0b', cP = '#db2777';
   trendChart('tr_inst', t, [[t.installs[0], cA], [t.installs[1], cG]], (v) => String(Math.round(v * 10) / 10));
   trendChart('tr_cpi', t, [[t.cpi[0], cP]], (v) => sgn(v));
-  trendChart('tr_conv', t, [[t.conv[0], cA], [t.conv[1], cO]], (v) => String(Math.round(v * 10) / 10));
+  trendChart('tr_conv', t, [[t.conv[0], cA], [t.conv[1], cO], ...(t.conv[2] ? [[t.conv[2], cP]] : [])], (v) => String(Math.round(v * 10) / 10));
   const gr = (lines) => lines.map((l) => `<div><span class="chip ${l.grade === 'too early' ? 'early' : l.grade}">${esc(l.grade)}</span>${esc(lo(l.name))}: ${esc(l.why)}</div>`).join('');
   $('gr_inst').innerHTML = gr(t.installs); $('gr_cpi').innerHTML = gr(t.cpi); $('gr_conv').innerHTML = gr(t.conv);
   $('mklist').innerHTML = inRange.map((m) => `<div class="mk"><b>${m.n}</b>${dd(m.date)}${m.time ? ' ' + esc(m.time) : m.time_ak ? ' ' + esc(m.time_ak) : ''} · ${esc(m.label)}<span class="sub"> ${esc(m.detail || '')}</span></div>`).join('') || '<p class="note">No changes logged in this period.</p>';
@@ -1666,7 +1673,7 @@ function tagsFor(p) {
 }
 function planLine(p) {
   if (!p.plan_state) return '';
-  const paid = p.paid_usd ? ' · paid $' + esc(p.paid_usd) : '', bought = p.purchased_at ? 'Bought ' + esc(p.purchased_at) : '';
+  const paid = p.paid_usd ? ' · paid $' + esc(p.paid_usd) + (p.store === 'web' ? ' on our page' : p.store === 'both' ? ' (Apple and our page)' : p.store ? ' through Apple' : '') : '', bought = p.purchased_at ? 'Bought ' + esc(p.purchased_at) : '';
   const started = p.purchased_at && p.started_at && p.started_at.replace(/^(\w+ \d+).*$/, '$1') !== p.purchased_at.replace(/^(\w+ \d+).*$/, '$1') ? ' (started ' + esc(p.started_at) + ')' : '';
   const kind = p.plan_kind === 'pass' ? 'one-time pass' : p.plan_kind + ' subscription';
   let c = 'sub', txt;
@@ -1723,7 +1730,7 @@ function people() {
   if (!t) { $('rc').textContent = 'Not connected yet.'; return; }
   $('ulabel').textContent = 'Users (' + (range === 'day' ? 'today' : 'last 7 days') + ')';
   const IS = instSplit();  // 2026-11-20: Apple's counts, not RevenueCat's ad link
-  const cells = [['New users', t.new_users], ['Apple Ads<div class="sub">Apple Ads count</div>', IS ? IS.ads : '–'], ['Other sources<div class="sub">Apple\'s counts</div>', IS ? IS.org : '–'], ['Active', t.active_users], ['Trials started', t.trials], ['Purchases', t.purchases], ['Questions answered', t.questions_answered], ['Users answering', t.users_answering], ['Revenue', money(t.revenue)]];
+  const cells = [['New users', t.new_users], ['Apple Ads<div class="sub">Apple Ads count</div>', IS ? IS.ads : '–'], ['Other sources<div class="sub">Apple\'s counts</div>', IS ? IS.org : '–'], ['Active', t.active_users], ['Trials started', t.trials], ['Purchases', t.purchases], ['Questions answered', t.questions_answered], ['Users answering', t.users_answering], ['Revenue' + ((last.stores || {})[range] ? '<div class="sub">' + two(money(last.stores[range].apple.usd), money(last.stores[range].web.usd)) + '</div>' : ''), money(t.revenue)]];
   $('ugrid').innerHTML = cells.map(([l, v]) => `<div><div class="k">${esc(v)}</div><div class="l">${l}</div></div>`).join('');
   $('left').tBodies[0].innerHTML = (t.where_non_trial_users_left || []).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td></tr>`).join('') || '<tr><td>None</td></tr>';
   const list = (d.rc_people || []).filter((p) => filt === 'all' || (filt === 'trial' ? p.status !== 'no trial' : p.source === filt));
@@ -1997,7 +2004,7 @@ function creativeReport(data) {
       }).join('');
     }
     if(!a){box.innerHTML=html+'<p class="sline">Campaign totals come directly from Meta. Late credits can change prior results.</p>';return}
-    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · All App Store sources</b><br>'+count(a.trials,'trial')+' started · '+count(a.sales,'new sale')+' · '+count(a.renewals,'renewal')+'<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
+    box.innerHTML=html+'<div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px"><b>RevenueCat · App Store only, our page not included</b><br>'+count(a.trials,'trial')+' started · '+count(a.sales,'new sale')+' · '+count(a.renewals,'renewal')+'<br>'+usd(a.gross)+' gross · '+usd(a.proceeds)+(a.estimated?' estimated':'')+' proceeds</div>'+
       '<p class="sline">RevenueCat through '+stamp(data.pulled)+' CT. Days start at midnight Central, like the rest of the tracker. Meta credits can arrive later. Counts overlap and cannot identify which people paid or canceled.</p>';
   };
   menu.onchange();
@@ -2090,7 +2097,7 @@ async function load() {
       el.innerHTML = D.length ? '<span style="color:var(--mute);font-weight:500" title="Spanish first opens excluding Apple Ads. Estimated proceeds so far by install day, including untagged users. No web spend.">App · estimated return per $1 </span>' + D.map(x => {
         const r = x.app_spend > 0 ? x.kept / x.app_spend : null;
         const early = !(x.kept > 0) && Date.now() - Date.parse(x.day + 'T12:00:00Z') < 4 * 864e5; // the 3-day trials from that day are not billed yet
-        const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials and ' + x.paid + ' paid by those new people';
+        const title = x.day + ' CT · ' + (r == null ? 'App spend unavailable' : money(x.kept) + ' kept (' + two(money(x.kept - (x.kept_web || 0)), money(x.kept_web || 0)) + ') on ' + money(x.app_spend) + ' app ads') + ' · ' + x.installs + ' first opens · ' + x.trials + ' trials and ' + x.paid + ' paid by those new people';
         return '<span title="' + title + '" style="display:inline-block;margin-right:9px;white-space:nowrap"><span style="color:var(--mute);font-weight:500">' + Number(x.day.slice(5, 7)) + '/' + Number(x.day.slice(8)) + '</span> <span class="' + (r == null || early ? '' : r >= 1 ? 'up' : 'down') + '">' + (r == null ? '–' : early ? 'too early' : money(r)) + '</span></span>';
       }).join(' ') : '';
     } catch (e) {}
