@@ -224,15 +224,20 @@ body.fcmode #goals{display:none}
 <div class="grid" id="goalgrid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
 <p class="sline" id="goalnote"></p>
 </section>
-<!-- 2026-12-26 owner: "show the a/b test and also which ad people are coming from install and trial wise as a new tile" (data.json key "split_ads", tracker_split_ads.py) -->
-<section class="card" id="abadcard" data-title="Price screen test and ads" hidden>
-<h2>Price screen test and ads</h2>
-<div id="abadbody"></div>
+<!-- 2027-01-01 Dave: "Update the trackers sections with the current relevant data": what is running right now, built from the same live reads -->
+<section class="card" id="nowcard" data-title="Running now" hidden>
+<h2>Running now</h2>
+<div id="nowbody"></div>
 </section>
 <!-- 2027-01-01 Dave: "I want this fully tracked" (data.json key "pay_test", tracker_pay_test.py). Says "not started" until the test is on. -->
 <section class="card" id="paytestcard" data-title="Apple pay or our page" hidden>
 <h2>Test: pay through Apple or on our page</h2>
 <div id="paytestbody"></div>
+</section>
+<!-- 2026-12-26 owner: "show the a/b test and also which ad people are coming from install and trial wise as a new tile" (data.json key "split_ads", tracker_split_ads.py) -->
+<section class="card" id="abadcard" data-title="Ads and the earlier headline test" hidden>
+<h2>Ads, and the earlier headline test</h2>
+<div id="abadbody"></div>
 </section>
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
@@ -242,8 +247,8 @@ body.fcmode #goals{display:none}
 <div><div class="k" id="t_lang">–</div><div class="l">Spanish / English<div class="sub" id="t_lang_sub">new users by app language</div></div></div>
 <div><div class="k" id="t_imp">–</div><div class="l">Ad views<div class="sub" id="t_imp_sub">Meta ads</div></div></div>
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple" style="display:none"></div><div class="sub">new users</div></div></div>
-<div><div class="k" id="trials">–</div><div class="l">Trials started<div class="sub">everyone, by the day the trial began · RevenueCat</div></div></div>
-<div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
+<div><div class="k" id="trials">–</div><div class="l">Trials started<div class="sub">new customers get no free trial since Jan 1, 2:45 PM; these are people who came before · RevenueCat</div></div></div>
+<div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">still in their free days, from before the change</div></div></div>
 <div><div class="k" id="t_asub">–</div><div class="l">Paying weekly subs<div class="sub" id="t_asub_sub">renewing or already renewed</div><div class="sub" id="t_asub_price" hidden></div><div class="sub">all have paid · free trials not counted</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
@@ -307,6 +312,7 @@ body.fcmode #goals{display:none}
 
 <section class="card" id="cancels">
 <h2>Trial cancellations</h2>
+<p class="sline">New customers get no free trial since Jan 1, 2:45 PM, so this only covers people who came before.</p>
 <p class="cap">How many trial users turned off auto-renew, and how soon.</p>
 <p id="cxsum" style="margin:0 0 8px;font-size:15px"></p>
 <table id="cxb"><thead><tr><th>Turned auto-renew off</th><th class="n">Trials</th></tr></thead><tbody></tbody></table>
@@ -316,7 +322,7 @@ body.fcmode #goals{display:none}
 
 <section class="card" id="payfail">
 <h2>Refunds and failed charges (Apple only)</h2>
-<p class="cap">Refunds and failed cards on our own page are on the test tile at the top.</p>
+<p class="sline">Refunds and failed cards on our own page are on the test tile at the top.</p>
 <p class="cap">Current billing issues and payments recovered after a failed charge.</p>
 <div class="grid" id="pfgrid"></div>
 <p class="note" id="pfmatch"></p>
@@ -378,8 +384,8 @@ body.fcmode #goals{display:none}
 <details class="nt"><summary><span>New installs in the period; per-person detail is in Each person.</span> <span class="mo"></span></summary><p class="note" id="insnote"></p></details>
 </section>
 
-<section class="card" id="leftcard" data-title="Where people without a trial left">
-<h2>Where people without a trial left</h2>
+<section class="card" id="leftcard" data-title="Where people who didn't buy left">
+<h2>Where people who didn't buy or start a trial left</h2>
 <p class="cap">The last screen seen by people who never started a trial.</p>
 <table id="left"><tbody></tbody></table>
 </section>
@@ -444,7 +450,8 @@ body.fcmode #goals{display:none}
 
 <div class="grp" id="g-ads">
 <h2 class="gh">Ads &amp; store</h2>
-<p class="gcap">Apple Ads spend and results, and where the app ranks.</p>
+<p class="gcap">What the ads cost and bring, and where the app ranks.</p>
+<p class="gcap" id="aanote" hidden></p>
 <div class="gbody">
 <!-- 2026-12-23 (David: "can you track spend to dl?", "Add it"): Meta app-ad spend against Apple's download counts (spend_dl in data.json) -->
 <section class="card" id="spenddl" data-title="Ad spend to downloads">
@@ -479,16 +486,21 @@ body.fcmode #goals{display:none}
 <details class="nt"><summary><span>Every Apple Ads campaign; paused ones with no activity are hidden.</span> <span class="mo"></span></summary><p class="note">Every campaign in the Apple Ads account is counted in the numbers above; this splits them by campaign and placement. Follows the Today / This week switch. Paused campaigns with no activity in the period are hidden.</p></details>
 </section>
 
-<section class="card">
-<h2>Today, through the day</h2>
+<section class="card" id="aahours">
+<h2>Apple Ads today, through the day</h2>
 <p class="cap">Taps and installs by hour today, in Nashville time.</p>
 <svg id="chart" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Taps and installs through today"></svg>
 <div class="upd" id="chartaxis" style="display:flex;justify-content:space-between;font-size:11px"></div>
 <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>Taps</span><span><span class="dot" style="background:var(--good)"></span>Installs</span></div>
 </section>
 
-<section class="card">
-<h2>Last 7 days of ads</h2>
+<section class="card" id="metadays" data-title="Meta ads, last 7 days">
+<h2>Meta ads, last 7 days</h2>
+<table><thead><tr><th>Day</th><th class="n">Views</th><th class="n">Clicks</th><th class="n">Installs</th><th class="n">Spent</th></tr></thead><tbody id="mdaysads"></tbody></table>
+</section>
+
+<section class="card" id="aadays">
+<h2>Apple Ads, last 7 days</h2>
 <p class="cap">Apple Ads results per day (Alaska days, matching Apple Ads).</p>
 <table id="days"><thead><tr><th>Day</th><th class="n">Impr.</th><th class="n">Taps</th><th class="n">Installs</th><th class="n">Spent</th></tr></thead><tbody></tbody></table>
 </section>
@@ -957,7 +969,8 @@ function goalCard() {
   $('goalgrid').innerHTML = c(whole(m.net), 'Net, last 30 days', parts(m), cls(m.net)) +
     c(m.net == null ? '–' : whole(Math.max(0, g.goal - m.net)), 'Still to go', 'to reach $10,000 a month') +
     c(whole(pace), 'Pace now, a month', 'from the last 7 days: ' + parts(w), cls(pace)) +
-    c(p.people + ' of ' + p.read_at, 'New people on $29.99 / $99.99', 'since ' + p.since + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid (' + two(p.paid - (p.paid_web || 0), p.paid_web || 0) + '), by these new people only' +
+    (g.no_trial ? c(g.no_trial.people, 'New people, no free trial', 'since ' + ct(g.no_trial.since_ms) + ' · ' + g.no_trial.tapped + ' tapped buy · ' + g.no_trial.paid + ' paid (' + two(g.no_trial.paid - g.no_trial.paid_web, g.no_trial.paid_web) + ')') : '') +
+    c(p.people, 'New people with the 3-day trial', '$29.99 / $99.99, ' + p.since + (g.no_trial ? ' to ' + ct(g.no_trial.since_ms) : ' on') + ' · ' + p.tapped + ' tapped buy · ' + p.trials + (p.trials === 1 ? ' trial' : ' trials') + ' · ' + p.paid + ' paid (' + two(p.paid - (p.paid_web || 0), p.paid_web || 0) + '), by these new people only' +
       (p.returning && (p.returning.trials || p.returning.paid) ? '. People who had the app before: ' + p.returning.trials + (p.returning.trials === 1 ? ' trial' : ' trials') + ' · ' + p.returning.paid + ' paid. All trials at these prices: ' + (p.trials + p.returning.trials) : ''));
   $('goalnote').textContent = "Kept = after Apple's cut, or the card fee on our page (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
 }
@@ -973,8 +986,8 @@ function payTestCard() {
   const only = (name, k, side, sub) => row(name, sub, on ? (side === 'b' ? ['', x.b[k]] : [x.a[k], '']) : (side === 'b' ? ['', '–'] : ['–', '']));
   const m = (name, k, sub) => row(name, sub, z(k).map((v) => on ? (v == null ? '–' : money(v)) : v));
   let h = on
-    ? `<p class="cap">${x.status === 'running' ? '' : '<b>' + esc(x.status) + '.</b> '}Since ${clock(Date.parse(x.started))} · read ${clock(Date.parse(x.read_at))}${Date.now() - Date.parse(x.read_at) > 3600000 ? ' <span class="down">(old, newer read failed)</span>' : ''}</p>`
-    : '<p class="cap"><b>Not started.</b> Nothing is being counted yet.</p>';
+    ? `<p class="sline">${x.status === 'running' ? 'Running. ' : ''}${x.status === 'running' ? '' : '<b>' + esc(x.status) + '.</b> '}Since ${clock(Date.parse(x.started))} · read ${clock(Date.parse(x.read_at))}${Date.now() - Date.parse(x.read_at) > 3600000 ? ' <span class="down">(old, newer read failed)</span>' : ''}</p>`
+    : '<p class="sline"><b>Not started.</b> Nothing is being counted yet.</p>';
   if ((x.warn || []).length) h += `<p class="down" id="pt_warn"><b>Warning: payments on our page seem to be failing.</b> Last 24 hours: ${x.warn.map(esc).join('; ')}. Our page needs fixing.</p>`;
   h += '<table id="pt_main"><thead><tr><th></th><th class="n">A: Apple</th><th class="n">B: our page</th></tr></thead><tbody>' + [
     n('People', 'people'), n('Saw the price screen', 'saw'), n('Tapped to pay', 'tapped'),
@@ -998,6 +1011,37 @@ function payTestCard() {
   h += '<details><summary class="nt1">Where each number comes from</summary>' + x.sources.map(([k, v]) => `<p class="nt1"><b>${esc(k)}:</b> ${esc(v)}.</p>`).join('') + '</details>';
   $('paytestbody').innerHTML = h;
 }
+// 2027-01-01 Dave: "Update the trackers sections with the current relevant data"
+const ct = (t) => new Date(t).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+function nowCard() {
+  const box = $('nowcard'), t = last.pay_test || {}, x = last.split_ads || {}, a = x.ads || {}, g = (last.goal || {}).no_trial;
+  box.hidden = !t.a && !(a.on || []).length;
+  if (box.hidden) return;
+  const line = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`, out = [];
+  if (t.a) out.push(line('Test', `Pay through Apple (A) or on our own page (B), since ${ct(t.started)}. So far ${t.a.people} people on A and ${t.b.people} on B, ${t.a.paid + t.b.paid} paid.`));
+  if (g) out.push(line('Offer', 'New US customers on app 2.3 and up: $99.99 once, or $29.99 a week. No free trial. People who came before keep the screen they had.'));
+  out.push(line((a.on || []).length === 1 ? 'Ad on' : 'Ads on', (a.on || []).map((r) => `<b>${esc(r.name)}</b>${r.budget ? ', ' + money(r.budget) + ' a day set at Meta now' : ''}: ${money(r.today.spend)} spent today, ${r.today.installs} installs, ${r.today.buys || 0} buys by Meta's count`).join('<br>') || 'None'));
+  const off = (a.past || []).filter((r) => r.off_at).map((r) => `${esc(r.name)} off since ${ct(r.off_at)}`);
+  if (x.split && x.split.status !== 'running') off.push('headline test ' + esc(x.split.status) + (x.split.paused_at ? ' since ' + ct(x.split.paused_at) : ''));
+  if (appleAdsOff()) off.push('Apple Ads, last spend ' + appleAdsOff());
+  if (off.length) out.push(line('Not running', off.join('<br>')));
+  $('nowbody').innerHTML = '<table><tbody>' + out.join('') + '</tbody></table>';
+}
+// Apple Ads have not run since Dec 10: their sections step aside until they spend again. The data stays in the feed.
+function appleAdsOff() {
+  const m = (last.money || {}).days || [], used = m.filter((r) => r.spend > 0), l = used.length ? used[used.length - 1].day : null;
+  return l && m.length && Date.parse(m[m.length - 1].day) - Date.parse(l) > 14 * 864e5 ? new Date(l + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+}
+function appleAdsSections() {
+  const off = appleAdsOff();
+  for (const id of ['splitcard', 'campcard', 'aahours', 'aadays', 'terms']) { const e = $(id); if (e) e.hidden = !!off && !window.showAppleAds; }
+  const n = $('aanote'); n.hidden = !off;
+  n.innerHTML = off ? `Apple Ads have been off since ${off}. <a href="#" onclick="window.showAppleAds=!window.showAppleAds;appleAdsSections();return false">${window.showAppleAds ? 'Hide' : 'Show'} the old Apple Ads sections</a>` : '';
+}
+function metaDaysCard() {
+  const D = ((last.meta || {}).days || []).slice(-7).reverse(), by = (last.split_ads || {}).ads || {};
+  $('mdaysads').innerHTML = D.map((r) => `<tr><td>${dd(r.day)}</td><td class="n">${r.impressions ?? '–'}</td><td class="n">${r.link_clicks ?? '–'}</td><td class="n">${r.installs ?? '–'}</td><td class="n">${money((r.spend_usd || 0) - (r.other_app_usd || 0))}</td></tr>`).join('') || '<tr><td colspan="5">No data yet</td></tr>';
+}
 function splitAdsCard() {
   const x = last.split_ads, box = $('abadcard');
   box.hidden = !x || !(x.split || x.ads);
@@ -1010,34 +1054,37 @@ function splitAdsCard() {
   const s = x.split;
   if (s) {
     const two = (k, f) => [s.a, s.b].map((v) => f ? f(v[k]) : v[k]);
-    h += '<h3 class="subh">Price screen test' + (s.status === 'running' ? '' : ' (' + esc(s.status) + ')') + '</h3>' +
+    h += '<h3 class="subh">' + (s.status === 'running' ? 'Price screen test' : 'Earlier headline test, ' + esc(s.status) + (s.paused_at ? ' since ' + ct(s.paused_at) : '')) + '</h3>' + (s.status === 'running' ? '' : '<p class="nt1">Nobody new joins. People already in it keep the screen and the 3-day trial they had, so trials and payments can still come in. No winner was called.</p>') +
       table('sp_ab', '<tr><th></th><th class="n">A: old headline<div class="sub">Pass on the first try</div></th><th class="n">B: new headline<div class="sub">Make this the time you pass</div></th></tr>', [
         row('People in the test', two('people')), row('Saw the price screen', two('saw')), row('Trials started<div class="sub">by people in the test</div>', two('trials')),
         row('Paid', two('paid')), row('Money kept', two('kept', money))]) +
-      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People leaves out our own test phones. Same prices on both. No winner can be called before about 355 people a side, and that only shows if one side doubles trials. Trials by people RevenueCat did not put in the test are not here; the last table has everyone.</p>`;
+      `<p class="nt1">Since Dec 26, 12:01 AM · RevenueCat, read ${at(s.read_at)}. People leaves out our own test phones. Same prices on both, both with a 3-day trial.</p>`;
   }
   const head = (b) => `<tr><th></th><th class="n" colspan="2">Today</th><th class="n" colspan="${b[1]}">${b[0]}</th></tr>`;
+  let adsPart = '';
   const a = x.ads;
   if (a) {
-    const it = (t) => [t.installs, t.trials], rows = a.on.map((r) => row(esc(r.name) + `<div class="sub">on since ${md(r.since)}</div>`, [...it(r.today), ...it(r.all), money(r.all.spend)]));
-    if (a.off.today.installs || a.off.today.trials) rows.push(row('Ads now off<div class="sub">late counts</div>', [...it(a.off.today), '', '', '']));
+    const it = (t) => [t.installs, (t.trials || 0) + ' / ' + (t.buys || 0)], rows = a.on.map((r) => row(esc(r.name) + `<div class="sub">on since ${md(r.since)}</div>`, [...it(r.today), ...it(r.all), money(r.all.spend)]));
+    if (a.off.today.installs || a.off.today.trials) rows.push(row('Ads now off, together<div class="sub">before they went off, and late counts</div>', [...it(a.off.today), '', '', '']));
     if (!rows.length) rows.push('<tr><td colspan="6">No ad is on</td></tr>');
-    h += '<h3 class="subh">Which ad they came from, as Meta counts it</h3>' +
-      table('sp_ads', head(['Since the ad went on', 3]) + '<tr><th>Ad</th><th class="n">Installs</th><th class="n">Trials<div class="sub">by Meta</div></th><th class="n">Installs</th><th class="n">Trials<div class="sub">by Meta</div></th><th class="n">Spent</th></tr>', rows) +
-      `<p class="nt1">Today is ${md(a.day)}, Central time · Meta, read ${at(a.read_at)}. Meta counted these, not RevenueCat: only trials it can tie to an ad, so they can differ from Trials started.</p>`;
+    if ((a.past || []).length) rows.push(...a.past.map((r) => row(esc(r.name) + `<div class="sub">off${r.off_at ? ' since ' + ct(r.off_at) : ''}; numbers since Dec 26</div>`, ['', '', r.installs, (r.trials || 0) + ' / ' + (r.buys || 0), money(r.spend)])));
+    adsPart += '<h3 class="subh">Which ad they came from, as Meta counts it</h3>' +
+      table('sp_ads', head(['Since the ad went on', 3]) + '<tr><th>Ad</th><th class="n">Installs</th><th class="n">Trials / buys<div class="sub">by Meta</div></th><th class="n">Installs</th><th class="n">Trials / buys<div class="sub">by Meta</div></th><th class="n">Spent</th></tr>', rows) +
+      `<p class="nt1">Today is ${md(a.day)}, Central time · Meta, read ${at(a.read_at)}. Meta counted these, not RevenueCat: only trials and buys it can tie to an ad. Buys include weekly payments. Ad 4.9 offers no free trial, so judge it on buys.</p>`;
   }
   const p = x.app;
   if (p) {
     const names = [...new Set([...p.today.tied, ...p.since_test.tied].map((r) => r.name))].sort();
-    const of = (w, n) => { const r = p[w].tied.find((q) => q.name === n); return r ? [r.people, r.trials] : [0, 0]; };
-    h += '<h3 class="subh">Which ad they came from, as the app sees it</h3>' +
-      table('sp_app', head(['Since ' + md(p.since), 2]) + '<tr><th>Ad</th><th class="n">New people</th><th class="n">Trials</th><th class="n">New people</th><th class="n">Trials</th></tr>', [
+    const pd = (w, n) => (p[w].paid || {})[n] || 0;
+    const of = (w, n) => { const r = p[w].tied.find((q) => q.name === n); return r ? [r.people, r.trials + ' / ' + pd(w, n)] : [0, '0 / 0']; };
+    adsPart += '<h3 class="subh">Which ad they came from, as the app sees it</h3>' +
+      table('sp_app', head(['Since ' + md(p.since), 2]) + '<tr><th>Ad</th><th class="n">New people</th><th class="n">Trials / payers</th><th class="n">New people</th><th class="n">Trials / payers</th></tr>', [
         ...names.map((n) => row(esc(n), [...of('today', n), ...of('since_test', n)])),
-        row('Unknown', [p.today.unknown.people, p.today.unknown.trials, p.since_test.unknown.people, p.since_test.unknown.trials]),
-        ...(p.today.all ? [row('<b>Everyone</b>', [p.today.all.people, p.today.all.trials, p.since_test.all.people, p.since_test.all.trials])] : [])]) +
-      `<p class="nt1">RevenueCat, read ${at(p.pulled)}. Everyone under Today is the same count as Trials started on the Today card. The app can only name the ad when the ad has its own App Store page (now: ${names.map(esc).join(', ') || 'none'}). Everyone else is Unknown, including people from ads on the shared page.</p>`;
+        row('Unknown', [p.today.unknown.people, p.today.unknown.trials + ' / ' + pd('today', 'Unknown'), p.since_test.unknown.people, p.since_test.unknown.trials + ' / ' + pd('since_test', 'Unknown')]),
+        ...(p.today.all ? [row('<b>Everyone</b>', [p.today.all.people, p.today.all.trials + ' / ' + Object.values(p.today.paid || {}).reduce((a, b) => a + b, 0), p.since_test.all.people, p.since_test.all.trials + ' / ' + Object.values(p.since_test.paid || {}).reduce((a, b) => a + b, 0)])] : [])]) +
+      `<p class="nt1">RevenueCat, read ${at(p.pulled)}. Payers = people who paid in that time, renewals too, whenever they installed. Trials for everyone today match Trials started on the Today card. The app can only name the ad when the ad has its own App Store page (now: ${names.map(esc).join(', ') || 'none'}). Everyone else is Unknown, including people from ads on the shared page.</p>`;
   }
-  $('abadbody').innerHTML = h;
+  $('abadbody').innerHTML = adsPart + h;
 }
 // 2026-12-24: every day's ad cost = Apple Ads + Meta (it was Apple Ads only, so days on Meta showed as profit). A Meta day not read yet stays unknown.
 function withMeta(days) {
@@ -1105,14 +1152,11 @@ function moneyCard() {
       $('t_web').textContent = wb.day.buys;
       const lines = [sgn(wb.day.usd || 0).replace('+', '') + ' gross today' +
         (wb.day.renewals ? ' incl. ' + wb.day.renewals + (wb.day.renewals === 1 ? ' renewal' : ' renewals') : '')];
-      if (wc.state === 'paused') lines.unshift('Web ads paused' + (wc.paused_at ? ' ' + wc.paused_at.slice(5,10) : ''));
-      if (wb.plan) lines.push((wb.plan.buys || 0) + ' on /plan all time');
+      { const T = last.pay_test; if (T && T.b) lines.push('the test: ' + T.b.page + ' reached our page, ' + T.b.paid_web + ' paid there'); }
       if (wb.awaiting_receipts) lines.push(wb.awaiting_receipts + ' awaiting receipt verification');
-      if (spd != null) lines.push('web ads ' + sgn(spd).replace('+', '') + ' on ' + (wc.spend_today_day || '').slice(5));
-      lines.push('all web products ' + (wa.buys || 0) + (wa.buys === 1 ? ' buy, ' : ' buys, ') + sgn(wa.usd || 0).replace('+', '') + ' gross');
+      lines.push('all time ' + (wa.buys || 0) + (wa.buys === 1 ? ' buy, ' : ' buys, ') + sgn(wa.usd || 0).replace('+', '') + ' gross');
       if (wa.buys) lines.push((wa.unlocked || 0) + ' linked to app, ' + (wa.will_not_renew || 0) + ' renewal off');
-      if (wc.spend_usd != null) lines.push(sgn(wc.spend_usd).replace('+', '') + ' total web ad spend');
-      if (wc.read_label) lines.push('ads read ' + wc.read_label);
+      if (wc.spend_usd != null) lines.push('old ads to the website: ' + sgn(wc.spend_usd).replace('+', '') + ', off since Dec 16');
       $('t_web_sub').textContent = lines.join(' · ');
     } else if (last.web_error) { $('t_web_sub').textContent = 'web buys not loaded'; }
   } catch (e) {}
@@ -1123,7 +1167,7 @@ function moneyCard() {
     const panel = $('dd-trial-versions');
     panel.hidden = !groups.length;
     $('dd-trial-lines').replaceChildren();
-    $('dd-trial-summary').textContent = '$9.99 weekly trials by version · ' + groups.map(([v,r]) =>
+    $('dd-trial-summary').textContent = 'Earlier price: $9.99 weekly trials by version · ' + groups.map(([v,r]) =>
       v + ' — ' + (r.eligible ? r.paid96 + '/' + r.eligible + ' paid within 96h' : 'awaiting 96h')).join(' · ');
     const repeat = f?.weekly_second;
     if (repeat?.paid) {
@@ -1218,7 +1262,7 @@ function spendDlCard() {
   $('sd_weeks').tBodies[0].innerHTML = (S.weeks || []).map(row).join('');
   $('sd_weeks').tFoot.innerHTML = `<tr><td>Since ${md(S.all.first)}</td>${cells(S.all)}</tr>`;
   const T = S.types || {}, I = T.installs || {}, vs = (a, b) => a && b && a !== b ? `<span class="sub" style="display:block">${a > b ? '+' : '−'}${Math.abs(Math.round((a / b - 1) * 100))}%</span>` : '';
-  $('sd_types').tBodies[0].innerHTML = [['installs', 'Installs'], ['trials', 'Trials'], ['pay', 'Pay']].filter(([k]) => T[k] && T[k].spend).map(([k, l]) => { const x = T[k];
+  $('sd_types').tBodies[0].innerHTML = [['installs', 'Installs'], ['trials', 'Trials'], ['pay', 'Buys']].filter(([k]) => T[k] && T[k].spend).map(([k, l]) => { const x = T[k];
     return `<tr><td>${l}</td><td class="n">${usd(x.spend)}</td><td class="n">${x.per100}${vs(x.per100, I.per100)}</td><td class="n">${money(x.cost)}${vs(x.cost, I.cost)}</td><td class="n">${money(x.trial_cost)}<span class="sub" style="display:block">${x.trials ? x.trials + ' trials by new people (RevenueCat)' : ''}</span></td></tr>`; }).join('');
   $('sd_days').tBodies[0].innerHTML = (S.days || []).map(row).join('');
 }
@@ -1316,9 +1360,10 @@ function funnelCard() {
   const F = last.rc_funnel_prices || {}, per = range === 'day' ? 'Today' : 'Last 7 days';
   const cols = [];
   if (F.new && F.old) {
-    const nw = F.new[range] || {}, all = F.new.since || {}, old = F.old[range] || {};
-    if (nw.installs) cols.push({ h: '$29.99 / $99.99', s: per, x: nw });
-    if (all.installs && all.installs !== nw.installs) cols.push({ h: '$29.99 / $99.99', s: 'All since Dec 24', x: all });
+    const nt = F.no_trial || {}, nw = (F.trial3 || F.new)[range] || {}, all = (F.trial3 || F.new).since || {}, old = F.old[range] || {};
+    if (F.no_trial) { cols.push({ h: 'No free trial', s: per, x: Object.assign({ installs: 0 }, nt[range]) }); if (range === 'day' && nt.since && nt.since.installs !== (nt.day || {}).installs) cols.push({ h: 'No free trial', s: 'All since Jan 1, 2:45 PM', x: nt.since }); }
+    if (nw.installs) cols.push({ h: F.trial3 ? '3-day trial' : '$29.99 / $99.99', s: per, x: nw });
+    if (all.installs && all.installs !== nw.installs) cols.push({ h: F.trial3 ? '3-day trial' : '$29.99 / $99.99', s: F.trial3 ? 'Dec 24 to Jan 1' : 'All since Dec 24', x: all });
     if (old.installs) cols.push({ h: 'Old prices', s: per, x: old });
   }
   if (!cols.length) cols.push({ h: 'All prices', s: per, x: sum(g0) });
@@ -1344,8 +1389,8 @@ function funnelCard() {
     return `<td class="n c">${st.k === 'installs' ? '<b>' + n + '</b>' : n}${share}${retry}</td>`;
   }).join('') + '</tr>').join('');
   const back = last.goal?.prices?.returning?.trials;
-  $('funback').textContent = back ? back + ' more trial' + (back === 1 ? '' : 's') + ' at $29.99 / $99.99 since Dec 24 came from people who first opened the app at the old prices, so they are not in the $29.99 / $99.99 column.' : '';
-  $('funnote').textContent = 'Counted by when someone first opened the app: before or after Dec 24, 6:43 AM Central, when the prices changed. Someone who first came at the old prices and started at $29.99 later stays in the old column. Each % is the share of the step it comes from; ↳ rows split the row above them. Reached the last setup screen = got to "Your plan is ready", as recorded by the app. The next button opens the price screen, so anyone lost between the two left on that screen. Free days over = the trial has ended or been paid; a payment Apple has booked but not taken yet stays in "Still in free days". People charged = money actually taken, through Apple or on our page.';
+  $('funback').textContent = back ? back + ' more trial' + (back === 1 ? '' : 's') + ' at $29.99 / $99.99 since Dec 24 came from people who first opened the app at the old prices, so they are not in the 3-day trial column.' : '';
+  $('funnote').textContent = 'No free trial and 3-day trial are both at $29.99 a week / $99.99 once. The free trial ended for new customers on Jan 1 at 2:45 PM Central. Counted by when someone first opened the app: before or after Dec 24, 6:43 AM Central, when the prices changed. Someone who first came at the old prices and started at $29.99 later stays in the old column. Each % is the share of the step it comes from; ↳ rows split the row above them. Reached the last setup screen = got to "Your plan is ready", as recorded by the app. The next button opens the price screen, so anyone lost between the two left on that screen. Free days over = the trial has ended or been paid; a payment Apple has booked but not taken yet stays in "Still in free days". People charged = money actually taken, through Apple or on our page.';
 }
 
 function payersCard() {
@@ -1994,7 +2039,7 @@ function creativeReport(data) {
     if(d.ads){
       const stale=Date.now()-Date.parse(d.read)>5400000 && (menu.selectedIndex===0||d.since);
       html='<p class="sline">'+(stale?'Refresh overdue · ':'')+'Meta read '+stamp(d.read)+' CT · '+usd(d.total.spend)+' spent · '+count(d.total.trials,'attributed trial')+'</p>';
-      html+=earnings(d.total)+'<p class="sline">DD ES NT 80 &amp; DD ES Trials 80 · Meta 7-day click credit. Gross return before fees and refunds. Events can include repeat charges. Individual renewals cannot be matched here.</p>';
+      html+=earnings(d.total)+'<p class="sline">All our app ads · Meta\'s own credit. Gross return before fees and refunds. Events can include repeat charges. Individual renewals cannot be matched here.</p>';
       html+=Object.entries(d.ads).sort((a,b)=>b[1].spend-a[1].spend).map(([name,x])=>{
         const ratio=n=>x.spend&&n?usd(x.spend/n):'—';
         return '<div style="padding:9px 0;border-top:1px solid var(--line);font-size:14px"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>Ad '+esc(name)+' · '+usd(x.spend)+'</b><b>'+x.trials+' trial'+(x.trials===1?'':'s')+' · '+ratio(x.trials)+' per trial</b></div>'+
@@ -2104,6 +2149,7 @@ async function load() {
     last = d; try { creativeReport(d.creatives); } catch(e) { console.error(e); } try { appleReviewCard(); } catch (e) {} try { payersCard(); } catch (e) { console.error(e); } summary(); agesTable(); versionsTable(); adsByAge(); funnelCard(); termsDollars(); billsCard(); reviewsCard(); try { convertedCard(); cancelsCard(); } catch (e) {}
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { goalCard(); } catch (e) { console.error(e); }
+    try { nowCard(); appleAdsSections(); metaDaysCard(); } catch (e) { console.error(e); }
     try { splitAdsCard(); } catch (e) { console.error(e); }
     try { payTestCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
