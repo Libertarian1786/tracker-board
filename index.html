@@ -975,7 +975,7 @@ function payTestCard() {
     n('People', 'people'), n('Saw the price screen', 'saw'), n('Tapped to pay', 'tapped'),
     only('Reached our payment page', 'page', 'b'), only('Typed in the form', 'typed', 'b'), only('Pressed pay', 'pressed', 'b'),
     n('<b>People who paid</b>', 'paid'), n('$99.99 once', 'paid_once'), n('$29.99 a week', 'paid_weekly'),
-    only('Side B people who paid Apple instead', 'paid_apple', 'b', 'kept in side B'),
+    only('Side B people who chose Apple instead', 'tap_apple', 'b', 'tapped “pay with Apple”; kept in side B'), only('Side B people who paid Apple', 'paid_apple', 'b', 'kept in side B'),
     n('<b>Card failed, first payment</b>', 'fail_first', 'people; side A can miss some, see below'), n('Failed, then paid', 'fail_then_paid'), n('<b>Card failed, renewal</b>', 'fail_renew', 'people'),
     n('Backed out of Apple’s pay sheet', 'backed_out'), n('Renewals paid', 'renewals', 'payments'), n('Refunds', 'refunds'), row('Disputes', '', ['not tracked', 'not tracked']),
     m('Charged', 'gross', 'after refunds'), m('<b>Money kept</b>', 'kept', 'after Apple’s cut or the card fee'), m('<b>Kept per person</b>', 'kept_per_person')].join('') + '</tbody></table>';
