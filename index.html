@@ -529,6 +529,9 @@ body.fcmode #goals{display:none}
 <div class="ctitle">Trials started and paid charges per day · RevenueCat</div>
 <div class="cbox"><canvas id="tr_conv" role="img" aria-label="Trials and paid charges per day"></canvas></div>
 <div class="grades" id="gr_conv"></div>
+<div class="ctitle">App Store ratings: total and new each day</div>
+<div class="cbox"><canvas id="tr_rate" role="img" aria-label="App Store rating count over time and new ratings each day"></canvas></div>
+<p class="sub" id="ratenote"></p>
 <details class="lst"><summary>What the dashed vertical lines are (Nashville time)</summary>
 <div id="mklist"></div>
 </details>
@@ -1524,6 +1527,37 @@ function trendChart(id, t, series, fmt) {
       scales: { x: { ticks: { color: css('--mute'), maxTicksLimit: 7, callback: function (v) { return dd(this.getLabelForValue(v)); } }, grid: { display: false } },
         y: { beginAtZero: true, ticks: { color: css('--mute'), callback: (v) => fmt(v) }, grid: { color: css('--line') } } } } });
 }
+// 2027-01-01 (David: "add our rating-count increases over time ... As a graph in the graph section"): data.json ratings.ratings (US store,
+// daily since 2026-10-14) plus the counts we wrote down before the daily checks began. A day with no reading stays empty; nothing is filled in.
+// 10-04 = reports/drivedrill_competitor_shots_2026-10-04/lookup.json, 10-05 = reports/drivedrill_competitor_winner_2026-10-05/raw/lookup_related.json, 10-13 = drivedrill_marketing/LEDGER.md (public lookup).
+const RATE_EARLY = { '2026-10-04': 2, '2026-10-05': 2, '2026-10-13': 2 };
+function ratingTrend() {
+  const rows = (last.ratings || {}).ratings || [];
+  if (!rows.length) { $('ratenote').textContent = 'No data yet.'; return; }
+  const by = Object.assign({}, RATE_EARLY);
+  rows.forEach((r) => { by[r.day] = r.count; });
+  const got = Object.keys(by).sort(), labels = [];
+  for (let t = Date.parse(got[0]); t <= Date.parse(got[got.length - 1]); t += 864e5) labels.push(new Date(t).toISOString().slice(0, 10));
+  const total = labels.map((d) => by[d] ?? null);
+  // new = rise from the day before; unknown when the day before was not read
+  const fresh = total.map((n, i) => n == null || !i || total[i - 1] == null ? null : Math.max(0, n - total[i - 1]));
+  const nice = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const gaps = labels.filter((d) => by[d] == null);
+  $('ratenote').textContent = 'US App Store, star ratings (with or without a written review), today included. ' + total[0] + ' on ' + nice(labels[0]) + ', ' + total[total.length - 1] + ' on ' + nice(labels[labels.length - 1]) + '. ' +
+    (gaps.length ? gaps.length + ' days were not recorded and are left blank; daily since ' + nice(rows.map((r) => r.day).sort()[0]) + '.' : '');
+  if (typeof Chart === 'undefined') return;
+  if (charts.tr_rate) charts.tr_rate.destroy();
+  const cA = css('--accent'), cG = css('--good');
+  charts.tr_rate = new Chart($('tr_rate'), { data: { labels, datasets: [
+    { type: 'line', label: 'Total ratings', data: total, borderColor: cA, backgroundColor: cA, borderWidth: 2.5, stepped: true, spanGaps: false,
+      pointRadius: (c) => c.raw != null && total[c.dataIndex - 1] == null && total[c.dataIndex + 1] == null ? 3 : 0, pointHoverRadius: 4 },
+    { type: 'bar', label: 'New that day', data: fresh, backgroundColor: cG, minBarLength: 0, barPercentage: 1, categoryPercentage: 0.9 }] },
+    options: { animation: false, responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: css('--mute'), boxWidth: 14, font: { size: 11 } } },
+        tooltip: { callbacks: { title: (cs) => cs.length ? nice(cs[0].label) : '', label: (c) => c.dataset.label + ': ' + (c.dataset.type === 'bar' ? '+' : '') + c.parsed.y } } },
+      scales: { x: { ticks: { color: css('--mute'), maxTicksLimit: 7, maxRotation: 0, callback: function (v) { return dd(this.getLabelForValue(v)); } }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { color: css('--mute'), precision: 0 }, grid: { color: css('--line') } } } } });
+}
 function trendsCard() {
   const t = last.trends;
   if (!t || !(t.labels || []).length) { $('trnote').textContent = 'No data yet.'; return; }
@@ -2019,6 +2053,7 @@ async function load() {
     try { goalCard(); } catch (e) { console.error(e); }
     try { splitAdsCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
+    try { ratingTrend(); } catch (e) { console.error(e); }
     try { ratingsCard(); } catch (e) { console.error(e); }
     try { spendDlCard(); } catch (e) { console.error(e); }
     try { ascCard(); } catch (e) { console.error(e); }
