@@ -239,7 +239,7 @@ body.fcmode #goals{display:none}
 <div><div class="k" id="inst">–</div><div class="l">Installs<div class="sub" id="inst_apple" style="display:none"></div><div class="sub">new users</div></div></div>
 <div><div class="k" id="trials">–</div><div class="l">Trials started<div class="sub">everyone, by the day the trial began · RevenueCat</div></div></div>
 <div><div class="k" id="t_atr">–</div><div class="l">Active trials<div class="sub">in their free days now</div></div></div>
-<div><div class="k" id="t_asub">–</div><div class="l">Weekly subs continuing<div class="sub" id="t_asub_sub">renewing or already renewed</div></div></div>
+<div><div class="k" id="t_asub">–</div><div class="l">Paying weekly subs<div class="sub" id="t_asub_sub">renewing or already renewed</div><div class="sub" id="t_asub_price" hidden></div><div class="sub">all have paid · free trials not counted</div></div></div>
 <div><div class="k" id="buys">–</div><div class="l">Purchases<div class="sub" id="buys_sub">one-time buys only</div></div></div>
 <div><div class="k" id="t_in">–</div><div class="l">Money in<div class="sub" id="t_keep"></div></div></div>
 <div><div class="k" id="t_web">–</div><div class="l">Web buys today<div class="sub" id="t_web_sub">drivedrill.app/plan</div></div></div>
@@ -1326,6 +1326,11 @@ function payersCard() {
   $('py_active').textContent = P.weekly_active ?? '–';
   if ($('t_asub')) $('t_asub').textContent = P.weekly_active ?? '–';
   { const W = P.weekly_by_week; if (W && $('t_asub_sub')) { $('t_asub').textContent = (P.weekly_active ?? '–') + '/' + W['2'] + '/' + W['3+']; $('t_asub_sub').textContent = 'total / 2nd week / 3rd week+'; } }  // 2026-12-11 David: X/X/X  // 2026-12-11 David: active subs on the Today card
+  { // 2027-01-01 (Dave: "sure"): the same people split by weekly price (rc_payers.weekly_by_price); hidden unless it adds up to the total
+    const B = P.weekly_by_price || [], el = $('t_asub_price');
+    el.hidden = !B.length || B.reduce((t, b) => t + b.people, 0) !== P.weekly_active;
+    el.innerHTML = el.hidden ? '' : B.map((b) => '<div style="white-space:nowrap"><b>' + esc(b.people) + '</b> at ' + (b.price ? '$' + Number(b.price).toFixed(2) : 'unknown price') + '</div>').join('');
+  }
   $('py_cancel').textContent = P.weekly_cancelled ?? '–';
   $('py_total').textContent = money(P.total_paid);
   $('py_sub').textContent = rows.length ? `${rows.length} customer${rows.length > 1 ? 's' : ''}${P.pass ? ` · ${P.pass} one-time` : ''}` : '';
