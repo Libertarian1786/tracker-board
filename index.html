@@ -229,6 +229,11 @@ body.fcmode #goals{display:none}
 <h2>Price screen test and ads</h2>
 <div id="abadbody"></div>
 </section>
+<!-- 2027-01-01 Dave: "I want this fully tracked" (data.json key "pay_test", tracker_pay_test.py). Says "not started" until the test is on. -->
+<section class="card" id="paytestcard" data-title="Apple pay or our page" hidden>
+<h2>Test: pay through Apple or on our page</h2>
+<div id="paytestbody"></div>
+</section>
 <section class="card" id="ads" data-title="Today">
 <div class="seg" role="tablist"><button data-r="day" class="on">Today</button><button data-r="week">This week</button></div>
 <h2 id="rlabel">Today</h2>
@@ -953,6 +958,41 @@ function goalCard() {
   $('goalnote').textContent = "Kept = after Apple's cut (RevenueCat " + clock(Date.parse(g.rc_read)) + '). Ads = Meta (' + g.meta_read + ') and Apple Ads. Other costs are not taken off.';
 }
 // 2026-12-26: the price screen test side by side, and installs / trials per ad. Counts only; never names a winner.
+// 2027-01-01 Dave: "I want this fully tracked". Side A pays through Apple, side B on our own page. Totals only.
+function payTestCard() {
+  const x = last.pay_test, box = $('paytestcard');
+  box.hidden = !x;
+  if (!x) return;
+  const on = !!x.a, z = (k) => on ? [x.a[k], x.b[k]] : ['–', '–'];
+  const row = (name, sub, v) => `<tr><td>${name}${sub ? `<div class="sub">${sub}</div>` : ''}</td>${v.map((c) => `<td class="n">${c}</td>`).join('')}</tr>`;
+  const n = (name, k, sub) => row(name, sub, z(k));
+  const only = (name, k, side, sub) => row(name, sub, on ? (side === 'b' ? ['', x.b[k]] : [x.a[k], '']) : (side === 'b' ? ['', '–'] : ['–', '']));
+  const m = (name, k, sub) => row(name, sub, z(k).map((v) => on ? (v == null ? '–' : money(v)) : v));
+  let h = on
+    ? `<p class="cap">${x.status === 'running' ? '' : '<b>' + esc(x.status) + '.</b> '}Since ${clock(Date.parse(x.started))} · read ${clock(Date.parse(x.read_at))}${Date.now() - Date.parse(x.read_at) > 3600000 ? ' <span class="down">(old, newer read failed)</span>' : ''}</p>`
+    : '<p class="cap"><b>Not started.</b> Nothing is being counted yet.</p>';
+  h += '<table id="pt_main"><thead><tr><th></th><th class="n">A: Apple</th><th class="n">B: our page</th></tr></thead><tbody>' + [
+    n('People', 'people'), n('Saw the price screen', 'saw'), n('Tapped to pay', 'tapped'),
+    only('Reached our payment page', 'page', 'b'), only('Typed in the form', 'typed', 'b'), only('Pressed pay', 'pressed', 'b'),
+    n('<b>People who paid</b>', 'paid'), n('$99.99 once', 'paid_once'), n('$29.99 a week', 'paid_weekly'),
+    only('Side B people who paid Apple instead', 'paid_apple', 'b', 'kept in side B'),
+    n('<b>Card failed, first payment</b>', 'fail_first', 'people; side A can miss some, see below'), n('Failed, then paid', 'fail_then_paid'), n('<b>Card failed, renewal</b>', 'fail_renew', 'people'),
+    n('Backed out of Apple’s pay sheet', 'backed_out'), n('Renewals paid', 'renewals', 'payments'), n('Refunds', 'refunds'), row('Disputes', '', ['not tracked', 'not tracked']),
+    m('Charged', 'gross', 'after refunds'), m('<b>Money kept</b>', 'kept', 'after Apple’s cut or the card fee'), m('<b>Kept per person</b>', 'kept_per_person')].join('') + '</tbody></table>';
+  if (on) {
+    const bits = [];
+    const why = Object.entries({ ...x.b.why_failed }).map(([k, v]) => esc(k.replace(/_/g, ' ')) + ' ' + v);
+    if (why.length) bits.push('Why cards failed on our page: ' + why.join(', ') + '.');
+    if (x.b.page_error) bits.push('People who got an error on our page: ' + x.b.page_error + '.');
+    if (x.a.backup || x.b.backup) bits.push('Saw the app’s own backup price screen because ours did not load: A ' + x.a.backup + ', B ' + x.b.backup + '.');
+    const ads = [...new Set([...Object.keys(x.by_ad.a), ...Object.keys(x.by_ad.b)])].sort();
+    bits.push('By ad, people and payers: ' + (ads.map((k) => `${esc(k)}: A ${x.by_ad.a[k] || 0} and ${x.ad_paid.a[k] || 0}, B ${x.by_ad.b[k] || 0} and ${x.ad_paid.b[k] || 0}`).join('; ') || 'nobody yet') + '.');
+    bits.push(`Left out: ${x.left_out} of our own or Apple’s test phones. Waiting to be placed: ${x.install_unknown}.` + (x.failed || x.waiting ? ` Not read this time: ${(x.failed || 0) + (x.waiting || 0)}, tried again next time.` : ''));
+    h += bits.map((b) => `<p class="nt1">${b}</p>`).join('');
+  }
+  h += '<details><summary class="nt1">Where each number comes from</summary>' + x.sources.map(([k, v]) => `<p class="nt1"><b>${esc(k)}:</b> ${esc(v)}.</p>`).join('') + '</details>';
+  $('paytestbody').innerHTML = h;
+}
 function splitAdsCard() {
   const x = last.split_ads, box = $('abadcard');
   box.hidden = !x || !(x.split || x.ads);
@@ -2057,6 +2097,7 @@ async function load() {
     try { paymentsCard(); insightsCard(); } catch (e) { console.error(e); }
     try { goalCard(); } catch (e) { console.error(e); }
     try { splitAdsCard(); } catch (e) { console.error(e); }
+    try { payTestCard(); } catch (e) { console.error(e); }
     try { moneyCard(); trendsCard(); } catch (e) {}
     try { ratingTrend(); } catch (e) { console.error(e); }
     try { ratingsCard(); } catch (e) { console.error(e); }
