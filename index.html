@@ -971,6 +971,7 @@ function payTestCard() {
   let h = on
     ? `<p class="cap">${x.status === 'running' ? '' : '<b>' + esc(x.status) + '.</b> '}Since ${clock(Date.parse(x.started))} · read ${clock(Date.parse(x.read_at))}${Date.now() - Date.parse(x.read_at) > 3600000 ? ' <span class="down">(old, newer read failed)</span>' : ''}</p>`
     : '<p class="cap"><b>Not started.</b> Nothing is being counted yet.</p>';
+  if ((x.warn || []).length) h += `<p class="down" id="pt_warn"><b>Warning: payments on our page may be failing.</b> Last 24 hours: ${x.warn.map(esc).join('; ')}. Ask Claude to check it or switch our page to Apple only.</p>`;
   h += '<table id="pt_main"><thead><tr><th></th><th class="n">A: Apple</th><th class="n">B: our page</th></tr></thead><tbody>' + [
     n('People', 'people'), n('Saw the price screen', 'saw'), n('Tapped to pay', 'tapped'),
     only('Reached our payment page', 'page', 'b'), only('Typed in the form', 'typed', 'b'), only('Pressed pay', 'pressed', 'b'),
